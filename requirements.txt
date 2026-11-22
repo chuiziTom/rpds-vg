@@ -1,0 +1,21 @@
+# Core dependencies.
+#
+# Two environments are used in this project:
+#   - AerialVG baseline: torch 2.8.0+cu128, torchvision 0.23.0+cu128,
+#     transformers 4.57.6, timm 1.0.30, Python 3.10.
+#   - Perception/parser: torch 2.10.0+cu128, transformers 5.20.2,
+#     Python 3.11 (see README.md).
+#
+# The ranges below are intentionally loose; pin exact versions per environment
+# when reproducing the reported numbers.
+
+torch>=2.8
+torchvision>=0.23
+transformers>=4.57
+timm
+numpy
+pillow
+pyyaml
+huggingface_hub
+pycocotools
+opencv-python-headless

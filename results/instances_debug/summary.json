@@ -1,0 +1,26 @@
+{
+  "manifest": "results/debug_manifest.csv",
+  "num_rows": 20,
+  "num_ok": 20,
+  "num_error": 0,
+  "errors": [],
+  "parse_status_counts": {
+    "ok": 20
+  },
+  "mean_detections": 52.65,
+  "mean_target_candidates": 24.8,
+  "mean_anchor_candidates": 29.65,
+  "wall_seconds": 12.0,
+  "config": {
+    "detector_revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+    "sam2_revision": "b7320756a13354e7530a63935656d35b2f91a290",
+    "qwen_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "role_thresholds": {
+      "target_min_score": 0.2,
+      "anchor_min_score": 0.15,
+      "context_min_score": 0.5,
+      "distractor_min_score": 0.5,
+      "uncertain_margin": 0.15
+    }
+  }
+}

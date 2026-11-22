@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-11-22T15:01:59",
+  "repo_id": "IPEC-COMMUNITY/AerialVG",
+  "local_dir": "/home/20261024_1/Workspace/qyh/rpds-vg/data/AerialVG",
+  "endpoint": "https://hf-mirror.com",
+  "engine": "http",
+  "num_requested": 5004,
+  "num_images": 7943,
+  "num_annotation_files": 9,
+  "total_bytes": 1304175157,
+  "failures": {},
+  "seconds": 372.6
+}

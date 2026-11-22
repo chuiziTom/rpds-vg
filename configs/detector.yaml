@@ -1,0 +1,29 @@
+# Candidate instance detection (Grounding DINO tiny).
+# The vocabulary is fixed independently of the validation-set ground truth.
+
+model_id: IDEA-Research/grounding-dino-tiny
+revision: null   # pin to the downloaded commit hash when caching starts
+
+box_threshold: 0.25
+text_threshold: 0.20
+nms_iou_threshold: 0.50
+max_instances_per_image: 100
+
+# Category vocabulary for UAV scenes. Extend with care; never derive from GT.
+vocabulary:
+  - car
+  - bus
+  - truck
+  - person
+  - bicycle
+  - motorcycle
+  - building
+  - tree
+
+# Instruction-mentioned categories are appended per sample at inference time.
+include_instruction_categories: true
+
+cache:
+  # Cache key must include image hash, model id/revision, thresholds, vocabulary.
+  enabled: true
+  dir: cache/detector

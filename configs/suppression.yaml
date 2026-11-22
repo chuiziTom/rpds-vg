@@ -1,0 +1,34 @@
+# Instance suppression policies.
+# Target/anchor protection always takes priority over distractor suppression.
+
+hard_mask:
+  # Pixel value used for suppressed regions (0 = black, 127 = mid gray).
+  fill_value: 0
+  # Dilate masks by this many pixels before suppressing (0 keeps SAM masks as-is).
+  dilate_px: 0
+
+soft:
+  # Spatial retention weights. Target/anchor protection wins on overlap.
+  target_weight: 1.0
+  anchor_weight: 1.0
+  distractor_high_confidence_weight: 0.2
+  uncertain_weight: 0.7
+  context_weight: 0.7
+  unobserved_background_weight: 1.0
+
+  # Neutral image used for I' = W*I + (1-W)*I_neutral.
+  neutral_fill: local_blur   # local_blur | gray | black
+  blur_kernel: 31
+
+random_mask:
+  # Area-matched random occlusion control; fixed seed and logged regions.
+  seed: 42
+  area_match_tolerance: 0.05
+  max_attempts: 100
+
+role_thresholds:
+  # Conservative defaults; tuned only on the debug split, never on test GT.
+  target_min_score: 0.20
+  anchor_min_score: 0.15
+  distractor_min_score: 0.50
+  uncertain_margin: 0.15

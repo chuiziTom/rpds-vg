@@ -1,0 +1,122 @@
+{
+  "images_on_disk": 5001,
+  "splits": {
+    "val": {
+      "records": 4723,
+      "unique_images": 2946,
+      "missing_images": 0,
+      "missing_sample": [],
+      "multi_annotation_images": 1777,
+      "regions_per_record": {
+        "1": 56,
+        "2": 3940,
+        "3": 724,
+        "4": 2,
+        "5": 1
+      },
+      "strata": {
+        "multi_anchor": 727,
+        "relation": 3532,
+        "small_target": 408,
+        "attribute_only": 56
+      },
+      "relations": {
+        "at the top right": 984,
+        "at the top left": 939,
+        "at the bottom right": 876,
+        "at the bottom left": 860,
+        "on the left": 469,
+        "on the right": 461,
+        "above": 435,
+        "below": 374
+      },
+      "target_area_p10": 0.0005461618941106695,
+      "target_area_median": 0.0018726487306035132,
+      "empty_caption": 2,
+      "first_region_has_relation": 0,
+      "bbox_bad_order": 0,
+      "bbox_out_of_bounds": 0
+    },
+    "test": {
+      "records": 4723,
+      "unique_images": 2970,
+      "missing_images": 0,
+      "missing_sample": [],
+      "multi_annotation_images": 1753,
+      "regions_per_record": {
+        "1": 50,
+        "2": 3980,
+        "3": 688,
+        "4": 4,
+        "5": 1
+      },
+      "strata": {
+        "relation": 3563,
+        "small_target": 417,
+        "multi_anchor": 693,
+        "attribute_only": 50
+      },
+      "relations": {
+        "at the top right": 988,
+        "at the top left": 972,
+        "at the bottom right": 884,
+        "at the bottom left": 873,
+        "above": 447,
+        "on the left": 424,
+        "on the right": 422,
+        "below": 362
+      },
+      "target_area_p10": 0.0005482637513428526,
+      "target_area_median": 0.0018163117358090976,
+      "empty_caption": 0,
+      "first_region_has_relation": 0,
+      "bbox_bad_order": 0,
+      "bbox_out_of_bounds": 0
+    },
+    "train": {
+      "records": 37788,
+      "unique_images": 4876,
+      "missing_images": 0,
+      "missing_sample": [],
+      "multi_annotation_images": 32912,
+      "regions_per_record": {
+        "1": 399,
+        "2": 31919,
+        "3": 5439,
+        "4": 23,
+        "5": 8
+      },
+      "strata": {
+        "multi_anchor": 5470,
+        "relation": 28668,
+        "small_target": 3251,
+        "attribute_only": 399
+      },
+      "relations": {
+        "at the top left": 7654,
+        "at the top right": 7625,
+        "at the bottom right": 6801,
+        "at the bottom left": 6694,
+        "on the right": 3858,
+        "on the left": 3675,
+        "above": 3514,
+        "below": 3077
+      },
+      "target_area_p10": 0.0005576793810335448,
+      "target_area_median": 0.0018503933107697685,
+      "empty_caption": 20,
+      "first_region_has_relation": 0,
+      "bbox_bad_order": 0,
+      "bbox_out_of_bounds": 0
+    }
+  },
+  "split_image_overlap": {
+    "test&train": 2956,
+    "test&val": 1896,
+    "train&val": 2936
+  },
+  "dimension_check": {
+    "checked": 150,
+    "mismatch": 0
+  }
+}

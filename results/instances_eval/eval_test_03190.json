@@ -1,0 +1,257 @@
+{
+  "sample_id": "eval_test_03190",
+  "image_path": "/home/20261024_1/Workspace/qyh/rpds-vg/data/AerialVG/images/3933_9999945_00000_d_0000071.jpg",
+  "instruction": "A man in blue is standing on the vacant land,there is a man in black on the left.",
+  "status": "ok",
+  "error": null,
+  "image_hash": "c3bf60a84778114a94c0966210891d38c89a395803e7053264839c8bc7bb52a7",
+  "image_width": 1400,
+  "image_height": 1050,
+  "parse": {
+    "raw_text": "A man in blue is standing on the vacant land,there is a man in black on the left.",
+    "target": {
+      "category": "person",
+      "attributes": [],
+      "phrase": "A man"
+    },
+    "anchors": [
+      {
+        "category": "person",
+        "attributes": [],
+        "phrase": "a man",
+        "relation_to_target": "left",
+        "target_relative_to_anchor": "right",
+        "relation_text": "on the left"
+      }
+    ],
+    "context": [],
+    "relations": [
+      {
+        "subject": "target",
+        "object": "anchor_0",
+        "relation": "right"
+      }
+    ],
+    "parse_status": "ok",
+    "parse_confidence": 0.7,
+    "parser": "rule"
+  },
+  "parse_rule_status": "ok",
+  "detector_meta": {
+    "model_id": "IDEA-Research/grounding-dino-tiny",
+    "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+    "prompt": "man. car. bus. truck. person. bicycle. motorcycle. building. tree.",
+    "prompt_phrases": [
+      "man",
+      "car",
+      "bus",
+      "truck",
+      "person",
+      "bicycle",
+      "motorcycle",
+      "building",
+      "tree"
+    ],
+    "box_threshold": 0.25,
+    "text_threshold": 0.2,
+    "nms_iou_threshold": 0.5,
+    "raw_detections": 5,
+    "kept_detections": 5
+  },
+  "segmenter_meta": {
+    "model_id": "facebook/sam2.1-hiera-base-plus",
+    "revision": "b7320756a13354e7530a63935656d35b2f91a290",
+    "num_instances": 5,
+    "num_empty": 0,
+    "num_fallback": 0,
+    "seconds": 0.057
+  },
+  "instances": [
+    {
+      "instance_id": 1,
+      "category": "building",
+      "bbox": [
+        1.28,
+        0.54,
+        1398.69,
+        1049.87
+      ],
+      "detection_confidence": 0.4642,
+      "phrase": "building",
+      "phrase_scores": {
+        "building": 0.4642
+      },
+      "mask_area": 576726,
+      "mask_iou_score": 0.9659,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 2,
+      "category": "person",
+      "bbox": [
+        983.19,
+        608.82,
+        1096.41,
+        669.68
+      ],
+      "detection_confidence": 0.3997,
+      "phrase": "man person",
+      "phrase_scores": {
+        "man person": 0.3997
+      },
+      "mask_area": 2480,
+      "mask_iou_score": 0.8991,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 3,
+      "category": "tree",
+      "bbox": [
+        1266.11,
+        0.44,
+        1398.96,
+        122.35
+      ],
+      "detection_confidence": 0.3146,
+      "phrase": "tree",
+      "phrase_scores": {
+        "tree": 0.3146
+      },
+      "mask_area": 12497,
+      "mask_iou_score": 0.9215,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 4,
+      "category": "person",
+      "bbox": [
+        1111.57,
+        714.54,
+        1248.39,
+        780.71
+      ],
+      "detection_confidence": 0.2954,
+      "phrase": "person",
+      "phrase_scores": {
+        "person": 0.2954
+      },
+      "mask_area": 3027,
+      "mask_iou_score": 0.908,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 5,
+      "category": "bicycle",
+      "bbox": [
+        0.33,
+        136.68,
+        250.87,
+        550.66
+      ],
+      "detection_confidence": 0.2609,
+      "phrase": "bicycle motorcycle",
+      "phrase_scores": {
+        "bicycle motorcycle": 0.2609
+      },
+      "mask_area": 13196,
+      "mask_iou_score": 0.9404,
+      "mask_source": "sam2",
+      "mask_empty": false
+    }
+  ],
+  "roles": [
+    {
+      "instance_id": 1,
+      "target_score": 0.0,
+      "anchor_score": 0.0,
+      "context_score": 0.6,
+      "distractor_score": 0.0,
+      "uncertainty": 0.5607,
+      "roles": [
+        "context"
+      ],
+      "best_anchor_id": null,
+      "best_target_id": null
+    },
+    {
+      "instance_id": 2,
+      "target_score": 0.1599,
+      "anchor_score": 0.3997,
+      "context_score": 0.0,
+      "distractor_score": 0.0,
+      "uncertainty": 0.7804,
+      "roles": [
+        "anchor_candidate"
+      ],
+      "best_anchor_id": null,
+      "best_target_id": 4
+    },
+    {
+      "instance_id": 3,
+      "target_score": 0.0,
+      "anchor_score": 0.0,
+      "context_score": 0.6,
+      "distractor_score": 0.0,
+      "uncertainty": 0.6056,
+      "roles": [
+        "context"
+      ],
+      "best_anchor_id": 2,
+      "best_target_id": null
+    },
+    {
+      "instance_id": 4,
+      "target_score": 0.2954,
+      "anchor_score": 0.1181,
+      "context_score": 0.0,
+      "distractor_score": 0.2081,
+      "uncertainty": 0.916,
+      "roles": [
+        "target_candidate"
+      ],
+      "best_anchor_id": 2,
+      "best_target_id": null
+    },
+    {
+      "instance_id": 5,
+      "target_score": 0.0,
+      "anchor_score": 0.0,
+      "context_score": 0.0,
+      "distractor_score": 0.2609,
+      "uncertainty": 1.0,
+      "roles": [
+        "uncertain"
+      ],
+      "best_anchor_id": null,
+      "best_target_id": null
+    }
+  ],
+  "mask_file": "cache/masks_eval/eval_test_03190.npz",
+  "timings": {
+    "parse_seconds": 0.0,
+    "detect_seconds": 0.076,
+    "segment_seconds": 0.058,
+    "roles_seconds": 0.0
+  },
+  "config": {
+    "detector_model": "IDEA-Research/grounding-dino-tiny",
+    "detector_revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+    "box_threshold": 0.25,
+    "text_threshold": 0.2,
+    "nms_iou_threshold": 0.5,
+    "max_instances": 100,
+    "sam2_model": "facebook/sam2.1-hiera-base-plus",
+    "sam2_revision": "b7320756a13354e7530a63935656d35b2f91a290",
+    "role_thresholds": {
+      "target_min_score": 0.2,
+      "anchor_min_score": 0.15,
+      "context_min_score": 0.5,
+      "distractor_min_score": 0.5,
+      "uncertain_margin": 0.15
+    }
+  }
+}

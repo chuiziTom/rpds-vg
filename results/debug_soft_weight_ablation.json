@@ -1,0 +1,47 @@
+{
+  "original": {
+    "n": 20,
+    "top1_acc": 0.45,
+    "top5_acc": 0.8,
+    "mean_iou": 0.4095159977674484,
+    "delta_iou_vs_original": 0.0,
+    "wins_vs_original": 0,
+    "losses_vs_original": 0
+  },
+  "ctx0.7_unc0.7": {
+    "n": 20,
+    "top1_acc": 0.45,
+    "top5_acc": 0.8,
+    "mean_iou": 0.40957156121730803,
+    "delta_iou_vs_original": 5.556344985961914e-05,
+    "wins_vs_original": 4,
+    "losses_vs_original": 5
+  },
+  "ctx1.0_unc0.7": {
+    "n": 20,
+    "top1_acc": 0.45,
+    "top5_acc": 0.8,
+    "mean_iou": 0.40946943759918214,
+    "delta_iou_vs_original": -4.6560168266296385e-05,
+    "wins_vs_original": 3,
+    "losses_vs_original": 5
+  },
+  "ctx1.0_unc1.0": {
+    "n": 20,
+    "top1_acc": 0.45,
+    "top5_acc": 0.8,
+    "mean_iou": 0.40929602086544037,
+    "delta_iou_vs_original": -0.00021997690200805664,
+    "wins_vs_original": 1,
+    "losses_vs_original": 5
+  },
+  "ctx0.7_unc1.0": {
+    "n": 20,
+    "top1_acc": 0.45,
+    "top5_acc": 0.8,
+    "mean_iou": 0.4093993008136749,
+    "delta_iou_vs_original": -0.00011669695377349853,
+    "wins_vs_original": 3,
+    "losses_vs_original": 6
+  }
+}

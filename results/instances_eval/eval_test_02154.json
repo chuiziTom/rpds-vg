@@ -1,0 +1,1787 @@
+{
+  "sample_id": "eval_test_02154",
+  "image_path": "/home/20261024_1/Workspace/qyh/rpds-vg/data/AerialVG/images/1840_9999940_00000_d_0000009.jpg",
+  "instruction": "A black sedan was parked on the roadside, with a white van at the bottom right it.",
+  "status": "ok",
+  "error": null,
+  "image_hash": "76d3d0dad0f4a891b574fefd7d636d60a80dc1f22698a4202f903dd037c6295d",
+  "image_width": 1400,
+  "image_height": 788,
+  "parse": {
+    "raw_text": "A black sedan was parked on the roadside, with a white van at the bottom right it.",
+    "target": {
+      "category": "car",
+      "attributes": [
+        "black"
+      ],
+      "phrase": "A black sedan"
+    },
+    "anchors": [
+      {
+        "category": "van",
+        "attributes": [
+          "white"
+        ],
+        "phrase": "a white van",
+        "relation_to_target": "lower_right",
+        "target_relative_to_anchor": "upper_left",
+        "relation_text": "at the bottom right"
+      }
+    ],
+    "context": [],
+    "relations": [
+      {
+        "subject": "target",
+        "object": "anchor_0",
+        "relation": "upper_left"
+      }
+    ],
+    "parse_status": "ok",
+    "parse_confidence": 0.7,
+    "parser": "rule"
+  },
+  "parse_rule_status": "ok",
+  "detector_meta": {
+    "model_id": "IDEA-Research/grounding-dino-tiny",
+    "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+    "prompt": "black sedan. white van. car. bus. truck. person. bicycle. motorcycle. building. tree.",
+    "prompt_phrases": [
+      "black sedan",
+      "white van",
+      "car",
+      "bus",
+      "truck",
+      "person",
+      "bicycle",
+      "motorcycle",
+      "building",
+      "tree"
+    ],
+    "box_threshold": 0.25,
+    "text_threshold": 0.2,
+    "nms_iou_threshold": 0.5,
+    "raw_detections": 53,
+    "kept_detections": 52
+  },
+  "segmenter_meta": {
+    "model_id": "facebook/sam2.1-hiera-base-plus",
+    "revision": "b7320756a13354e7530a63935656d35b2f91a290",
+    "num_instances": 52,
+    "num_empty": 0,
+    "num_fallback": 0,
+    "seconds": 0.241
+  },
+  "instances": [
+    {
+      "instance_id": 1,
+      "category": "van",
+      "bbox": [
+        288.22,
+        400.17,
+        341.55,
+        460.02
+      ],
+      "detection_confidence": 0.5659,
+      "phrase": "white van",
+      "phrase_scores": {
+        "white van": 0.5659
+      },
+      "mask_area": 1649,
+      "mask_iou_score": 0.9109,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 2,
+      "category": "van",
+      "bbox": [
+        452.59,
+        306.83,
+        490.63,
+        343.11
+      ],
+      "detection_confidence": 0.4099,
+      "phrase": "white van",
+      "phrase_scores": {
+        "white van": 0.4099
+      },
+      "mask_area": 826,
+      "mask_iou_score": 0.9283,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 3,
+      "category": "van",
+      "bbox": [
+        1350.83,
+        341.61,
+        1388.7,
+        372.54
+      ],
+      "detection_confidence": 0.4062,
+      "phrase": "white van",
+      "phrase_scores": {
+        "white van": 0.4062
+      },
+      "mask_area": 708,
+      "mask_iou_score": 0.936,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 4,
+      "category": "car",
+      "bbox": [
+        742.75,
+        543.28,
+        766.62,
+        565.45
+      ],
+      "detection_confidence": 0.4054,
+      "phrase": "black sedan car",
+      "phrase_scores": {
+        "black sedan car": 0.4054
+      },
+      "mask_area": 453,
+      "mask_iou_score": 0.8914,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 5,
+      "category": "car",
+      "bbox": [
+        726.34,
+        499.82,
+        747.79,
+        523.2
+      ],
+      "detection_confidence": 0.3993,
+      "phrase": "black sedan car",
+      "phrase_scores": {
+        "black sedan car": 0.3993
+      },
+      "mask_area": 456,
+      "mask_iou_score": 0.8772,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 6,
+      "category": "car",
+      "bbox": [
+        47.66,
+        720.08,
+        88.88,
+        766.38
+      ],
+      "detection_confidence": 0.3991,
+      "phrase": "black sedan car",
+      "phrase_scores": {
+        "black sedan car": 0.3991
+      },
+      "mask_area": 1182,
+      "mask_iou_score": 0.8721,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 7,
+      "category": "building",
+      "bbox": [
+        708.22,
+        158.7,
+        773.15,
+        344.01
+      ],
+      "detection_confidence": 0.3967,
+      "phrase": "building",
+      "phrase_scores": {
+        "building": 0.3967
+      },
+      "mask_area": 8427,
+      "mask_iou_score": 0.9695,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 8,
+      "category": "car",
+      "bbox": [
+        68.6,
+        482.76,
+        108.35,
+        501.79
+      ],
+      "detection_confidence": 0.3815,
+      "phrase": "car",
+      "phrase_scores": {
+        "car": 0.3815
+      },
+      "mask_area": 571,
+      "mask_iou_score": 0.8945,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 9,
+      "category": "building",
+      "bbox": [
+        0.27,
+        246.7,
+        151.89,
+        556.5
+      ],
+      "detection_confidence": 0.3744,
+      "phrase": "building",
+      "phrase_scores": {
+        "building": 0.3744
+      },
+      "mask_area": 27700,
+      "mask_iou_score": 0.9546,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 10,
+      "category": "building",
+      "bbox": [
+        874.7,
+        406.45,
+        1278.22,
+        634.49
+      ],
+      "detection_confidence": 0.3717,
+      "phrase": "building",
+      "phrase_scores": {
+        "building": 0.3717
+      },
+      "mask_area": 61073,
+      "mask_iou_score": 0.9795,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 11,
+      "category": "building",
+      "bbox": [
+        1094.26,
+        0.85,
+        1399.45,
+        156.09
+      ],
+      "detection_confidence": 0.3536,
+      "phrase": "building",
+      "phrase_scores": {
+        "building": 0.3536
+      },
+      "mask_area": 32936,
+      "mask_iou_score": 0.9776,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 12,
+      "category": "building",
+      "bbox": [
+        1151.01,
+        265.29,
+        1310.25,
+        372.89
+      ],
+      "detection_confidence": 0.3416,
+      "phrase": "building",
+      "phrase_scores": {
+        "building": 0.3416
+      },
+      "mask_area": 6782,
+      "mask_iou_score": 0.9682,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 13,
+      "category": "bus",
+      "bbox": [
+        1130.81,
+        192.94,
+        1192.6,
+        246.09
+      ],
+      "detection_confidence": 0.3346,
+      "phrase": "bus truck building",
+      "phrase_scores": {
+        "bus truck building": 0.3346
+      },
+      "mask_area": 2555,
+      "mask_iou_score": 0.9548,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 14,
+      "category": "person",
+      "bbox": [
+        1372.13,
+        387.73,
+        1387.95,
+        413.31
+      ],
+      "detection_confidence": 0.3325,
+      "phrase": "person",
+      "phrase_scores": {
+        "person": 0.3325
+      },
+      "mask_area": 334,
+      "mask_iou_score": 0.8349,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 15,
+      "category": "car",
+      "bbox": [
+        752.43,
+        115.73,
+        766.78,
+        126.5
+      ],
+      "detection_confidence": 0.3306,
+      "phrase": "car",
+      "phrase_scores": {
+        "car": 0.3306
+      },
+      "mask_area": 170,
+      "mask_iou_score": 0.8366,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 16,
+      "category": "person",
+      "bbox": [
+        1125.18,
+        512.67,
+        1139.06,
+        543.34
+      ],
+      "detection_confidence": 0.3281,
+      "phrase": "person",
+      "phrase_scores": {
+        "person": 0.3281
+      },
+      "mask_area": 319,
+      "mask_iou_score": 0.8521,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 17,
+      "category": "building",
+      "bbox": [
+        878.83,
+        242.58,
+        1172.19,
+        323.91
+      ],
+      "detection_confidence": 0.3249,
+      "phrase": "building",
+      "phrase_scores": {
+        "building": 0.3249
+      },
+      "mask_area": 14072,
+      "mask_iou_score": 0.9263,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 18,
+      "category": "building",
+      "bbox": [
+        167.33,
+        52.67,
+        364.21,
+        151.66
+      ],
+      "detection_confidence": 0.3242,
+      "phrase": "building",
+      "phrase_scores": {
+        "building": 0.3242
+      },
+      "mask_area": 8717,
+      "mask_iou_score": 0.9064,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 19,
+      "category": "building",
+      "bbox": [
+        602.5,
+        0.24,
+        768.45,
+        60.5
+      ],
+      "detection_confidence": 0.3144,
+      "phrase": "building",
+      "phrase_scores": {
+        "building": 0.3144
+      },
+      "mask_area": 5954,
+      "mask_iou_score": 0.9654,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 20,
+      "category": "car",
+      "bbox": [
+        426.54,
+        220.75,
+        452.48,
+        236.26
+      ],
+      "detection_confidence": 0.307,
+      "phrase": "car",
+      "phrase_scores": {
+        "car": 0.307
+      },
+      "mask_area": 312,
+      "mask_iou_score": 0.813,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 21,
+      "category": "truck",
+      "bbox": [
+        1219.95,
+        394.3,
+        1399.52,
+        582.0
+      ],
+      "detection_confidence": 0.3055,
+      "phrase": "truck building",
+      "phrase_scores": {
+        "truck building": 0.3055
+      },
+      "mask_area": 16424,
+      "mask_iou_score": 0.9441,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 22,
+      "category": "tree",
+      "bbox": [
+        1297.39,
+        633.04,
+        1397.39,
+        759.26
+      ],
+      "detection_confidence": 0.3042,
+      "phrase": "tree",
+      "phrase_scores": {
+        "tree": 0.3042
+      },
+      "mask_area": 7780,
+      "mask_iou_score": 0.8473,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 23,
+      "category": "car",
+      "bbox": [
+        1082.34,
+        280.9,
+        1105.08,
+        293.03
+      ],
+      "detection_confidence": 0.3024,
+      "phrase": "car",
+      "phrase_scores": {
+        "car": 0.3024
+      },
+      "mask_area": 263,
+      "mask_iou_score": 0.9013,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 24,
+      "category": "bicycle",
+      "bbox": [
+        199.26,
+        651.29,
+        240.23,
+        702.22
+      ],
+      "detection_confidence": 0.3022,
+      "phrase": "bicycle motorcycle",
+      "phrase_scores": {
+        "bicycle motorcycle": 0.3022
+      },
+      "mask_area": 1003,
+      "mask_iou_score": 0.9107,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 25,
+      "category": "bus",
+      "bbox": [
+        987.95,
+        226.94,
+        1033.42,
+        257.06
+      ],
+      "detection_confidence": 0.3017,
+      "phrase": "bus",
+      "phrase_scores": {
+        "bus": 0.3017
+      },
+      "mask_area": 1017,
+      "mask_iou_score": 0.9338,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 26,
+      "category": "car",
+      "bbox": [
+        1096.71,
+        380.07,
+        1118.75,
+        393.72
+      ],
+      "detection_confidence": 0.3014,
+      "phrase": "car",
+      "phrase_scores": {
+        "car": 0.3014
+      },
+      "mask_area": 286,
+      "mask_iou_score": 0.9093,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 27,
+      "category": "car",
+      "bbox": [
+        655.66,
+        360.73,
+        676.72,
+        376.16
+      ],
+      "detection_confidence": 0.299,
+      "phrase": "black sedan car",
+      "phrase_scores": {
+        "black sedan car": 0.299
+      },
+      "mask_area": 279,
+      "mask_iou_score": 0.8325,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 28,
+      "category": "car",
+      "bbox": [
+        1230.03,
+        271.84,
+        1249.55,
+        286.57
+      ],
+      "detection_confidence": 0.296,
+      "phrase": "car",
+      "phrase_scores": {
+        "car": 0.296
+      },
+      "mask_area": 252,
+      "mask_iou_score": 0.8438,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 29,
+      "category": "tree",
+      "bbox": [
+        858.91,
+        580.18,
+        1068.81,
+        715.41
+      ],
+      "detection_confidence": 0.2943,
+      "phrase": "tree",
+      "phrase_scores": {
+        "tree": 0.2943
+      },
+      "mask_area": 18448,
+      "mask_iou_score": 0.9533,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 30,
+      "category": "building",
+      "bbox": [
+        432.92,
+        0.44,
+        570.2,
+        64.82
+      ],
+      "detection_confidence": 0.2938,
+      "phrase": "building",
+      "phrase_scores": {
+        "building": 0.2938
+      },
+      "mask_area": 5451,
+      "mask_iou_score": 0.9439,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 31,
+      "category": "van",
+      "bbox": [
+        1273.65,
+        547.11,
+        1310.64,
+        578.85
+      ],
+      "detection_confidence": 0.2936,
+      "phrase": "white van",
+      "phrase_scores": {
+        "white van": 0.2936
+      },
+      "mask_area": 723,
+      "mask_iou_score": 0.9178,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 32,
+      "category": "person",
+      "bbox": [
+        1102.31,
+        525.42,
+        1113.22,
+        547.56
+      ],
+      "detection_confidence": 0.2936,
+      "phrase": "person",
+      "phrase_scores": {
+        "person": 0.2936
+      },
+      "mask_area": 190,
+      "mask_iou_score": 0.7977,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 33,
+      "category": "car",
+      "bbox": [
+        426.76,
+        222.88,
+        441.29,
+        235.8
+      ],
+      "detection_confidence": 0.2923,
+      "phrase": "car",
+      "phrase_scores": {
+        "car": 0.2923
+      },
+      "mask_area": 210,
+      "mask_iou_score": 0.8419,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 34,
+      "category": "car",
+      "bbox": [
+        848.54,
+        236.95,
+        865.36,
+        251.24
+      ],
+      "detection_confidence": 0.2892,
+      "phrase": "car",
+      "phrase_scores": {
+        "car": 0.2892
+      },
+      "mask_area": 228,
+      "mask_iou_score": 0.9004,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 35,
+      "category": "person",
+      "bbox": [
+        1114.05,
+        436.72,
+        1124.46,
+        453.83
+      ],
+      "detection_confidence": 0.2871,
+      "phrase": "person",
+      "phrase_scores": {
+        "person": 0.2871
+      },
+      "mask_area": 167,
+      "mask_iou_score": 0.8398,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 36,
+      "category": "tree",
+      "bbox": [
+        1235.66,
+        274.36,
+        1297.17,
+        329.72
+      ],
+      "detection_confidence": 0.2837,
+      "phrase": "tree",
+      "phrase_scores": {
+        "tree": 0.2837
+      },
+      "mask_area": 2286,
+      "mask_iou_score": 0.9609,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 37,
+      "category": "person",
+      "bbox": [
+        1280.13,
+        771.19,
+        1290.69,
+        787.62
+      ],
+      "detection_confidence": 0.2832,
+      "phrase": "person",
+      "phrase_scores": {
+        "person": 0.2832
+      },
+      "mask_area": 239,
+      "mask_iou_score": 0.7635,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 38,
+      "category": "building",
+      "bbox": [
+        0.45,
+        186.22,
+        187.82,
+        347.96
+      ],
+      "detection_confidence": 0.2797,
+      "phrase": "building",
+      "phrase_scores": {
+        "building": 0.2797
+      },
+      "mask_area": 14470,
+      "mask_iou_score": 0.9644,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 39,
+      "category": "car",
+      "bbox": [
+        963.66,
+        448.03,
+        980.58,
+        461.94
+      ],
+      "detection_confidence": 0.2796,
+      "phrase": "car",
+      "phrase_scores": {
+        "car": 0.2796
+      },
+      "mask_area": 218,
+      "mask_iou_score": 0.8879,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 40,
+      "category": "car",
+      "bbox": [
+        318.99,
+        255.86,
+        340.07,
+        269.17
+      ],
+      "detection_confidence": 0.2764,
+      "phrase": "car",
+      "phrase_scores": {
+        "car": 0.2764
+      },
+      "mask_area": 289,
+      "mask_iou_score": 0.8307,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 41,
+      "category": "car",
+      "bbox": [
+        1117.86,
+        394.27,
+        1143.67,
+        408.56
+      ],
+      "detection_confidence": 0.2748,
+      "phrase": "car",
+      "phrase_scores": {
+        "car": 0.2748
+      },
+      "mask_area": 300,
+      "mask_iou_score": 0.9019,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 42,
+      "category": "car",
+      "bbox": [
+        1067.13,
+        293.39,
+        1091.48,
+        306.45
+      ],
+      "detection_confidence": 0.2741,
+      "phrase": "car",
+      "phrase_scores": {
+        "car": 0.2741
+      },
+      "mask_area": 284,
+      "mask_iou_score": 0.9082,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 43,
+      "category": "tree",
+      "bbox": [
+        1138.25,
+        688.34,
+        1226.6,
+        786.99
+      ],
+      "detection_confidence": 0.2719,
+      "phrase": "tree",
+      "phrase_scores": {
+        "tree": 0.2719
+      },
+      "mask_area": 6628,
+      "mask_iou_score": 0.9249,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 44,
+      "category": "car",
+      "bbox": [
+        1336.71,
+        497.25,
+        1354.35,
+        512.35
+      ],
+      "detection_confidence": 0.2715,
+      "phrase": "car",
+      "phrase_scores": {
+        "car": 0.2715
+      },
+      "mask_area": 256,
+      "mask_iou_score": 0.8785,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 45,
+      "category": "car",
+      "bbox": [
+        1044.2,
+        287.34,
+        1068.16,
+        299.56
+      ],
+      "detection_confidence": 0.2685,
+      "phrase": "car",
+      "phrase_scores": {
+        "car": 0.2685
+      },
+      "mask_area": 292,
+      "mask_iou_score": 0.8926,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 46,
+      "category": "motorcycle",
+      "bbox": [
+        770.69,
+        215.66,
+        796.71,
+        236.25
+      ],
+      "detection_confidence": 0.2676,
+      "phrase": "motorcycle",
+      "phrase_scores": {
+        "motorcycle": 0.2676
+      },
+      "mask_area": 457,
+      "mask_iou_score": 0.8253,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 47,
+      "category": "person",
+      "bbox": [
+        1289.44,
+        768.83,
+        1302.37,
+        787.13
+      ],
+      "detection_confidence": 0.2634,
+      "phrase": "person",
+      "phrase_scores": {
+        "person": 0.2634
+      },
+      "mask_area": 369,
+      "mask_iou_score": 0.8144,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 48,
+      "category": "building",
+      "bbox": [
+        0.58,
+        79.5,
+        237.43,
+        240.96
+      ],
+      "detection_confidence": 0.2621,
+      "phrase": "building",
+      "phrase_scores": {
+        "building": 0.2621
+      },
+      "mask_area": 26367,
+      "mask_iou_score": 0.9523,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 49,
+      "category": "car",
+      "bbox": [
+        1172.18,
+        383.22,
+        1200.46,
+        399.41
+      ],
+      "detection_confidence": 0.2616,
+      "phrase": "car",
+      "phrase_scores": {
+        "car": 0.2616
+      },
+      "mask_area": 420,
+      "mask_iou_score": 0.9207,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 50,
+      "category": "car",
+      "bbox": [
+        669.47,
+        150.46,
+        680.05,
+        159.64
+      ],
+      "detection_confidence": 0.2609,
+      "phrase": "car",
+      "phrase_scores": {
+        "car": 0.2609
+      },
+      "mask_area": 92,
+      "mask_iou_score": 0.7791,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 51,
+      "category": "truck",
+      "bbox": [
+        472.23,
+        573.94,
+        563.31,
+        657.05
+      ],
+      "detection_confidence": 0.2602,
+      "phrase": "truck",
+      "phrase_scores": {
+        "truck": 0.2602
+      },
+      "mask_area": 5616,
+      "mask_iou_score": 0.9737,
+      "mask_source": "sam2",
+      "mask_empty": false
+    },
+    {
+      "instance_id": 52,
+      "category": "building",
+      "bbox": [
+        233.69,
+        569.89,
+        609.59,
+        787.0
+      ],
+      "detection_confidence": 0.2511,
+      "phrase": "building",
+      "phrase_scores": {
+        "building": 0.2511
+      },
+      "mask_area": 53052,
+      "mask_iou_score": 0.9715,
+      "mask_source": "sam2",
+      "mask_empty": false
+    }
+  ],
+  "roles": [
+    {
+      "instance_id": 1,
+      "target_score": 0.3367,
+      "anchor_score": 0.481,
+      "context_score": 0.0,
+      "distractor_score": 0.0,
+      "uncertainty": 0.6492,
+      "roles": [
+        "target_candidate",
+        "anchor_candidate"
+      ],
+      "best_anchor_id": 4,
+      "best_target_id": 2
+    },
+    {
+      "instance_id": 2,
+      "target_score": 0.2439,
+      "anchor_score": 0.4099,
+      "context_score": 0.0,
+      "distractor_score": 0.0,
+      "uncertainty": 0.7672,
+      "roles": [
+        "target_candidate",
+        "anchor_candidate"
+      ],
+      "best_anchor_id": 3,
+      "best_target_id": 20
+    },
+    {
+      "instance_id": 3,
+      "target_score": 0.2054,
+      "anchor_score": 0.4062,
+      "context_score": 0.0,
+      "distractor_score": 0.0,
+      "uncertainty": 0.772,
+      "roles": [
+        "target_candidate",
+        "anchor_candidate"
+      ],
+      "best_anchor_id": 1,
+      "best_target_id": 2
+    },
+    {
+      "instance_id": 4,
+      "target_score": 0.3649,
+      "anchor_score": 0.2412,
+      "context_score": 0.0,
+      "distractor_score": 0.0,
+      "uncertainty": 0.8135,
+      "roles": [
+        "target_candidate",
+        "anchor_candidate"
+      ],
+      "best_anchor_id": 31,
+      "best_target_id": 1
+    },
+    {
+      "instance_id": 5,
+      "target_score": 0.3594,
+      "anchor_score": 0.2376,
+      "context_score": 0.0,
+      "distractor_score": 0.0,
+      "uncertainty": 0.8208,
+      "roles": [
+        "target_candidate",
+        "anchor_candidate"
+      ],
+      "best_anchor_id": 4,
+      "best_target_id": 1
+    },
+    {
+      "instance_id": 6,
+      "target_score": 0.3053,
+      "anchor_score": 0.2019,
+      "context_score": 0.0,
+      "distractor_score": 0.0,
+      "uncertainty": 0.8749,
+      "roles": [
+        "target_candidate",
+        "anchor_candidate"
+      ],
+      "best_anchor_id": 1,
+      "best_target_id": 1
+    },
+    {
+      "instance_id": 7,
+      "target_score": 0.0,
+      "anchor_score": 0.0,
+      "context_score": 0.6,
+      "distractor_score": 0.0,
+      "uncertainty": 0.581,
+      "roles": [
+        "context"
+      ],
+      "best_anchor_id": 3,
+      "best_target_id": null
+    },
+    {
+      "instance_id": 8,
+      "target_score": 0.3815,
+      "anchor_score": 0.2043,
+      "context_score": 0.0,
+      "distractor_score": 0.0,
+      "uncertainty": 0.8041,
+      "roles": [
+        "target_candidate",
+        "anchor_candidate"
+      ],
+      "best_anchor_id": 4,
+      "best_target_id": 1
+    },
+    {
+      "instance_id": 9,
+      "target_score": 0.0,
+      "anchor_score": 0.0,
+      "context_score": 0.6,
+      "distractor_score": 0.0,
+      "uncertainty": 0.5877,
+      "roles": [
+        "context"
+      ],
+      "best_anchor_id": 4,
+      "best_target_id": null
+    },
+    {
+      "instance_id": 10,
+      "target_score": 0.0,
+      "anchor_score": 0.0,
+      "context_score": 0.6,
+      "distractor_score": 0.0,
+      "uncertainty": 0.5885,
+      "roles": [
+        "context"
+      ],
+      "best_anchor_id": 31,
+      "best_target_id": null
+    },
+    {
+      "instance_id": 11,
+      "target_score": 0.0,
+      "anchor_score": 0.0,
+      "context_score": 0.6,
+      "distractor_score": 0.0,
+      "uncertainty": 0.5939,
+      "roles": [
+        "context"
+      ],
+      "best_anchor_id": 3,
+      "best_target_id": null
+    },
+    {
+      "instance_id": 12,
+      "target_score": 0.0,
+      "anchor_score": 0.0,
+      "context_score": 0.6,
+      "distractor_score": 0.0,
+      "uncertainty": 0.5975,
+      "roles": [
+        "context"
+      ],
+      "best_anchor_id": 3,
+      "best_target_id": null
+    },
+    {
+      "instance_id": 13,
+      "target_score": 0.0,
+      "anchor_score": 0.1506,
+      "context_score": 0.0,
+      "distractor_score": 0.2842,
+      "uncertainty": 1.0,
+      "roles": [
+        "anchor_candidate"
+      ],
+      "best_anchor_id": 3,
+      "best_target_id": 15
+    },
+    {
+      "instance_id": 14,
+      "target_score": 0.0,
+      "anchor_score": 0.0,
+      "context_score": 0.0,
+      "distractor_score": 0.3325,
+      "uncertainty": 1.0,
+      "roles": [
+        "uncertain"
+      ],
+      "best_anchor_id": 1,
+      "best_target_id": null
+    },
+    {
+      "instance_id": 15,
+      "target_score": 0.3306,
+      "anchor_score": 0.177,
+      "context_score": 0.0,
+      "distractor_score": 0.0,
+      "uncertainty": 0.8703,
+      "roles": [
+        "target_candidate",
+        "anchor_candidate"
+      ],
+      "best_anchor_id": 3,
+      "best_target_id": 1
+    },
+    {
+      "instance_id": 16,
+      "target_score": 0.0,
+      "anchor_score": 0.0,
+      "context_score": 0.0,
+      "distractor_score": 0.3281,
+      "uncertainty": 1.0,
+      "roles": [
+        "uncertain"
+      ],
+      "best_anchor_id": 31,
+      "best_target_id": null
+    },
+    {
+      "instance_id": 17,
+      "target_score": 0.0,
+      "anchor_score": 0.0,
+      "context_score": 0.6,
+      "distractor_score": 0.0,
+      "uncertainty": 0.6025,
+      "roles": [
+        "context"
+      ],
+      "best_anchor_id": 3,
+      "best_target_id": null
+    },
+    {
+      "instance_id": 18,
+      "target_score": 0.0,
+      "anchor_score": 0.0,
+      "context_score": 0.6,
+      "distractor_score": 0.0,
+      "uncertainty": 0.6027,
+      "roles": [
+        "context"
+      ],
+      "best_anchor_id": 1,
+      "best_target_id": null
+    },
+    {
+      "instance_id": 19,
+      "target_score": 0.0,
+      "anchor_score": 0.0,
+      "context_score": 0.6,
+      "distractor_score": 0.0,
+      "uncertainty": 0.6057,
+      "roles": [
+        "context"
+      ],
+      "best_anchor_id": 3,
+      "best_target_id": null
+    },
+    {
+      "instance_id": 20,
+      "target_score": 0.307,
+      "anchor_score": 0.1644,
+      "context_score": 0.0,
+      "distractor_score": 0.0,
+      "uncertainty": 0.9009,
+      "roles": [
+        "target_candidate",
+        "anchor_candidate"
+      ],
+      "best_anchor_id": 2,
+      "best_target_id": 1
+    },
+    {
+      "instance_id": 21,
+      "target_score": 0.1169,
+      "anchor_score": 0.1925,
+      "context_score": 0.0,
+      "distractor_score": 0.2467,
+      "uncertainty": 1.0,
+      "roles": [
+        "anchor_candidate"
+      ],
+      "best_anchor_id": 3,
+      "best_target_id": 1
+    },
+    {
+      "instance_id": 22,
+      "target_score": 0.0,
+      "anchor_score": 0.0,
+      "context_score": 0.6,
+      "distractor_score": 0.0,
+      "uncertainty": 0.6087,
+      "roles": [
+        "context"
+      ],
+      "best_anchor_id": 3,
+      "best_target_id": null
+    },
+    {
+      "instance_id": 23,
+      "target_score": 0.3024,
+      "anchor_score": 0.1905,
+      "context_score": 0.0,
+      "distractor_score": 0.0,
+      "uncertainty": 0.9069,
+      "roles": [
+        "target_candidate",
+        "anchor_candidate"
+      ],
+      "best_anchor_id": 3,
+      "best_target_id": 15
+    },
+    {
+      "instance_id": 24,
+      "target_score": 0.0,
+      "anchor_score": 0.0,
+      "context_score": 0.0,
+      "distractor_score": 0.3022,
+      "uncertainty": 1.0,
+      "roles": [
+        "uncertain"
+      ],
+      "best_anchor_id": 1,
+      "best_target_id": null
+    },
+    {
+      "instance_id": 25,
+      "target_score": 0.0,
+      "anchor_score": 0.1358,
+      "context_score": 0.0,
+      "distractor_score": 0.2607,
+      "uncertainty": 1.0,
+      "roles": [
+        "uncertain"
+      ],
+      "best_anchor_id": 3,
+      "best_target_id": 15
+    },
+    {
+      "instance_id": 26,
+      "target_score": 0.3014,
+      "anchor_score": 0.1899,
+      "context_score": 0.0,
+      "distractor_score": 0.0,
+      "uncertainty": 0.9082,
+      "roles": [
+        "target_candidate",
+        "anchor_candidate"
+      ],
+      "best_anchor_id": 21,
+      "best_target_id": 2
+    },
+    {
+      "instance_id": 27,
+      "target_score": 0.2691,
+      "anchor_score": 0.1779,
+      "context_score": 0.0,
+      "distractor_score": 0.2186,
+      "uncertainty": 0.9412,
+      "roles": [
+        "target_candidate",
+        "anchor_candidate"
+      ],
+      "best_anchor_id": 4,
+      "best_target_id": 2
+    },
+    {
+      "instance_id": 28,
+      "target_score": 0.296,
+      "anchor_score": 0.1865,
+      "context_score": 0.0,
+      "distractor_score": 0.2084,
+      "uncertainty": 0.9152,
+      "roles": [
+        "target_candidate",
+        "anchor_candidate"
+      ],
+      "best_anchor_id": 3,
+      "best_target_id": 15
+    },
+    {
+      "instance_id": 29,
+      "target_score": 0.0,
+      "anchor_score": 0.0,
+      "context_score": 0.6,
+      "distractor_score": 0.0,
+      "uncertainty": 0.6117,
+      "roles": [
+        "context"
+      ],
+      "best_anchor_id": 3,
+      "best_target_id": null
+    },
+    {
+      "instance_id": 30,
+      "target_score": 0.0,
+      "anchor_score": 0.0,
+      "context_score": 0.6,
+      "distractor_score": 0.0,
+      "uncertainty": 0.6119,
+      "roles": [
+        "context"
+      ],
+      "best_anchor_id": 3,
+      "best_target_id": null
+    },
+    {
+      "instance_id": 31,
+      "target_score": 0.1485,
+      "anchor_score": 0.2936,
+      "context_score": 0.0,
+      "distractor_score": 0.2074,
+      "uncertainty": 0.9183,
+      "roles": [
+        "anchor_candidate"
+      ],
+      "best_anchor_id": 3,
+      "best_target_id": 1
+    },
+    {
+      "instance_id": 32,
+      "target_score": 0.0,
+      "anchor_score": 0.0,
+      "context_score": 0.0,
+      "distractor_score": 0.2936,
+      "uncertainty": 1.0,
+      "roles": [
+        "uncertain"
+      ],
+      "best_anchor_id": 31,
+      "best_target_id": null
+    },
+    {
+      "instance_id": 33,
+      "target_score": 0.2923,
+      "anchor_score": 0.1565,
+      "context_score": 0.0,
+      "distractor_score": 0.2069,
+      "uncertainty": 0.92,
+      "roles": [
+        "target_candidate",
+        "anchor_candidate"
+      ],
+      "best_anchor_id": 2,
+      "best_target_id": 1
+    },
+    {
+      "instance_id": 34,
+      "target_score": 0.2892,
+      "anchor_score": 0.1822,
+      "context_score": 0.0,
+      "distractor_score": 0.2056,
+      "uncertainty": 0.9241,
+      "roles": [
+        "target_candidate",
+        "anchor_candidate"
+      ],
+      "best_anchor_id": 3,
+      "best_target_id": 15
+    },
+    {
+      "instance_id": 35,
+      "target_score": 0.0,
+      "anchor_score": 0.0,
+      "context_score": 0.0,
+      "distractor_score": 0.2871,
+      "uncertainty": 1.0,
+      "roles": [
+        "uncertain"
+      ],
+      "best_anchor_id": 21,
+      "best_target_id": null
+    },
+    {
+      "instance_id": 36,
+      "target_score": 0.0,
+      "anchor_score": 0.0,
+      "context_score": 0.6,
+      "distractor_score": 0.0,
+      "uncertainty": 0.6149,
+      "roles": [
+        "context"
+      ],
+      "best_anchor_id": 3,
+      "best_target_id": null
+    },
+    {
+      "instance_id": 37,
+      "target_score": 0.0,
+      "anchor_score": 0.0,
+      "context_score": 0.0,
+      "distractor_score": 0.2832,
+      "uncertainty": 1.0,
+      "roles": [
+        "uncertain"
+      ],
+      "best_anchor_id": 3,
+      "best_target_id": null
+    },
+    {
+      "instance_id": 38,
+      "target_score": 0.0,
+      "anchor_score": 0.0,
+      "context_score": 0.6,
+      "distractor_score": 0.0,
+      "uncertainty": 0.6161,
+      "roles": [
+        "context"
+      ],
+      "best_anchor_id": 1,
+      "best_target_id": null
+    },
+    {
+      "instance_id": 39,
+      "target_score": 0.2796,
+      "anchor_score": 0.1762,
+      "context_score": 0.0,
+      "distractor_score": 0.2014,
+      "uncertainty": 0.9365,
+      "roles": [
+        "target_candidate",
+        "anchor_candidate"
+      ],
+      "best_anchor_id": 21,
+      "best_target_id": 1
+    },
+    {
+      "instance_id": 40,
+      "target_score": 0.2764,
+      "anchor_score": 0.148,
+      "context_score": 0.0,
+      "distractor_score": 0.2,
+      "uncertainty": 0.9406,
+      "roles": [
+        "target_candidate"
+      ],
+      "best_anchor_id": 2,
+      "best_target_id": 1
+    },
+    {
+      "instance_id": 41,
+      "target_score": 0.2748,
+      "anchor_score": 0.1731,
+      "context_score": 0.0,
+      "distractor_score": 0.1993,
+      "uncertainty": 0.9427,
+      "roles": [
+        "target_candidate",
+        "anchor_candidate"
+      ],
+      "best_anchor_id": 21,
+      "best_target_id": 2
+    },
+    {
+      "instance_id": 42,
+      "target_score": 0.2741,
+      "anchor_score": 0.1727,
+      "context_score": 0.0,
+      "distractor_score": 0.199,
+      "uncertainty": 0.9437,
+      "roles": [
+        "target_candidate",
+        "anchor_candidate"
+      ],
+      "best_anchor_id": 3,
+      "best_target_id": 15
+    },
+    {
+      "instance_id": 43,
+      "target_score": 0.0,
+      "anchor_score": 0.0,
+      "context_score": 0.6,
+      "distractor_score": 0.0,
+      "uncertainty": 0.6184,
+      "roles": [
+        "context"
+      ],
+      "best_anchor_id": 3,
+      "best_target_id": null
+    },
+    {
+      "instance_id": 44,
+      "target_score": 0.2308,
+      "anchor_score": 0.1711,
+      "context_score": 0.0,
+      "distractor_score": 0.2089,
+      "uncertainty": 0.9878,
+      "roles": [
+        "target_candidate",
+        "anchor_candidate"
+      ],
+      "best_anchor_id": 3,
+      "best_target_id": 1
+    },
+    {
+      "instance_id": 45,
+      "target_score": 0.2685,
+      "anchor_score": 0.1692,
+      "context_score": 0.0,
+      "distractor_score": 0.1964,
+      "uncertainty": 0.9509,
+      "roles": [
+        "target_candidate",
+        "anchor_candidate"
+      ],
+      "best_anchor_id": 3,
+      "best_target_id": 15
+    },
+    {
+      "instance_id": 46,
+      "target_score": 0.0,
+      "anchor_score": 0.0,
+      "context_score": 0.0,
+      "distractor_score": 0.2676,
+      "uncertainty": 1.0,
+      "roles": [
+        "uncertain"
+      ],
+      "best_anchor_id": 3,
+      "best_target_id": null
+    },
+    {
+      "instance_id": 47,
+      "target_score": 0.0,
+      "anchor_score": 0.0,
+      "context_score": 0.0,
+      "distractor_score": 0.2634,
+      "uncertainty": 1.0,
+      "roles": [
+        "uncertain"
+      ],
+      "best_anchor_id": 3,
+      "best_target_id": null
+    },
+    {
+      "instance_id": 48,
+      "target_score": 0.0,
+      "anchor_score": 0.0,
+      "context_score": 0.6,
+      "distractor_score": 0.0,
+      "uncertainty": 0.6214,
+      "roles": [
+        "context"
+      ],
+      "best_anchor_id": 1,
+      "best_target_id": null
+    },
+    {
+      "instance_id": 49,
+      "target_score": 0.2616,
+      "anchor_score": 0.1648,
+      "context_score": 0.0,
+      "distractor_score": 0.1932,
+      "uncertainty": 0.9599,
+      "roles": [
+        "target_candidate",
+        "anchor_candidate"
+      ],
+      "best_anchor_id": 21,
+      "best_target_id": 2
+    },
+    {
+      "instance_id": 50,
+      "target_score": 0.2609,
+      "anchor_score": 0.1397,
+      "context_score": 0.0,
+      "distractor_score": 0.1928,
+      "uncertainty": 0.9609,
+      "roles": [
+        "target_candidate"
+      ],
+      "best_anchor_id": 3,
+      "best_target_id": 1
+    },
+    {
+      "instance_id": 51,
+      "target_score": 0.0995,
+      "anchor_score": 0.1639,
+      "context_score": 0.0,
+      "distractor_score": 0.2176,
+      "uncertainty": 1.0,
+      "roles": [
+        "anchor_candidate"
+      ],
+      "best_anchor_id": 3,
+      "best_target_id": 1
+    },
+    {
+      "instance_id": 52,
+      "target_score": 0.0,
+      "anchor_score": 0.0,
+      "context_score": 0.6,
+      "distractor_score": 0.0,
+      "uncertainty": 0.6247,
+      "roles": [
+        "context"
+      ],
+      "best_anchor_id": 3,
+      "best_target_id": null
+    }
+  ],
+  "mask_file": "cache/masks_eval/eval_test_02154.npz",
+  "timings": {
+    "parse_seconds": 0.0,
+    "detect_seconds": 0.085,
+    "segment_seconds": 0.246,
+    "roles_seconds": 0.017
+  },
+  "config": {
+    "detector_model": "IDEA-Research/grounding-dino-tiny",
+    "detector_revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+    "box_threshold": 0.25,
+    "text_threshold": 0.2,
+    "nms_iou_threshold": 0.5,
+    "max_instances": 100,
+    "sam2_model": "facebook/sam2.1-hiera-base-plus",
+    "sam2_revision": "b7320756a13354e7530a63935656d35b2f91a290",
+    "role_thresholds": {
+      "target_min_score": 0.2,
+      "anchor_min_score": 0.15,
+      "context_min_score": 0.5,
+      "distractor_min_score": 0.5,
+      "uncertain_margin": 0.15
+    }
+  }
+}

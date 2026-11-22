@@ -1,0 +1,31 @@
+# Data and model weights (never commit)
+data/
+checkpoints/
+cache/
+.venvs/
+*.pth
+*.pt
+*.safetensors
+*.bin
+
+# Third-party upstream (clone separately; see third_party/README.md)
+third_party/AerialVG
+third_party/aerialvg_assets/
+
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.eggs/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Logs
+*.log

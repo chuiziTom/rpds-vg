@@ -1,0 +1,10 @@
+{
+  "timestamp": "2026-11-22T15:17:15",
+  "models": {
+    "qwen3-4b-instruct-2507": {
+      "repo_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "snapshot_path": "/home/20261024_1/.cache/huggingface/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554"
+    }
+  }
+}

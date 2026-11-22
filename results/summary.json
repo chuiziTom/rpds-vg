@@ -1,0 +1,990 @@
+{
+  "conditions": {
+    "original": {
+      "n": 150,
+      "top1_acc": 0.38666666666666666,
+      "top5_acc": 0.8,
+      "mean_iou": 0.34852076187108955,
+      "mean_latency_ms": 108.42962000000001,
+      "mean_suppression_ratio": 0.0,
+      "mean_weight_loss": 0.0
+    },
+    "random": {
+      "n": 150,
+      "top1_acc": 0.4,
+      "top5_acc": 0.78,
+      "mean_iou": 0.36105946766833463,
+      "mean_latency_ms": 102.61046666666668,
+      "mean_suppression_ratio": 0.10660927556601653,
+      "mean_weight_loss": 126183.93867675781
+    },
+    "target_only": {
+      "n": 150,
+      "top1_acc": 0.38,
+      "top5_acc": 0.7266666666666667,
+      "mean_iou": 0.3449204104114324,
+      "mean_latency_ms": 102.50859333333334,
+      "mean_suppression_ratio": 0.29214313129607933,
+      "mean_weight_loss": 0.0
+    },
+    "target_anchor": {
+      "n": 150,
+      "top1_acc": 0.4,
+      "top5_acc": 0.76,
+      "mean_iou": 0.3585994402039796,
+      "mean_latency_ms": 102.52185333333334,
+      "mean_suppression_ratio": 0.278979160868597,
+      "mean_weight_loss": 0.0
+    },
+    "rpds_soft": {
+      "n": 150,
+      "top1_acc": 0.36666666666666664,
+      "top5_acc": 0.8333333333333334,
+      "mean_iou": 0.3295932308956981,
+      "mean_latency_ms": 102.40297333333334,
+      "mean_suppression_ratio": 0.278979160868597,
+      "mean_weight_loss": 127493.67523030599
+    }
+  },
+  "paired_vs_original": {
+    "random": {
+      "mean_delta_iou": 0.012538705797245106,
+      "bootstrap_iou": {
+        "mean": 0.012538705797245106,
+        "ci_low": -0.026424749241986623,
+        "ci_high": 0.05156342413757617
+      },
+      "mean_delta_top1_acc": 0.013333333333333334,
+      "bootstrap_top1": {
+        "mean": 0.013333333333333334,
+        "ci_low": -0.03333333333333333,
+        "ci_high": 0.06
+      },
+      "wins": 35,
+      "losses": 34,
+      "ties": 81
+    },
+    "target_only": {
+      "mean_delta_iou": -0.0036003514596571525,
+      "bootstrap_iou": {
+        "mean": -0.0036003514596571525,
+        "ci_low": -0.049336797793007765,
+        "ci_high": 0.042818565395350255
+      },
+      "mean_delta_top1_acc": -0.006666666666666667,
+      "bootstrap_top1": {
+        "mean": -0.006666666666666667,
+        "ci_low": -0.06,
+        "ci_high": 0.04666666666666667
+      },
+      "wins": 40,
+      "losses": 34,
+      "ties": 76
+    },
+    "target_anchor": {
+      "mean_delta_iou": 0.010078678332890074,
+      "bootstrap_iou": {
+        "mean": 0.010078678332890074,
+        "ci_low": -0.022906176952567574,
+        "ci_high": 0.04617054230362795
+      },
+      "mean_delta_top1_acc": 0.013333333333333334,
+      "bootstrap_top1": {
+        "mean": 0.013333333333333334,
+        "ci_low": -0.02666666666666667,
+        "ci_high": 0.05333333333333334
+      },
+      "wins": 41,
+      "losses": 30,
+      "ties": 79
+    },
+    "rpds_soft": {
+      "mean_delta_iou": -0.018927530975391467,
+      "bootstrap_iou": {
+        "mean": -0.018927530975391467,
+        "ci_low": -0.044245493289393686,
+        "ci_high": 0.005941996295936405
+      },
+      "mean_delta_top1_acc": -0.02,
+      "bootstrap_top1": {
+        "mean": -0.02,
+        "ci_low": -0.04666666666666667,
+        "ci_high": 0.006666666666666667
+      },
+      "wins": 31,
+      "losses": 33,
+      "ties": 86
+    }
+  },
+  "by_stratum": {
+    "attribute_only": {
+      "original": {
+        "n": 15,
+        "top1_iou": 0.12225593471278746
+      },
+      "random": {
+        "n": 15,
+        "top1_iou": 0.17698713938395183
+      },
+      "target_only": {
+        "n": 15,
+        "top1_iou": 0.18479897476111848
+      },
+      "target_anchor": {
+        "n": 15,
+        "top1_iou": 0.1846416221000254
+      },
+      "rpds_soft": {
+        "n": 15,
+        "top1_iou": 0.12218365532656511
+      }
+    },
+    "multi_anchor": {
+      "original": {
+        "n": 30,
+        "top1_iou": 0.3915331014742454
+      },
+      "random": {
+        "n": 30,
+        "top1_iou": 0.3902248330414295
+      },
+      "target_only": {
+        "n": 30,
+        "top1_iou": 0.3975402757525444
+      },
+      "target_anchor": {
+        "n": 30,
+        "top1_iou": 0.35418189503252506
+      },
+      "rpds_soft": {
+        "n": 30,
+        "top1_iou": 0.3908046055585146
+      }
+    },
+    "small_target": {
+      "original": {
+        "n": 30,
+        "top1_iou": 0.23073423951864241
+      },
+      "random": {
+        "n": 30,
+        "top1_iou": 0.25997219383716585
+      },
+      "target_only": {
+        "n": 30,
+        "top1_iou": 0.20422120913863182
+      },
+      "target_anchor": {
+        "n": 30,
+        "top1_iou": 0.2579518779491385
+      },
+      "rpds_soft": {
+        "n": 30,
+        "top1_iou": 0.1391284468273322
+      }
+    },
+    "relation": {
+      "original": {
+        "n": 75,
+        "top1_iou": 0.42368340040246644
+      },
+      "random": {
+        "n": 75,
+        "top1_iou": 0.4266426967084408
+      },
+      "target_only": {
+        "n": 75,
+        "top1_iou": 0.4121764319141706
+      },
+      "target_anchor": {
+        "n": 75,
+        "top1_iou": 0.4354170467952887
+      },
+      "rpds_soft": {
+        "n": 75,
+        "top1_iou": 0.4227765097717444
+      }
+    }
+  },
+  "all_pairs": {
+    "random_vs_original": {
+      "left": "random",
+      "right": "original",
+      "n": 150,
+      "delta_iou": {
+        "mean": 0.012538705797245106,
+        "ci_low": -0.026568911912695812,
+        "ci_high": 0.050782830211333924
+      },
+      "delta_top1": {
+        "mean": 0.013333333333333334,
+        "ci_low": -0.03333333333333333,
+        "ci_high": 0.06
+      },
+      "wins": 35,
+      "losses": 34,
+      "ties": 81,
+      "sign_test_p_iou": 1.0
+    },
+    "target_only_vs_original": {
+      "left": "target_only",
+      "right": "original",
+      "n": 150,
+      "delta_iou": {
+        "mean": -0.0036003514596571525,
+        "ci_low": -0.04925969667701671,
+        "ci_high": 0.04664237446710464
+      },
+      "delta_top1": {
+        "mean": -0.006666666666666667,
+        "ci_low": -0.06,
+        "ci_high": 0.05333333333333334
+      },
+      "wins": 40,
+      "losses": 34,
+      "ties": 76,
+      "sign_test_p_iou": 0.5613807442989819
+    },
+    "target_anchor_vs_original": {
+      "left": "target_anchor",
+      "right": "original",
+      "n": 150,
+      "delta_iou": {
+        "mean": 0.010078678332890074,
+        "ci_low": -0.02451119711063802,
+        "ci_high": 0.044976632143448415
+      },
+      "delta_top1": {
+        "mean": 0.013333333333333334,
+        "ci_low": -0.02666666666666667,
+        "ci_high": 0.05333333333333334
+      },
+      "wins": 41,
+      "losses": 30,
+      "ties": 79,
+      "sign_test_p_iou": 0.23509756240834184
+    },
+    "rpds_soft_vs_original": {
+      "left": "rpds_soft",
+      "right": "original",
+      "n": 150,
+      "delta_iou": {
+        "mean": -0.018927530975391467,
+        "ci_low": -0.04454846093834688,
+        "ci_high": 0.005904715908380844
+      },
+      "delta_top1": {
+        "mean": -0.02,
+        "ci_low": -0.04666666666666667,
+        "ci_high": 0.006666666666666667
+      },
+      "wins": 31,
+      "losses": 33,
+      "ties": 86,
+      "sign_test_p_iou": 0.9006532462520331
+    },
+    "target_anchor_vs_target_only": {
+      "left": "target_anchor",
+      "right": "target_only",
+      "n": 150,
+      "delta_iou": {
+        "mean": 0.013679029792547226,
+        "ci_low": -0.02737877534252281,
+        "ci_high": 0.050877261779581476
+      },
+      "delta_top1": {
+        "mean": 0.02,
+        "ci_low": -0.02666666666666667,
+        "ci_high": 0.06666666666666667
+      },
+      "wins": 28,
+      "losses": 25,
+      "ties": 97,
+      "sign_test_p_iou": 0.7838463022094988
+    },
+    "target_anchor_vs_random": {
+      "left": "target_anchor",
+      "right": "random",
+      "n": 150,
+      "delta_iou": {
+        "mean": -0.0024600274643550315,
+        "ci_low": -0.05212748523242772,
+        "ci_high": 0.04760906769374071
+      },
+      "delta_top1": {
+        "mean": 0.0,
+        "ci_low": -0.05333333333333334,
+        "ci_high": 0.06
+      },
+      "wins": 37,
+      "losses": 39,
+      "ties": 74,
+      "sign_test_p_iou": 0.9087769252754921
+    },
+    "rpds_soft_vs_random": {
+      "left": "rpds_soft",
+      "right": "random",
+      "n": 150,
+      "delta_iou": {
+        "mean": -0.031466236772636574,
+        "ci_low": -0.07946939055000743,
+        "ci_high": 0.016544910913954165
+      },
+      "delta_top1": {
+        "mean": -0.03333333333333333,
+        "ci_low": -0.08666666666666667,
+        "ci_high": 0.02
+      },
+      "wins": 30,
+      "losses": 40,
+      "ties": 80,
+      "sign_test_p_iou": 0.2819789217936561
+    },
+    "rpds_soft_vs_target_only": {
+      "left": "rpds_soft",
+      "right": "target_only",
+      "n": 150,
+      "delta_iou": {
+        "mean": -0.015327179515734314,
+        "ci_low": -0.06630027323503357,
+        "ci_high": 0.03149258531459295
+      },
+      "delta_top1": {
+        "mean": -0.013333333333333334,
+        "ci_low": -0.07333333333333333,
+        "ci_high": 0.04
+      },
+      "wins": 33,
+      "losses": 40,
+      "ties": 77,
+      "sign_test_p_iou": 0.4827885568440213
+    },
+    "rpds_soft_vs_target_anchor": {
+      "left": "rpds_soft",
+      "right": "target_anchor",
+      "n": 150,
+      "delta_iou": {
+        "mean": -0.02900620930828154,
+        "ci_low": -0.07108843428672601,
+        "ci_high": 0.01222790135660519
+      },
+      "delta_top1": {
+        "mean": -0.03333333333333333,
+        "ci_low": -0.08,
+        "ci_high": 0.013333333333333334
+      },
+      "wins": 30,
+      "losses": 41,
+      "ties": 79,
+      "sign_test_p_iou": 0.23509756240834184
+    }
+  },
+  "subgroups": {
+    "stratum:attribute_only": {
+      "original": {
+        "n": 15,
+        "top1_acc": 0.13333333333333333,
+        "top5_acc": 0.7333333333333333,
+        "mean_iou": 0.12225593471278746,
+        "mean_suppression_ratio": 0.0
+      },
+      "random": {
+        "n": 15,
+        "top1_acc": 0.2,
+        "top5_acc": 0.7333333333333333,
+        "mean_iou": 0.17698713938395183,
+        "mean_suppression_ratio": 0.10014191420340444
+      },
+      "target_only": {
+        "n": 15,
+        "top1_acc": 0.2,
+        "top5_acc": 0.5333333333333333,
+        "mean_iou": 0.18479897476111848,
+        "mean_suppression_ratio": 0.2743803145210085
+      },
+      "target_anchor": {
+        "n": 15,
+        "top1_acc": 0.2,
+        "top5_acc": 0.6,
+        "mean_iou": 0.1846416221000254,
+        "mean_suppression_ratio": 0.2681166109986348
+      },
+      "rpds_soft": {
+        "n": 15,
+        "top1_acc": 0.13333333333333333,
+        "top5_acc": 0.7333333333333333,
+        "mean_iou": 0.12218365532656511,
+        "mean_suppression_ratio": 0.2681166109986348
+      }
+    },
+    "target_candidates:>5": {
+      "original": {
+        "n": 134,
+        "top1_acc": 0.3805970149253731,
+        "top5_acc": 0.8059701492537313,
+        "mean_iou": 0.3444638573356084,
+        "mean_suppression_ratio": 0.0
+      },
+      "random": {
+        "n": 134,
+        "top1_acc": 0.3880597014925373,
+        "top5_acc": 0.7835820895522388,
+        "mean_iou": 0.3531057927479495,
+        "mean_suppression_ratio": 0.10402371704635674
+      },
+      "target_only": {
+        "n": 134,
+        "top1_acc": 0.3880597014925373,
+        "top5_acc": 0.753731343283582,
+        "mean_iou": 0.3515378231419,
+        "mean_suppression_ratio": 0.2812690041688301
+      },
+      "target_anchor": {
+        "n": 134,
+        "top1_acc": 0.39552238805970147,
+        "top5_acc": 0.7686567164179104,
+        "mean_iou": 0.35521482129984383,
+        "mean_suppression_ratio": 0.2712287538642754
+      },
+      "rpds_soft": {
+        "n": 134,
+        "top1_acc": 0.3582089552238806,
+        "top5_acc": 0.8283582089552238,
+        "mean_iou": 0.323195190822233,
+        "mean_suppression_ratio": 0.2712287538642754
+      }
+    },
+    "target_area:medium": {
+      "original": {
+        "n": 98,
+        "top1_acc": 0.40816326530612246,
+        "top5_acc": 0.8571428571428571,
+        "mean_iou": 0.36378527697821966,
+        "mean_suppression_ratio": 0.0
+      },
+      "random": {
+        "n": 98,
+        "top1_acc": 0.41836734693877553,
+        "top5_acc": 0.8367346938775511,
+        "mean_iou": 0.3773813717143268,
+        "mean_suppression_ratio": 0.11006751885462991
+      },
+      "target_only": {
+        "n": 98,
+        "top1_acc": 0.37755102040816324,
+        "top5_acc": 0.7551020408163265,
+        "mean_iou": 0.34003856602809107,
+        "mean_suppression_ratio": 0.29392290256795217
+      },
+      "target_anchor": {
+        "n": 98,
+        "top1_acc": 0.3979591836734694,
+        "top5_acc": 0.826530612244898,
+        "mean_iou": 0.35448665165684506,
+        "mean_suppression_ratio": 0.2865407303504215
+      },
+      "rpds_soft": {
+        "n": 98,
+        "top1_acc": 0.40816326530612246,
+        "top5_acc": 0.8775510204081632,
+        "mean_iou": 0.3628355185026113,
+        "mean_suppression_ratio": 0.2865407303504215
+      }
+    },
+    "parser:rule": {
+      "original": {
+        "n": 140,
+        "top1_acc": 0.38571428571428573,
+        "top5_acc": 0.8071428571428572,
+        "mean_iou": 0.34751653260817483,
+        "mean_suppression_ratio": 0.0
+      },
+      "random": {
+        "n": 140,
+        "top1_acc": 0.4,
+        "top5_acc": 0.7857142857142857,
+        "mean_iou": 0.36093765824501006,
+        "mean_suppression_ratio": 0.10696140741651124
+      },
+      "target_only": {
+        "n": 140,
+        "top1_acc": 0.38571428571428573,
+        "top5_acc": 0.7428571428571429,
+        "mean_iou": 0.3504199471357944,
+        "mean_suppression_ratio": 0.2935817317659576
+      },
+      "target_anchor": {
+        "n": 140,
+        "top1_acc": 0.4,
+        "top5_acc": 0.7785714285714286,
+        "mean_iou": 0.3582596298673057,
+        "mean_suppression_ratio": 0.27987679050158365
+      },
+      "rpds_soft": {
+        "n": 140,
+        "top1_acc": 0.37142857142857144,
+        "top5_acc": 0.8428571428571429,
+        "mean_iou": 0.33410155987367035,
+        "mean_suppression_ratio": 0.27987679050158365
+      }
+    },
+    "parser:qwen": {
+      "original": {
+        "n": 6,
+        "top1_acc": 0.6666666666666666,
+        "top5_acc": 0.6666666666666666,
+        "mean_iou": 0.6042999525864919,
+        "mean_suppression_ratio": 0.0
+      },
+      "random": {
+        "n": 6,
+        "top1_acc": 0.6666666666666666,
+        "top5_acc": 0.6666666666666666,
+        "mean_iou": 0.6046079993247986,
+        "mean_suppression_ratio": 0.10279593789437806
+      },
+      "target_only": {
+        "n": 6,
+        "top1_acc": 0.5,
+        "top5_acc": 0.6666666666666666,
+        "mean_iou": 0.4441685875256856,
+        "mean_suppression_ratio": 0.2682763305565437
+      },
+      "target_anchor": {
+        "n": 6,
+        "top1_acc": 0.6666666666666666,
+        "top5_acc": 0.6666666666666666,
+        "mean_iou": 0.6032251020272573,
+        "mean_suppression_ratio": 0.2663801652278176
+      },
+      "rpds_soft": {
+        "n": 6,
+        "top1_acc": 0.5,
+        "top5_acc": 0.6666666666666666,
+        "mean_iou": 0.4441277086734772,
+        "mean_suppression_ratio": 0.2663801652278176
+      }
+    },
+    "target_area:small": {
+      "original": {
+        "n": 34,
+        "top1_acc": 0.23529411764705882,
+        "top5_acc": 0.6470588235294118,
+        "mean_iou": 0.20358903486939037,
+        "mean_suppression_ratio": 0.0
+      },
+      "random": {
+        "n": 34,
+        "top1_acc": 0.2647058823529412,
+        "top5_acc": 0.5882352941176471,
+        "mean_iou": 0.2293872298563228,
+        "mean_suppression_ratio": 0.10440367896476291
+      },
+      "target_only": {
+        "n": 34,
+        "top1_acc": 0.2647058823529412,
+        "top5_acc": 0.5882352941176471,
+        "mean_iou": 0.23047478431287935,
+        "mean_suppression_ratio": 0.2965637539170757
+      },
+      "target_anchor": {
+        "n": 34,
+        "top1_acc": 0.29411764705882354,
+        "top5_acc": 0.5588235294117647,
+        "mean_iou": 0.25466764888123555,
+        "mean_suppression_ratio": 0.27929402431773304
+      },
+      "rpds_soft": {
+        "n": 34,
+        "top1_acc": 0.14705882352941177,
+        "top5_acc": 0.7058823529411765,
+        "mean_iou": 0.12276039425941075,
+        "mean_suppression_ratio": 0.27929402431773304
+      }
+    },
+    "target_candidates:3-5": {
+      "original": {
+        "n": 11,
+        "top1_acc": 0.5454545454545454,
+        "top5_acc": 0.8181818181818182,
+        "mean_iou": 0.46649849067696114,
+        "mean_suppression_ratio": 0.0
+      },
+      "random": {
+        "n": 11,
+        "top1_acc": 0.6363636363636364,
+        "top5_acc": 0.8181818181818182,
+        "mean_iou": 0.5323162891648032,
+        "mean_suppression_ratio": 0.14397814677412668
+      },
+      "target_only": {
+        "n": 11,
+        "top1_acc": 0.36363636363636365,
+        "top5_acc": 0.5454545454545454,
+        "mean_iou": 0.3319513506933369,
+        "mean_suppression_ratio": 0.4386520624152134
+      },
+      "target_anchor": {
+        "n": 11,
+        "top1_acc": 0.5454545454545454,
+        "top5_acc": 0.8181818181818182,
+        "mean_iou": 0.4737731710668992,
+        "mean_suppression_ratio": 0.38626751659308645
+      },
+      "rpds_soft": {
+        "n": 11,
+        "top1_acc": 0.5454545454545454,
+        "top5_acc": 1.0,
+        "mean_iou": 0.467869073999199,
+        "mean_suppression_ratio": 0.38626751659308645
+      }
+    },
+    "target_area:large": {
+      "original": {
+        "n": 18,
+        "top1_acc": 0.5555555555555556,
+        "top5_acc": 0.7777777777777778,
+        "mean_iou": 0.539173886179924,
+        "mean_suppression_ratio": 0.0
+      },
+      "random": {
+        "n": 18,
+        "top1_acc": 0.5555555555555556,
+        "top5_acc": 0.8333333333333334,
+        "mean_iou": 0.520909994840622,
+        "mean_suppression_ratio": 0.0919471890192673
+      },
+      "target_only": {
+        "n": 18,
+        "top1_acc": 0.6111111111111112,
+        "top5_acc": 0.8333333333333334,
+        "mean_iou": 0.5876744124624464,
+        "mean_suppression_ratio": 0.2741032005317783
+      },
+      "target_anchor": {
+        "n": 18,
+        "top1_acc": 0.6111111111111112,
+        "top5_acc": 0.7777777777777778,
+        "mean_iou": 0.5773068947924508,
+        "mean_suppression_ratio": 0.23721587384140674
+      },
+      "rpds_soft": {
+        "n": 18,
+        "top1_acc": 0.5555555555555556,
+        "top5_acc": 0.8333333333333334,
+        "mean_iou": 0.5392916897932688,
+        "mean_suppression_ratio": 0.23721587384140674
+      }
+    },
+    "stratum:multi_anchor": {
+      "original": {
+        "n": 30,
+        "top1_acc": 0.43333333333333335,
+        "top5_acc": 0.8666666666666667,
+        "mean_iou": 0.3915331014742454,
+        "mean_suppression_ratio": 0.0
+      },
+      "random": {
+        "n": 30,
+        "top1_acc": 0.43333333333333335,
+        "top5_acc": 0.8666666666666667,
+        "mean_iou": 0.3902248330414295,
+        "mean_suppression_ratio": 0.11482997642486767
+      },
+      "target_only": {
+        "n": 30,
+        "top1_acc": 0.43333333333333335,
+        "top5_acc": 0.7333333333333333,
+        "mean_iou": 0.3975402757525444,
+        "mean_suppression_ratio": 0.33428118502273374
+      },
+      "target_anchor": {
+        "n": 30,
+        "top1_acc": 0.4,
+        "top5_acc": 0.8,
+        "mean_iou": 0.35418189503252506,
+        "mean_suppression_ratio": 0.30818995565009916
+      },
+      "rpds_soft": {
+        "n": 30,
+        "top1_acc": 0.43333333333333335,
+        "top5_acc": 0.9333333333333333,
+        "mean_iou": 0.3908046055585146,
+        "mean_suppression_ratio": 0.30818995565009916
+      }
+    },
+    "stratum:small_target": {
+      "original": {
+        "n": 30,
+        "top1_acc": 0.26666666666666666,
+        "top5_acc": 0.6666666666666666,
+        "mean_iou": 0.23073423951864241,
+        "mean_suppression_ratio": 0.0
+      },
+      "random": {
+        "n": 30,
+        "top1_acc": 0.3,
+        "top5_acc": 0.5666666666666667,
+        "mean_iou": 0.25997219383716585,
+        "mean_suppression_ratio": 0.10507028607139743
+      },
+      "target_only": {
+        "n": 30,
+        "top1_acc": 0.23333333333333334,
+        "top5_acc": 0.6,
+        "mean_iou": 0.20422120913863182,
+        "mean_suppression_ratio": 0.2969943040535965
+      },
+      "target_anchor": {
+        "n": 30,
+        "top1_acc": 0.3,
+        "top5_acc": 0.5666666666666667,
+        "mean_iou": 0.2579518779491385,
+        "mean_suppression_ratio": 0.2810543192997289
+      },
+      "rpds_soft": {
+        "n": 30,
+        "top1_acc": 0.16666666666666666,
+        "top5_acc": 0.7,
+        "mean_iou": 0.1391284468273322,
+        "mean_suppression_ratio": 0.2810543192997289
+      }
+    },
+    "stratum:relation": {
+      "original": {
+        "n": 75,
+        "top1_acc": 0.4666666666666667,
+        "top5_acc": 0.84,
+        "mean_iou": 0.42368340040246644,
+        "mean_suppression_ratio": 0.0
+      },
+      "random": {
+        "n": 75,
+        "top1_acc": 0.4666666666666667,
+        "top5_acc": 0.84,
+        "mean_iou": 0.4266426967084408,
+        "mean_suppression_ratio": 0.10523006329284612
+      },
+      "target_only": {
+        "n": 75,
+        "top1_acc": 0.4533333333333333,
+        "top5_acc": 0.8133333333333334,
+        "mean_iou": 0.4121764319141706,
+        "mean_suppression_ratio": 0.2769000040574248
+      },
+      "target_anchor": {
+        "n": 75,
+        "top1_acc": 0.48,
+        "top5_acc": 0.8533333333333334,
+        "mean_iou": 0.4354170467952887,
+        "mean_suppression_ratio": 0.2686372895575358
+      },
+      "rpds_soft": {
+        "n": 75,
+        "top1_acc": 0.4666666666666667,
+        "top5_acc": 0.8666666666666667,
+        "mean_iou": 0.4227765097717444,
+        "mean_suppression_ratio": 0.2686372895575358
+      }
+    }
+  },
+  "candidates": {
+    "target_candidate_recall_at_0.5": 0.8533333333333334,
+    "target_candidate_recall_mean_iou": 0.749910453632474,
+    "anchor_candidate_recall_at_0.5": 0.837037037037037,
+    "anchor_candidate_recall_mean_iou": 0.7424968354128025,
+    "num_anchor_gt_samples": 135,
+    "num_skipped_suppression": 1,
+    "mean_num_target_candidates": 22.24,
+    "mean_num_anchor_candidates": 24.866666666666667
+  },
+  "cases": {
+    "rpds_success_baseline_fail": [
+      {
+        "sample_id": "eval_test_03387",
+        "stratum": "relation",
+        "instruction": "A white SUV is stopped on the side of the road, a black SUV is parked on the left.",
+        "original_iou": 0.0,
+        "rpds_iou": 0.9017678499221802,
+        "target_anchor_iou": 0.0,
+        "random_iou": 0.0,
+        "num_target_candidates": 19,
+        "suppression_ratio": 0.0469570340826686
+      }
+    ],
+    "baseline_success_rpds_fail": [
+      {
+        "sample_id": "eval_test_00971",
+        "stratum": "relation",
+        "instruction": "A red sedan is driving on the road, with a red excavator at the top right.",
+        "original_iou": 0.9610641598701477,
+        "rpds_iou": 0.0,
+        "target_anchor_iou": 0.9563468098640442,
+        "random_iou": 0.9610115885734558,
+        "num_target_candidates": 13,
+        "suppression_ratio": 0.09579137731481481
+      },
+      {
+        "sample_id": "eval_test_01854",
+        "stratum": "small_target",
+        "instruction": "This is a white SUV parked on an empty ground, with a white SUV at the bottom left.",
+        "original_iou": 0.9385855197906494,
+        "rpds_iou": 0.0,
+        "target_anchor_iou": 0.0,
+        "random_iou": 0.9370408058166504,
+        "num_target_candidates": 34,
+        "suppression_ratio": 0.36285918367346937
+      },
+      {
+        "sample_id": "eval_test_03900",
+        "stratum": "small_target",
+        "instruction": "This is a silver sedan parked on an empty ground, with a gray sedan at the bottom right.",
+        "original_iou": 0.9329028129577637,
+        "rpds_iou": 0.0,
+        "target_anchor_iou": 0.9339414238929749,
+        "random_iou": 0.9310405850410461,
+        "num_target_candidates": 17,
+        "suppression_ratio": 0.2451360544217687
+      },
+      {
+        "sample_id": "eval_test_00970",
+        "stratum": "small_target",
+        "instruction": "A black SUV is driving on the road with a white sedan at the bottom right of it.",
+        "original_iou": 0.8718513250350952,
+        "rpds_iou": 0.0,
+        "target_anchor_iou": 0.8704741597175598,
+        "random_iou": 0.8723869323730469,
+        "num_target_candidates": 25,
+        "suppression_ratio": 0.23746238425925925
+      }
+    ],
+    "both_success": [
+      {
+        "sample_id": "eval_test_00746",
+        "stratum": "multi_anchor",
+        "instruction": "A silver van was parked on the side of the road with a silver sedan at the bottom right and a white sedan at the top left.",
+        "original_iou": 0.9058213829994202,
+        "rpds_iou": 0.8813499808311462,
+        "target_anchor_iou": 0.0,
+        "random_iou": 0.90595543384552,
+        "num_target_candidates": 19,
+        "suppression_ratio": 0.3180510959365716
+      },
+      {
+        "sample_id": "eval_test_00291",
+        "stratum": "relation",
+        "instruction": "A dark purple sedan, parked on the side of the building, with a silver SUV at the bottom right.",
+        "original_iou": 0.8318070769309998,
+        "rpds_iou": 0.8138604164123535,
+        "target_anchor_iou": 0.180761456489563,
+        "random_iou": 0.7881221175193787,
+        "num_target_candidates": 20,
+        "suppression_ratio": 0.3995374149659864
+      },
+      {
+        "sample_id": "eval_test_00212",
+        "stratum": "relation",
+        "instruction": "A silver commercial vehicle parked on the side of the road, a white sedan below it.",
+        "original_iou": 0.8301898837089539,
+        "rpds_iou": 0.8442776799201965,
+        "target_anchor_iou": 0.8625425696372986,
+        "random_iou": 0.8396780490875244,
+        "num_target_candidates": 4,
+        "suppression_ratio": 0.6120923886730627
+      },
+      {
+        "sample_id": "eval_test_03384",
+        "stratum": "small_target",
+        "instruction": "A golden SUV is parked on the right side of the flower bed, with a white van at the bottom right it.",
+        "original_iou": 0.8468753099441528,
+        "rpds_iou": 0.8355713486671448,
+        "target_anchor_iou": 0.866529643535614,
+        "random_iou": 0.8449223637580872,
+        "num_target_candidates": 16,
+        "suppression_ratio": 0.13788639455782312
+      },
+      {
+        "sample_id": "eval_test_02970",
+        "stratum": "small_target",
+        "instruction": "A blue sedan is driving to the left, passing through a fork in the road. There is a black sedan at the bottom right it.",
+        "original_iou": 0.9234886169433594,
+        "rpds_iou": 0.9315799474716187,
+        "target_anchor_iou": 0.9303626418113708,
+        "random_iou": 0.9266701936721802,
+        "num_target_candidates": 26,
+        "suppression_ratio": 0.6321473894126178
+      }
+    ],
+    "both_fail": [
+      {
+        "sample_id": "eval_test_01001",
+        "stratum": "relation",
+        "instruction": "A red and white tank truck is parked in the right lane, with a red and white tank truck at the bottom right it.",
+        "original_iou": 0.2509702146053314,
+        "rpds_iou": 0.24986517429351807,
+        "target_anchor_iou": 0.25319579243659973,
+        "random_iou": 0.2509688138961792,
+        "num_target_candidates": 12,
+        "suppression_ratio": 0.004249327181853133
+      },
+      {
+        "sample_id": "eval_test_00998",
+        "stratum": "small_target",
+        "instruction": "A black sedan is parked on the vacant land,there is a black sedan parked at the top left.",
+        "original_iou": 0.1017657071352005,
+        "rpds_iou": 0.10123039036989212,
+        "target_anchor_iou": 0.10251624137163162,
+        "random_iou": 0.10078808665275574,
+        "num_target_candidates": 14,
+        "suppression_ratio": 0.2434517006802721
+      },
+      {
+        "sample_id": "eval_test_02645",
+        "stratum": "attribute_only",
+        "instruction": "A white van was parked on the side of the road. with a white bus on the left.",
+        "original_iou": 0.005450866185128689,
+        "rpds_iou": 0.005796471610665321,
+        "target_anchor_iou": 0.005999087821692228,
+        "random_iou": 0.8246670365333557,
+        "num_target_candidates": 3,
+        "suppression_ratio": 0.41721899927483685
+      },
+      {
+        "sample_id": "eval_test_01424",
+        "stratum": "multi_anchor",
+        "instruction": "A white sedan, parked at the gate of the community, with a white sedan at the top left and a black sedan at the top right.",
+        "original_iou": 0.0559096597135067,
+        "rpds_iou": 0.05605272576212883,
+        "target_anchor_iou": 0.058650191873311996,
+        "random_iou": 0.050980888307094574,
+        "num_target_candidates": 24,
+        "suppression_ratio": 0.2995088427527874
+      },
+      {
+        "sample_id": "eval_test_02501",
+        "stratum": "multi_anchor",
+        "instruction": "A black sedan is parked, and the doors are open. A white SUV at the bottom right and a white sedan at the top left.",
+        "original_iou": 0.17817425727844238,
+        "rpds_iou": 0.17831240594387054,
+        "target_anchor_iou": 0.1788402646780014,
+        "random_iou": 0.17863619327545166,
+        "num_target_candidates": 21,
+        "suppression_ratio": 0.4295081632653061
+      }
+    ]
+  },
+  "suppression_correlation": {
+    "target_only": {
+      "pearson": -0.004006293728857218,
+      "spearman": 0.11500777812347215
+    },
+    "target_anchor": {
+      "pearson": 0.05229665953574585,
+      "spearman": 0.16275034445975378
+    },
+    "rpds_soft": {
+      "pearson": -0.010446592066767069,
+      "spearman": -0.0640970709809325
+    }
+  }
+}

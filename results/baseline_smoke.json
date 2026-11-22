@@ -1,0 +1,122 @@
+{
+  "mode": "smoke",
+  "image": "/home/20261024_1/Workspace/qyh/rpds-vg/third_party/AerialVG/images/demo.JPG",
+  "instruction": "A blue car is parking on the right road with a white sedan above it.",
+  "prediction": {
+    "sample_id": "demo",
+    "instruction": "A blue car is parking on the right road with a white sedan above it.",
+    "image_size_wh": [
+      4000,
+      3000
+    ],
+    "input_size_chw": [
+      3,
+      800,
+      1066
+    ],
+    "boxes_xyxy": [
+      [
+        2295.046142578125,
+        1563.6138916015625,
+        2468.97998046875,
+        1648.675048828125
+      ],
+      [
+        1727.063232421875,
+        2525.197998046875,
+        1940.287109375,
+        2620.22412109375
+      ],
+      [
+        2283.72998046875,
+        1447.4141845703125,
+        2477.7802734375,
+        1538.612548828125
+      ],
+      [
+        1768.0194091796875,
+        1012.7236328125,
+        1976.919189453125,
+        1109.1016845703125
+      ],
+      [
+        2232.50146484375,
+        1852.0177001953125,
+        2267.75830078125,
+        1951.7437744140625
+      ]
+    ],
+    "boxes_cxcywh_norm": [
+      [
+        0.5955032706260681,
+        0.5353814959526062,
+        0.04348347336053848,
+        0.02835373394191265
+      ],
+      [
+        0.4584187865257263,
+        0.8575703501701355,
+        0.053305961191654205,
+        0.03167532756924629
+      ],
+      [
+        0.5951887965202332,
+        0.49767112731933594,
+        0.048512618988752365,
+        0.030399499461054802
+      ],
+      [
+        0.4681173264980316,
+        0.35363754630088806,
+        0.05222494527697563,
+        0.032125990837812424
+      ],
+      [
+        0.5625324845314026,
+        0.6339602470397949,
+        0.008814249187707901,
+        0.03324199095368385
+      ]
+    ],
+    "scores": [
+      0.707162618637085,
+      0.534424901008606,
+      0.47956085205078125,
+      0.47698795795440674,
+      0.43811720609664917
+    ],
+    "query_ids": [
+      0,
+      1,
+      2,
+      4,
+      6
+    ],
+    "latency_ms": 467.833,
+    "peak_gpu_mb": 1740.39
+  },
+  "config": {
+    "timestamp": "2026-11-22T14:57:17",
+    "python": "3.10.22",
+    "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.39",
+    "packages": {
+      "torch": "2.8.0+cu128",
+      "torchvision": "0.23.0+cu128",
+      "transformers": "4.57.6",
+      "timm": "1.0.30",
+      "numpy": "1.26.4"
+    },
+    "aerialvg_repo": "/home/20261024_1/Workspace/qyh/rpds-vg/third_party/AerialVG",
+    "aerialvg_commit": "db33e1dc733911853c5e132394d2e00b024334db",
+    "checkpoint": "/home/20261024_1/Workspace/qyh/rpds-vg/checkpoints/aerialvg.pth",
+    "checkpoint_bytes": 725198638,
+    "bert_model": "/home/20261024_1/.cache/huggingface/hub/models--bert-base-uncased/snapshots/86b5e0934494bd15c9632b12f734a8a67f723594",
+    "load_result": {
+      "missing_keys": [],
+      "unexpected_keys": []
+    },
+    "device": "cuda:0",
+    "short_side": 800,
+    "max_size": 1333
+  }
+}

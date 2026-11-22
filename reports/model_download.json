@@ -1,0 +1,15 @@
+{
+  "timestamp": "2026-11-22T15:11:08",
+  "models": {
+    "grounding-dino-tiny": {
+      "repo_id": "IDEA-Research/grounding-dino-tiny",
+      "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+      "snapshot_path": "/home/20261024_1/.cache/huggingface/hub/models--IDEA-Research--grounding-dino-tiny/snapshots/a2bb814dd30d776dcf7e30523b00659f4f141c71"
+    },
+    "sam2.1-hiera-base-plus": {
+      "repo_id": "facebook/sam2.1-hiera-base-plus",
+      "revision": "b7320756a13354e7530a63935656d35b2f91a290",
+      "snapshot_path": "/home/20261024_1/.cache/huggingface/hub/models--facebook--sam2.1-hiera-base-plus/snapshots/b7320756a13354e7530a63935656d35b2f91a290"
+    }
+  }
+}

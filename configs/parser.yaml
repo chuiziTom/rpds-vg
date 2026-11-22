@@ -1,0 +1,24 @@
+# Instruction parsing.
+# Priority: deterministic rules -> local Qwen -> (disabled by default) remote API.
+
+mode: rule_then_qwen   # rule_only | rule_then_qwen
+qwen_model_id: Qwen/Qwen3-4B-Instruct-2507
+qwen_revision: null
+max_new_tokens: 320
+temperature: 0.0
+do_sample: false
+
+cache:
+  enabled: true
+  dir: cache/parser
+
+remote_llm:
+  # Hard default: zero remote calls unless the user explicitly enables it.
+  enabled: false
+  provider: deepseek
+  max_unique_instructions: 20
+  timeout_seconds: 30
+  max_retries: 2
+  max_output_tokens: 320
+  # API key is read from the DEEPSEEK_API_KEY environment variable or local .env.
+  # .env is gitignored and must never be logged.

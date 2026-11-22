@@ -1,0 +1,27 @@
+{
+  "manifest": "/home/20261024_1/Workspace/qyh/rpds-vg/results/eval_manifest.csv",
+  "num_rows": 150,
+  "num_ok": 150,
+  "num_error": 0,
+  "errors": [],
+  "parse_status_counts": {
+    "ok": 148,
+    "no_anchor": 2
+  },
+  "mean_detections": 50.73,
+  "mean_target_candidates": 22.24,
+  "mean_anchor_candidates": 24.87,
+  "wall_seconds": 90.4,
+  "config": {
+    "detector_revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+    "sam2_revision": "b7320756a13354e7530a63935656d35b2f91a290",
+    "qwen_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "role_thresholds": {
+      "target_min_score": 0.2,
+      "anchor_min_score": 0.15,
+      "context_min_score": 0.5,
+      "distractor_min_score": 0.5,
+      "uncertain_margin": 0.15
+    }
+  }
+}

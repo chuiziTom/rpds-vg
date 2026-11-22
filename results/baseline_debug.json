@@ -1,0 +1,2224 @@
+{
+  "mode": "manifest",
+  "manifest": "results/debug_manifest.csv",
+  "num_samples": 20,
+  "num_ok": 20,
+  "num_error": 0,
+  "wall_seconds": 3.1,
+  "config": {
+    "timestamp": "2026-11-22T15:09:47",
+    "python": "3.10.22",
+    "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.39",
+    "packages": {
+      "torch": "2.8.0+cu128",
+      "torchvision": "0.23.0+cu128",
+      "transformers": "4.57.6",
+      "timm": "1.0.30",
+      "numpy": "1.26.4"
+    },
+    "aerialvg_repo": "/home/20261024_1/Workspace/qyh/rpds-vg/third_party/AerialVG",
+    "aerialvg_commit": "db33e1dc733911853c5e132394d2e00b024334db",
+    "checkpoint": "/home/20261024_1/Workspace/qyh/rpds-vg/checkpoints/aerialvg.pth",
+    "checkpoint_bytes": 725198638,
+    "bert_model": "/home/20261024_1/.cache/huggingface/hub/models--bert-base-uncased/snapshots/86b5e0934494bd15c9632b12f734a8a67f723594",
+    "load_result": {
+      "missing_keys": [],
+      "unexpected_keys": []
+    },
+    "device": "cuda:0",
+    "short_side": 800,
+    "max_size": 1333
+  },
+  "predictions": [
+    {
+      "sample_id": "debug_val_02578",
+      "image_path": "/home/20261024_1/Workspace/qyh/rpds-vg/data/AerialVG/images/4085_9999973_00000_d_0000015.jpg",
+      "instruction": "A pedestrian dressed in white is carrying something down the road, and on the right is a red flatbed van.",
+      "split": "debug",
+      "status": "ok",
+      "error": null,
+      "prediction": {
+        "sample_id": "debug_val_02578",
+        "instruction": "A pedestrian dressed in white is carrying something down the road, and on the right is a red flatbed van.",
+        "instruction_used": "A pedestrian dressed in white is carrying something down the road, and on the right is a red flatbed van.",
+        "instruction_modified": false,
+        "image_size_wh": [
+          1916,
+          1078
+        ],
+        "input_size_chw": [
+          3,
+          750,
+          1333
+        ],
+        "boxes_xyxy": [
+          [
+            838.4603271484375,
+            754.705810546875,
+            875.8919067382812,
+            799.8086547851562
+          ],
+          [
+            470.45526123046875,
+            937.738525390625,
+            598.6658325195312,
+            1007.8348999023438
+          ],
+          [
+            498.59234619140625,
+            849.6926879882812,
+            577.0913696289062,
+            909.3892211914062
+          ],
+          [
+            330.5080261230469,
+            1012.8232421875,
+            371.3204650878906,
+            1051.6917724609375
+          ],
+          [
+            1106.62109375,
+            996.9336547851562,
+            1141.54052734375,
+            1047.7625732421875
+          ]
+        ],
+        "boxes_cxcywh_norm": [
+          [
+            0.44737792015075684,
+            0.7210178375244141,
+            0.019536340609192848,
+            0.04183938726782799
+          ],
+          [
+            0.2789981961250305,
+            0.9023995399475098,
+            0.06691575050354004,
+            0.06502453237771988
+          ],
+          [
+            0.28071078658103943,
+            0.8159006834030151,
+            0.040970273315906525,
+            0.055377110838890076
+          ],
+          [
+            0.18314939737319946,
+            0.9575672745704651,
+            0.02130085416138172,
+            0.03605620563030243
+          ],
+          [
+            0.5866810083389282,
+            0.94837486743927,
+            0.01822514459490776,
+            0.047151118516922
+          ]
+        ],
+        "scores": [
+          0.8541829586029053,
+          0.4049990773200989,
+          0.3060072958469391,
+          0.29821789264678955,
+          0.2950175702571869
+        ],
+        "query_ids": [
+          0,
+          3,
+          4,
+          5,
+          1
+        ],
+        "latency_ms": 496.961,
+        "peak_gpu_mb": 1923.14
+      },
+      "evaluation": {
+        "top1_iou": 0.0,
+        "top1_acc": false,
+        "topk_best_iou": 0.7673148512840271,
+        "topk_acc": true
+      }
+    },
+    {
+      "sample_id": "debug_val_04531",
+      "image_path": "/home/20261024_1/Workspace/qyh/rpds-vg/data/AerialVG/images/1971_9999956_00000_d_0000027.jpg",
+      "instruction": "A white van is parked on the sidewalk, with a gray sedan at the bottom left it.",
+      "split": "debug",
+      "status": "ok",
+      "error": null,
+      "prediction": {
+        "sample_id": "debug_val_04531",
+        "instruction": "A white van is parked on the sidewalk, with a gray sedan at the bottom left it.",
+        "instruction_used": "A white van is parked on the sidewalk, with a gray sedan at the bottom left it.",
+        "instruction_modified": false,
+        "image_size_wh": [
+          1400,
+          788
+        ],
+        "input_size_chw": [
+          3,
+          750,
+          1332
+        ],
+        "boxes_xyxy": [
+          [
+            2.554508686065674,
+            666.9305419921875,
+            56.40486145019531,
+            727.4637451171875
+          ],
+          [
+            68.56209564208984,
+            557.1307373046875,
+            151.2943878173828,
+            639.21240234375
+          ],
+          [
+            34.711368560791016,
+            462.20526123046875,
+            71.69921875,
+            506.3223571777344
+          ],
+          [
+            487.0451965332031,
+            246.49261474609375,
+            523.9419555664062,
+            343.349853515625
+          ],
+          [
+            488.9984130859375,
+            298.5505065917969,
+            522.4273681640625,
+            344.08843994140625
+          ]
+        ],
+        "boxes_cxcywh_norm": [
+          [
+            0.021056916564702988,
+            0.8847679495811462,
+            0.038464535027742386,
+            0.0768187865614891
+          ],
+          [
+            0.07852017134428024,
+            0.7591009736061096,
+            0.059094492346048355,
+            0.10416461527347565
+          ],
+          [
+            0.03800377994775772,
+            0.6145479679107666,
+            0.02641988918185234,
+            0.05598611384630203
+          ],
+          [
+            0.3610668480396271,
+            0.37426552176475525,
+            0.02635483630001545,
+            0.12291528284549713
+          ],
+          [
+            0.3612234890460968,
+            0.40776583552360535,
+            0.023877820000052452,
+            0.05778925120830536
+          ]
+        ],
+        "scores": [
+          0.6703810691833496,
+          0.474567174911499,
+          0.4434360861778259,
+          0.44306322932243347,
+          0.4246300756931305
+        ],
+        "query_ids": [
+          0,
+          11,
+          1,
+          6,
+          13
+        ],
+        "latency_ms": 111.223,
+        "peak_gpu_mb": 1923.11
+      },
+      "evaluation": {
+        "top1_iou": 0.0,
+        "top1_acc": false,
+        "topk_best_iou": 0.010204367339611053,
+        "topk_acc": false
+      }
+    },
+    {
+      "sample_id": "debug_val_02581",
+      "image_path": "/home/20261024_1/Workspace/qyh/rpds-vg/data/AerialVG/images/4187_9999966_00000_d_0000058.jpg",
+      "instruction": "Object:a red SUV<at the bottom right>[A gray sedan is driving on road, with a red SUV at the bottom right and a silver truck at the bottom left.]",
+      "split": "debug",
+      "status": "ok",
+      "error": null,
+      "prediction": {
+        "sample_id": "debug_val_02581",
+        "instruction": "Object:a red SUV<at the bottom right>[A gray sedan is driving on road, with a red SUV at the bottom right and a silver truck at the bottom left.]",
+        "instruction_used": "Object:a red SUV<at the bottom right>[A gray sedan is driving on road, with a red SUV at the bottom right and a silver truck at the bottom left.].",
+        "instruction_modified": true,
+        "image_size_wh": [
+          1400,
+          1050
+        ],
+        "input_size_chw": [
+          3,
+          800,
+          1066
+        ],
+        "boxes_xyxy": [
+          [
+            776.4747924804688,
+            867.2423706054688,
+            1053.4132080078125,
+            1048.266845703125
+          ],
+          [
+            776.8449096679688,
+            867.1148071289062,
+            1094.3726806640625,
+            1048.3692626953125
+          ],
+          [
+            356.0447082519531,
+            307.3768310546875,
+            405.8260498046875,
+            345.9458923339844
+          ],
+          [
+            1129.0478515625,
+            729.0753784179688,
+            1399.84375,
+            960.4237670898438
+          ],
+          [
+            592.494873046875,
+            351.95269775390625,
+            656.4981079101562,
+            400.49334716796875
+          ]
+        ],
+        "boxes_cxcywh_norm": [
+          [
+            0.6535314321517944,
+            0.9121472835540771,
+            0.19781315326690674,
+            0.17240433394908905
+          ],
+          [
+            0.6682919859886169,
+            0.9121352434158325,
+            0.22680552303791046,
+            0.17262326180934906
+          ],
+          [
+            0.2720966935157776,
+            0.3111060559749603,
+            0.035558074712753296,
+            0.036732446402311325
+          ],
+          [
+            0.9031755924224854,
+            0.8045234084129333,
+            0.19342568516731262,
+            0.2203318029642105
+          ],
+          [
+            0.4460689127445221,
+            0.3583076298236847,
+            0.04571658745408058,
+            0.04622920602560043
+          ]
+        ],
+        "scores": [
+          0.6784435510635376,
+          0.6540492177009583,
+          0.4161628484725952,
+          0.4110303521156311,
+          0.3787190020084381
+        ],
+        "query_ids": [
+          0,
+          13,
+          2,
+          5,
+          1
+        ],
+        "latency_ms": 121.348,
+        "peak_gpu_mb": 1740.37
+      },
+      "evaluation": {
+        "top1_iou": 0.0,
+        "top1_acc": false,
+        "topk_best_iou": 0.9165351986885071,
+        "topk_acc": true
+      }
+    },
+    {
+      "sample_id": "debug_val_04224",
+      "image_path": "/home/20261024_1/Workspace/qyh/rpds-vg/data/AerialVG/images/2528_0000125_00574_d_0000123.jpg",
+      "instruction": "A red sedan is driving in the parking lot, and there is a red sedan at the top left.",
+      "split": "debug",
+      "status": "ok",
+      "error": null,
+      "prediction": {
+        "sample_id": "debug_val_04224",
+        "instruction": "A red sedan is driving in the parking lot, and there is a red sedan at the top left.",
+        "instruction_used": "A red sedan is driving in the parking lot, and there is a red sedan at the top left.",
+        "instruction_modified": false,
+        "image_size_wh": [
+          1920,
+          1080
+        ],
+        "input_size_chw": [
+          3,
+          750,
+          1333
+        ],
+        "boxes_xyxy": [
+          [
+            778.1403198242188,
+            313.09661865234375,
+            842.5087890625,
+            352.2668762207031
+          ],
+          [
+            886.2264404296875,
+            469.9605407714844,
+            955.19482421875,
+            520.8740234375
+          ],
+          [
+            762.8846435546875,
+            271.93994140625,
+            809.826171875,
+            320.83935546875
+          ],
+          [
+            960.02587890625,
+            511.1119079589844,
+            1033.1385498046875,
+            558.0039672851562
+          ],
+          [
+            1597.7579345703125,
+            78.45072174072266,
+            1651.897216796875,
+            116.92188262939453
+          ]
+        ],
+        "boxes_cxcywh_norm": [
+          [
+            0.422044038772583,
+            0.3080386519432068,
+            0.033525221049785614,
+            0.03626878559589386
+          ],
+          [
+            0.4795368015766144,
+            0.4587197005748749,
+            0.03592104837298393,
+            0.04714210703969002
+          ],
+          [
+            0.40956011414527893,
+            0.2744348645210266,
+            0.02444871887564659,
+            0.04527724161744118
+          ],
+          [
+            0.5190532207489014,
+            0.49496105313301086,
+            0.03807949274778366,
+            0.04341857507824898
+          ],
+          [
+            0.8462643623352051,
+            0.09045027941465378,
+            0.028197484090924263,
+            0.03562145307660103
+          ]
+        ],
+        "scores": [
+          0.5804207921028137,
+          0.5792510509490967,
+          0.5412579774856567,
+          0.5299584269523621,
+          0.5027481913566589
+        ],
+        "query_ids": [
+          2,
+          0,
+          4,
+          1,
+          5
+        ],
+        "latency_ms": 114.986,
+        "peak_gpu_mb": 1923.13
+      },
+      "evaluation": {
+        "top1_iou": 0.0,
+        "top1_acc": false,
+        "topk_best_iou": 0.02951536700129509,
+        "topk_acc": false
+      }
+    },
+    {
+      "sample_id": "debug_val_01054",
+      "image_path": "/home/20261024_1/Workspace/qyh/rpds-vg/data/AerialVG/images/1018_9999955_00000_d_0000409.jpg",
+      "instruction": "A blue van with two small sunroofs was parked in a yellow parking space, the car pressed against the wall, a silver with no sunroof sedan at the top left and a black with no sunroof sedan at the bottom right.",
+      "split": "debug",
+      "status": "ok",
+      "error": null,
+      "prediction": {
+        "sample_id": "debug_val_01054",
+        "instruction": "A blue van with two small sunroofs was parked in a yellow parking space, the car pressed against the wall, a silver with no sunroof sedan at the top left and a black with no sunroof sedan at the bottom right.",
+        "instruction_used": "A blue van with two small sunroofs was parked in a yellow parking space, the car pressed against the wall, a silver with no sunroof sedan at the top left and a black with no sunroof sedan at the bottom right.",
+        "instruction_modified": false,
+        "image_size_wh": [
+          1400,
+          788
+        ],
+        "input_size_chw": [
+          3,
+          750,
+          1332
+        ],
+        "boxes_xyxy": [
+          [
+            737.6287231445312,
+            267.0411071777344,
+            812.2962646484375,
+            324.7129821777344
+          ],
+          [
+            616.69384765625,
+            86.459716796875,
+            684.3193969726562,
+            135.90689086914062
+          ],
+          [
+            764.9630126953125,
+            299.57830810546875,
+            834.0560302734375,
+            356.32318115234375
+          ],
+          [
+            713.91796875,
+            232.98887634277344,
+            792.4284057617188,
+            292.9837646484375
+          ],
+          [
+            616.620361328125,
+            395.4226379394531,
+            683.7664794921875,
+            475.0344543457031
+          ]
+        ],
+        "boxes_cxcywh_norm": [
+          [
+            0.5535446405410767,
+            0.37547847628593445,
+            0.05333394557237625,
+            0.0731876790523529
+          ],
+          [
+            0.4646475911140442,
+            0.14109556376934052,
+            0.0483039915561676,
+            0.06275021284818649
+          ],
+          [
+            0.5710782408714294,
+            0.41618114709854126,
+            0.04935213923454285,
+            0.07201122492551804
+          ],
+          [
+            0.537980854511261,
+            0.3337389826774597,
+            0.056078892201185226,
+            0.07613561302423477
+          ],
+          [
+            0.46442386507987976,
+            0.5523204803466797,
+            0.0479615218937397,
+            0.10103026777505875
+          ]
+        ],
+        "scores": [
+          0.7717795968055725,
+          0.4461209177970886,
+          0.42664575576782227,
+          0.38139230012893677,
+          0.37144508957862854
+        ],
+        "query_ids": [
+          0,
+          1,
+          5,
+          11,
+          10
+        ],
+        "latency_ms": 131.046,
+        "peak_gpu_mb": 1923.3
+      },
+      "evaluation": {
+        "top1_iou": 0.0,
+        "top1_acc": false,
+        "topk_best_iou": 0.9427900910377502,
+        "topk_acc": true
+      }
+    },
+    {
+      "sample_id": "debug_val_03745",
+      "image_path": "/home/20261024_1/Workspace/qyh/rpds-vg/data/AerialVG/images/3536_0000307_06801_d_0000302.jpg",
+      "instruction": "A white truck was driving in the straight lane with a dark blue van above and a silver sedan at the top left.",
+      "split": "debug",
+      "status": "ok",
+      "error": null,
+      "prediction": {
+        "sample_id": "debug_val_03745",
+        "instruction": "A white truck was driving in the straight lane with a dark blue van above and a silver sedan at the top left.",
+        "instruction_used": "A white truck was driving in the straight lane with a dark blue van above and a silver sedan at the top left.",
+        "instruction_modified": false,
+        "image_size_wh": [
+          1360,
+          765
+        ],
+        "input_size_chw": [
+          3,
+          750,
+          1333
+        ],
+        "boxes_xyxy": [
+          [
+            1058.61962890625,
+            517.949462890625,
+            1193.8160400390625,
+            653.17626953125
+          ],
+          [
+            1111.1759033203125,
+            454.3124084472656,
+            1197.510986328125,
+            518.798095703125
+          ],
+          [
+            652.1665649414062,
+            45.60726547241211,
+            1193.8204345703125,
+            646.8723754882812
+          ],
+          [
+            670.2520751953125,
+            9.449933052062988,
+            1360.3104248046875,
+            746.8248901367188
+          ],
+          [
+            855.753173828125,
+            487.69775390625,
+            1194.2723388671875,
+            651.3485717773438
+          ]
+        ],
+        "boxes_cxcywh_norm": [
+          [
+            0.8281013369560242,
+            0.7654416561126709,
+            0.09940915554761887,
+            0.17676712572574615
+          ],
+          [
+            0.848781943321228,
+            0.6360199451446533,
+            0.06348166614770889,
+            0.08429501950740814
+          ],
+          [
+            0.6786717176437378,
+            0.4526010751724243,
+            0.3982749581336975,
+            0.7859674692153931
+          ],
+          [
+            0.7465303540229797,
+            0.4942972660064697,
+            0.50739586353302,
+            0.9638888239860535
+          ],
+          [
+            0.7536858320236206,
+            0.7444747090339661,
+            0.2489110827445984,
+            0.2139226347208023
+          ]
+        ],
+        "scores": [
+          0.955406129360199,
+          0.20903952419757843,
+          0.14937545359134674,
+          0.13533899188041687,
+          0.1345057189464569
+        ],
+        "query_ids": [
+          0,
+          11,
+          27,
+          2,
+          6
+        ],
+        "latency_ms": 116.837,
+        "peak_gpu_mb": 1923.14
+      },
+      "evaluation": {
+        "top1_iou": 0.979722797870636,
+        "top1_acc": true,
+        "topk_best_iou": 0.979722797870636,
+        "topk_acc": true
+      }
+    },
+    {
+      "sample_id": "debug_val_03904",
+      "image_path": "/home/20261024_1/Workspace/qyh/rpds-vg/data/AerialVG/images/3598_0000280_01201_d_0000618.jpg",
+      "instruction": "A black commercial vehicle was parked on the left edge of the service road, with a white sedan at the bottom right and a white sedan with black roof on the right.",
+      "split": "debug",
+      "status": "ok",
+      "error": null,
+      "prediction": {
+        "sample_id": "debug_val_03904",
+        "instruction": "A black commercial vehicle was parked on the left edge of the service road, with a white sedan at the bottom right and a white sedan with black roof on the right.",
+        "instruction_used": "A black commercial vehicle was parked on the left edge of the service road, with a white sedan at the bottom right and a white sedan with black roof on the right.",
+        "instruction_modified": false,
+        "image_size_wh": [
+          1360,
+          765
+        ],
+        "input_size_chw": [
+          3,
+          750,
+          1333
+        ],
+        "boxes_xyxy": [
+          [
+            1042.61083984375,
+            402.4716491699219,
+            1141.1351318359375,
+            495.655517578125
+          ],
+          [
+            974.0884399414062,
+            346.82977294921875,
+            1056.4591064453125,
+            405.9862060546875
+          ],
+          [
+            1135.86376953125,
+            582.8921508789062,
+            1169.8560791015625,
+            648.4114990234375
+          ],
+          [
+            1079.5355224609375,
+            577.2716064453125,
+            1112.6173095703125,
+            645.0697021484375
+          ],
+          [
+            1325.480712890625,
+            442.1705017089844,
+            1355.1494140625,
+            504.7915344238281
+          ]
+        ],
+        "boxes_cxcywh_norm": [
+          [
+            0.8028478026390076,
+            0.5870112180709839,
+            0.07244434952735901,
+            0.1218089759349823
+          ],
+          [
+            0.7465248107910156,
+            0.4920366108417511,
+            0.06056664139032364,
+            0.07732866704463959
+          ],
+          [
+            0.8476911187171936,
+            0.8047736287117004,
+            0.02499435283243656,
+            0.08564620465040207
+          ],
+          [
+            0.8059385418891907,
+            0.7989158630371094,
+            0.02432490512728691,
+            0.08862492442131042
+          ],
+          [
+            0.9855257868766785,
+            0.6189294457435608,
+            0.021815156564116478,
+            0.08185755461454391
+          ]
+        ],
+        "scores": [
+          0.8957708477973938,
+          0.33022066950798035,
+          0.30213990807533264,
+          0.2989165782928467,
+          0.2624399960041046
+        ],
+        "query_ids": [
+          0,
+          1,
+          25,
+          9,
+          38
+        ],
+        "latency_ms": 122.491,
+        "peak_gpu_mb": 1923.2
+      },
+      "evaluation": {
+        "top1_iou": 0.9667572975158691,
+        "top1_acc": true,
+        "topk_best_iou": 0.9667572975158691,
+        "topk_acc": true
+      }
+    },
+    {
+      "sample_id": "debug_val_00531",
+      "image_path": "/home/20261024_1/Workspace/qyh/rpds-vg/data/AerialVG/images/4679_9999940_00000_d_0000086.jpg",
+      "instruction": "A white sedan was driving on the straight and left-turn lane on the left side of the overpass. Its left side was close to the guardrail. There was a gray SUV below it and a white van at the top right.",
+      "split": "debug",
+      "status": "ok",
+      "error": null,
+      "prediction": {
+        "sample_id": "debug_val_00531",
+        "instruction": "A white sedan was driving on the straight and left-turn lane on the left side of the overpass. Its left side was close to the guardrail. There was a gray SUV below it and a white van at the top right.",
+        "instruction_used": "A white sedan was driving on the straight and left-turn lane on the left side of the overpass. Its left side was close to the guardrail. There was a gray SUV below it and a white van at the top right.",
+        "instruction_modified": false,
+        "image_size_wh": [
+          1400,
+          788
+        ],
+        "input_size_chw": [
+          3,
+          750,
+          1332
+        ],
+        "boxes_xyxy": [
+          [
+            394.29437255859375,
+            431.177978515625,
+            419.6243896484375,
+            455.5519714355469
+          ],
+          [
+            399.2090148925781,
+            393.9656982421875,
+            427.401611328125,
+            418.19439697265625
+          ],
+          [
+            622.565673828125,
+            205.91989135742188,
+            663.4479370117188,
+            245.53262329101562
+          ],
+          [
+            261.30157470703125,
+            556.3438720703125,
+            299.042236328125,
+            593.1407470703125
+          ],
+          [
+            553.5752563476562,
+            238.71466064453125,
+            603.1364135742188,
+            287.3575134277344
+          ]
+        ],
+        "boxes_cxcywh_norm": [
+          [
+            0.2906852662563324,
+            0.5626459121704102,
+            0.018092863261699677,
+            0.03093148209154606
+          ],
+          [
+            0.2952180802822113,
+            0.5153300166130066,
+            0.020137542858719826,
+            0.030747050419449806
+          ],
+          [
+            0.4592905640602112,
+            0.2864546477794647,
+            0.02920161373913288,
+            0.050269972532987595
+          ],
+          [
+            0.20012278854846954,
+            0.7293683886528015,
+            0.026957593858242035,
+            0.04669658839702606
+          ],
+          [
+            0.41311129927635193,
+            0.33380213379859924,
+            0.03540079668164253,
+            0.061729516834020615
+          ]
+        ],
+        "scores": [
+          0.7342725396156311,
+          0.6923436522483826,
+          0.5917017459869385,
+          0.5874049663543701,
+          0.5374208688735962
+        ],
+        "query_ids": [
+          0,
+          4,
+          9,
+          2,
+          5
+        ],
+        "latency_ms": 133.21,
+        "peak_gpu_mb": 1923.29
+      },
+      "evaluation": {
+        "top1_iou": 0.0,
+        "top1_acc": false,
+        "topk_best_iou": 0.9065857529640198,
+        "topk_acc": true
+      }
+    },
+    {
+      "sample_id": "debug_val_03938",
+      "image_path": "/home/20261024_1/Workspace/qyh/rpds-vg/data/AerialVG/images/2377_9999938_00000_d_0000402.jpg",
+      "instruction": "A white commercial vehicle was parked on the side of the road with a black commercial vehicle above it.",
+      "split": "debug",
+      "status": "ok",
+      "error": null,
+      "prediction": {
+        "sample_id": "debug_val_03938",
+        "instruction": "A white commercial vehicle was parked on the side of the road with a black commercial vehicle above it.",
+        "instruction_used": "A white commercial vehicle was parked on the side of the road with a black commercial vehicle above it.",
+        "instruction_modified": false,
+        "image_size_wh": [
+          1400,
+          788
+        ],
+        "input_size_chw": [
+          3,
+          750,
+          1332
+        ],
+        "boxes_xyxy": [
+          [
+            1304.0050048828125,
+            292.55072021484375,
+            1329.861572265625,
+            309.3943176269531
+          ],
+          [
+            1308.6195068359375,
+            308.97113037109375,
+            1335.6278076171875,
+            325.80462646484375
+          ],
+          [
+            1291.214111328125,
+            270.0490417480469,
+            1318.2215576171875,
+            287.9227294921875
+          ],
+          [
+            403.8979797363281,
+            493.30096435546875,
+            433.8022766113281,
+            508.1700439453125
+          ],
+          [
+            376.6556396484375,
+            526.0370483398438,
+            406.2418518066406,
+            543.17041015625
+          ]
+        ],
+        "boxes_cxcywh_norm": [
+          [
+            0.9406666159629822,
+            0.38194483518600464,
+            0.018469015136361122,
+            0.0213751383125782
+          ],
+          [
+            0.9443740248680115,
+            0.40277647972106934,
+            0.019291678443551064,
+            0.02136233262717724
+          ],
+          [
+            0.9319413304328918,
+            0.35404300689697266,
+            0.019291022792458534,
+            0.022682370617985725
+          ],
+          [
+            0.2991786599159241,
+            0.6354511380195618,
+            0.021360227838158607,
+            0.01886940561234951
+          ],
+          [
+            0.27960625290870667,
+            0.6784311532974243,
+            0.021133003756403923,
+            0.021742790937423706
+          ]
+        ],
+        "scores": [
+          0.5581029653549194,
+          0.5558648109436035,
+          0.5418820977210999,
+          0.5380531549453735,
+          0.5335596203804016
+        ],
+        "query_ids": [
+          8,
+          6,
+          4,
+          0,
+          2
+        ],
+        "latency_ms": 114.205,
+        "peak_gpu_mb": 1923.12
+      },
+      "evaluation": {
+        "top1_iou": 0.0,
+        "top1_acc": false,
+        "topk_best_iou": 0.0,
+        "topk_acc": false
+      }
+    },
+    {
+      "sample_id": "debug_val_03087",
+      "image_path": "/home/20261024_1/Workspace/qyh/rpds-vg/data/AerialVG/images/2078_9999951_00000_d_0000172.jpg",
+      "instruction": "A black SUV was parked in the parking lot, a black sedan on the right.",
+      "split": "debug",
+      "status": "ok",
+      "error": null,
+      "prediction": {
+        "sample_id": "debug_val_03087",
+        "instruction": "A black SUV was parked in the parking lot, a black sedan on the right.",
+        "instruction_used": "A black SUV was parked in the parking lot, a black sedan on the right.",
+        "instruction_modified": false,
+        "image_size_wh": [
+          1400,
+          788
+        ],
+        "input_size_chw": [
+          3,
+          750,
+          1332
+        ],
+        "boxes_xyxy": [
+          [
+            488.1812438964844,
+            191.61605834960938,
+            508.5938415527344,
+            213.63275146484375
+          ],
+          [
+            520.3751220703125,
+            197.12059020996094,
+            540.9804077148438,
+            218.7564239501953
+          ],
+          [
+            382.15106201171875,
+            193.08090209960938,
+            403.8541564941406,
+            214.7153778076172
+          ],
+          [
+            855.2015380859375,
+            224.90692138671875,
+            890.7177124023438,
+            242.7420654296875
+          ],
+          [
+            817.6099243164062,
+            465.5439147949219,
+            874.41796875,
+            514.6969604492188
+          ]
+        ],
+        "boxes_cxcywh_norm": [
+          [
+            0.35599109530448914,
+            0.25713756680488586,
+            0.014580454677343369,
+            0.02793998084962368
+          ],
+          [
+            0.37905552983283997,
+            0.2638813555240631,
+            0.014718051068484783,
+            0.027456648647785187
+          ],
+          [
+            0.2807161509990692,
+            0.2587539851665497,
+            0.01550222933292389,
+            0.02745489962399006
+          ],
+          [
+            0.6235426068305969,
+            0.2967315912246704,
+            0.025368724018335342,
+            0.022633429616689682
+          ],
+          [
+            0.6042956709861755,
+            0.6219802498817444,
+            0.04057714343070984,
+            0.062376949936151505
+          ]
+        ],
+        "scores": [
+          0.6876302361488342,
+          0.6199787855148315,
+          0.5724776387214661,
+          0.4403440058231354,
+          0.4256901741027832
+        ],
+        "query_ids": [
+          1,
+          0,
+          3,
+          4,
+          14
+        ],
+        "latency_ms": 110.529,
+        "peak_gpu_mb": 1923.1
+      },
+      "evaluation": {
+        "top1_iou": 0.0,
+        "top1_acc": false,
+        "topk_best_iou": 0.0,
+        "topk_acc": false
+      }
+    },
+    {
+      "sample_id": "debug_val_04293",
+      "image_path": "/home/20261024_1/Workspace/qyh/rpds-vg/data/AerialVG/images/2165_9999951_00000_d_0000200.jpg",
+      "instruction": "A white sedan is parked in an open space, a silver van at the top left.",
+      "split": "debug",
+      "status": "ok",
+      "error": null,
+      "prediction": {
+        "sample_id": "debug_val_04293",
+        "instruction": "A white sedan is parked in an open space, a silver van at the top left.",
+        "instruction_used": "A white sedan is parked in an open space, a silver van at the top left.",
+        "instruction_modified": false,
+        "image_size_wh": [
+          1400,
+          788
+        ],
+        "input_size_chw": [
+          3,
+          750,
+          1332
+        ],
+        "boxes_xyxy": [
+          [
+            638.1507568359375,
+            230.53097534179688,
+            670.01318359375,
+            243.61083984375
+          ],
+          [
+            579.22998046875,
+            246.4663848876953,
+            612.3911743164062,
+            260.00067138671875
+          ],
+          [
+            466.6952209472656,
+            218.53176879882812,
+            489.9303894042969,
+            237.56936645507812
+          ],
+          [
+            606.2703247070312,
+            219.49098205566406,
+            634.8544921875,
+            234.25204467773438
+          ],
+          [
+            580.0635375976562,
+            244.14407348632812,
+            620.2066650390625,
+            259.3510437011719
+          ]
+        ],
+        "boxes_cxcywh_norm": [
+          [
+            0.4672014117240906,
+            0.30085140466690063,
+            0.022758856415748596,
+            0.01659880392253399
+          ],
+          [
+            0.4255789816379547,
+            0.32136234641075134,
+            0.023686585947871208,
+            0.017175525426864624
+          ],
+          [
+            0.3416520059108734,
+            0.2894042730331421,
+            0.016596531495451927,
+            0.024159392341971397
+          ],
+          [
+            0.4432588517665863,
+            0.28790801763534546,
+            0.02041727490723133,
+            0.018732286989688873
+          ],
+          [
+            0.42866793274879456,
+            0.3194766044616699,
+            0.028673669323325157,
+            0.01929820142686367
+          ]
+        ],
+        "scores": [
+          0.6173754930496216,
+          0.5531606078147888,
+          0.5475777387619019,
+          0.535676121711731,
+          0.5254668593406677
+        ],
+        "query_ids": [
+          1,
+          6,
+          0,
+          3,
+          4
+        ],
+        "latency_ms": 109.929,
+        "peak_gpu_mb": 1923.11
+      },
+      "evaluation": {
+        "top1_iou": 0.863223135471344,
+        "top1_acc": true,
+        "topk_best_iou": 0.863223135471344,
+        "topk_acc": true
+      }
+    },
+    {
+      "sample_id": "debug_val_04494",
+      "image_path": "/home/20261024_1/Workspace/qyh/rpds-vg/data/AerialVG/images/885_9999986_00000_d_0000053.jpg",
+      "instruction": "A white van is driving in the straight lane on the road,with a red sedan at the bottom right.",
+      "split": "debug",
+      "status": "ok",
+      "error": null,
+      "prediction": {
+        "sample_id": "debug_val_04494",
+        "instruction": "A white van is driving in the straight lane on the road,with a red sedan at the bottom right.",
+        "instruction_used": "A white van is driving in the straight lane on the road,with a red sedan at the bottom right.",
+        "instruction_modified": false,
+        "image_size_wh": [
+          1400,
+          1050
+        ],
+        "input_size_chw": [
+          3,
+          800,
+          1066
+        ],
+        "boxes_xyxy": [
+          [
+            445.92205810546875,
+            356.0113220214844,
+            472.6311950683594,
+            381.4692077636719
+          ],
+          [
+            412.04486083984375,
+            564.74755859375,
+            478.87298583984375,
+            611.0407104492188
+          ],
+          [
+            511.6014404296875,
+            459.338134765625,
+            546.50537109375,
+            497.0024719238281
+          ],
+          [
+            502.06121826171875,
+            392.0685119628906,
+            537.961669921875,
+            416.2029113769531
+          ],
+          [
+            380.8176574707031,
+            614.0977783203125,
+            471.13031005859375,
+            655.0548095703125
+          ]
+        ],
+        "boxes_cxcywh_norm": [
+          [
+            0.3280547261238098,
+            0.3511812090873718,
+            0.019077936187386513,
+            0.024245625361800194
+          ],
+          [
+            0.3181849420070648,
+            0.5598991513252258,
+            0.04773436486721039,
+            0.0440886951982975
+          ],
+          [
+            0.3778952956199646,
+            0.455400288105011,
+            0.024931378662586212,
+            0.035870783030986786
+          ],
+          [
+            0.37143674492836,
+            0.384891152381897,
+            0.02564314194023609,
+            0.02298518642783165
+          ],
+          [
+            0.30426713824272156,
+            0.6043583750724792,
+            0.06450904160737991,
+            0.039006706327199936
+          ]
+        ],
+        "scores": [
+          0.7536394000053406,
+          0.3938555121421814,
+          0.3459969162940979,
+          0.3060051202774048,
+          0.3039385974407196
+        ],
+        "query_ids": [
+          0,
+          1,
+          4,
+          3,
+          6
+        ],
+        "latency_ms": 108.288,
+        "peak_gpu_mb": 1740.27
+      },
+      "evaluation": {
+        "top1_iou": 0.83788001537323,
+        "top1_acc": true,
+        "topk_best_iou": 0.83788001537323,
+        "topk_acc": true
+      }
+    },
+    {
+      "sample_id": "debug_val_02350",
+      "image_path": "/home/20261024_1/Workspace/qyh/rpds-vg/data/AerialVG/images/2116_0000264_04001_d_0000214.jpg",
+      "instruction": "A green truck driving in the lane, a white truck at the bottom right.",
+      "split": "debug",
+      "status": "ok",
+      "error": null,
+      "prediction": {
+        "sample_id": "debug_val_02350",
+        "instruction": "A green truck driving in the lane, a white truck at the bottom right.",
+        "instruction_used": "A green truck driving in the lane, a white truck at the bottom right.",
+        "instruction_modified": false,
+        "image_size_wh": [
+          1360,
+          765
+        ],
+        "input_size_chw": [
+          3,
+          750,
+          1333
+        ],
+        "boxes_xyxy": [
+          [
+            781.5423583984375,
+            191.68739318847656,
+            817.2041015625,
+            212.8577880859375
+          ],
+          [
+            1297.3045654296875,
+            322.86224365234375,
+            1360.031982421875,
+            342.56170654296875
+          ],
+          [
+            1155.331298828125,
+            327.35723876953125,
+            1220.5640869140625,
+            353.6273193359375
+          ],
+          [
+            637.7725219726562,
+            176.51107788085938,
+            661.1483764648438,
+            195.5556640625
+          ],
+          [
+            702.7801513671875,
+            200.61190795898438,
+            741.5201416015625,
+            218.00833129882812
+          ]
+        ],
+        "boxes_cxcywh_norm": [
+          [
+            0.5877744555473328,
+            0.2644086182117462,
+            0.026221875101327896,
+            0.027673741802573204
+          ],
+          [
+            0.9769619107246399,
+            0.4349176287651062,
+            0.04612307623028755,
+            0.025750935077667236
+          ],
+          [
+            0.8734909892082214,
+            0.4450879395008087,
+            0.04796532914042473,
+            0.034339986741542816
+          ],
+          [
+            0.4775444567203522,
+            0.24318087100982666,
+            0.01718815043568611,
+            0.024894876405596733
+          ],
+          [
+            0.5309927463531494,
+            0.27360799908638,
+            0.028485318645834923,
+            0.022740397602319717
+          ]
+        ],
+        "scores": [
+          0.6362066864967346,
+          0.5593515634536743,
+          0.5357950925827026,
+          0.467754602432251,
+          0.44132131338119507
+        ],
+        "query_ids": [
+          0,
+          1,
+          2,
+          4,
+          8
+        ],
+        "latency_ms": 108.382,
+        "peak_gpu_mb": 1923.1
+      },
+      "evaluation": {
+        "top1_iou": 0.8037357330322266,
+        "top1_acc": true,
+        "topk_best_iou": 0.8037357330322266,
+        "topk_acc": true
+      }
+    },
+    {
+      "sample_id": "debug_val_00489",
+      "image_path": "/home/20261024_1/Workspace/qyh/rpds-vg/data/AerialVG/images/4474_9999951_00000_d_0000112.jpg",
+      "instruction": "A white truck was driving in the straight lane. There is a white truck at the top left.",
+      "split": "debug",
+      "status": "ok",
+      "error": null,
+      "prediction": {
+        "sample_id": "debug_val_00489",
+        "instruction": "A white truck was driving in the straight lane. There is a white truck at the top left.",
+        "instruction_used": "A white truck was driving in the straight lane. There is a white truck at the top left.",
+        "instruction_modified": false,
+        "image_size_wh": [
+          1400,
+          788
+        ],
+        "input_size_chw": [
+          3,
+          750,
+          1332
+        ],
+        "boxes_xyxy": [
+          [
+            0.8408904075622559,
+            652.4266357421875,
+            108.74073028564453,
+            717.8637084960938
+          ],
+          [
+            0.49788355827331543,
+            703.746826171875,
+            85.68415832519531,
+            762.96142578125
+          ],
+          [
+            816.7924194335938,
+            274.5820617675781,
+            879.9085083007812,
+            343.2247619628906
+          ],
+          [
+            0.47619789838790894,
+            617.277099609375,
+            112.53175354003906,
+            669.6282348632812
+          ],
+          [
+            762.9020385742188,
+            261.05352783203125,
+            822.0496215820312,
+            326.4723205566406
+          ]
+        ],
+        "boxes_cxcywh_norm": [
+          [
+            0.03913629427552223,
+            0.8694735765457153,
+            0.07707131654024124,
+            0.08304207772016525
+          ],
+          [
+            0.03077930025756359,
+            0.9306524395942688,
+            0.060847338289022446,
+            0.07514534145593643
+          ],
+          [
+            0.6059646010398865,
+            0.3920094072818756,
+            0.04508286714553833,
+            0.08711003512144089
+          ],
+          [
+            0.0403599813580513,
+            0.8165643215179443,
+            0.08003968000411987,
+            0.06643545627593994
+          ],
+          [
+            0.5660541653633118,
+            0.37279558181762695,
+            0.04224827513098717,
+            0.08301877230405807
+          ]
+        ],
+        "scores": [
+          0.5808446407318115,
+          0.5506123900413513,
+          0.5486330389976501,
+          0.5464946627616882,
+          0.5046311616897583
+        ],
+        "query_ids": [
+          1,
+          2,
+          5,
+          4,
+          0
+        ],
+        "latency_ms": 101.626,
+        "peak_gpu_mb": 1923.12
+      },
+      "evaluation": {
+        "top1_iou": 0.0,
+        "top1_acc": false,
+        "topk_best_iou": 0.8516857624053955,
+        "topk_acc": true
+      }
+    },
+    {
+      "sample_id": "debug_val_00239",
+      "image_path": "/home/20261024_1/Workspace/qyh/rpds-vg/data/AerialVG/images/2093_9999972_00000_d_0000076.jpg",
+      "instruction": "A white sedan was parked next to the building, a silver sedan at the bottom right.",
+      "split": "debug",
+      "status": "ok",
+      "error": null,
+      "prediction": {
+        "sample_id": "debug_val_00239",
+        "instruction": "A white sedan was parked next to the building, a silver sedan at the bottom right.",
+        "instruction_used": "A white sedan was parked next to the building, a silver sedan at the bottom right.",
+        "instruction_modified": false,
+        "image_size_wh": [
+          1916,
+          1078
+        ],
+        "input_size_chw": [
+          3,
+          750,
+          1333
+        ],
+        "boxes_xyxy": [
+          [
+            1547.3546142578125,
+            647.9262084960938,
+            1618.1517333984375,
+            738.17724609375
+          ],
+          [
+            1257.5841064453125,
+            688.838623046875,
+            1324.498046875,
+            790.5457153320312
+          ],
+          [
+            1618.3790283203125,
+            478.21466064453125,
+            1665.941162109375,
+            549.5158081054688
+          ],
+          [
+            495.9900817871094,
+            200.63954162597656,
+            547.1077880859375,
+            254.3128662109375
+          ],
+          [
+            694.4891967773438,
+            349.7464294433594,
+            761.2655639648438,
+            423.4122619628906
+          ]
+        ],
+        "boxes_cxcywh_norm": [
+          [
+            0.8260716199874878,
+            0.6429051160812378,
+            0.03695050626993179,
+            0.08372081071138382
+          ],
+          [
+            0.6738210320472717,
+            0.6861708164215088,
+            0.03492380306124687,
+            0.09434795379638672
+          ],
+          [
+            0.8570773005485535,
+            0.4766838550567627,
+            0.024823663756251335,
+            0.0661420226097107
+          ],
+          [
+            0.2722071707248688,
+            0.21101689338684082,
+            0.026679418981075287,
+            0.04978971183300018
+          ],
+          [
+            0.3798942565917969,
+            0.3586079180240631,
+            0.034851960837841034,
+            0.06833565980195999
+          ]
+        ],
+        "scores": [
+          0.608646810054779,
+          0.6054642796516418,
+          0.5985740423202515,
+          0.534932553768158,
+          0.4693455398082733
+        ],
+        "query_ids": [
+          2,
+          1,
+          0,
+          3,
+          4
+        ],
+        "latency_ms": 97.877,
+        "peak_gpu_mb": 1923.11
+      },
+      "evaluation": {
+        "top1_iou": 0.0,
+        "top1_acc": false,
+        "topk_best_iou": 0.9063535928726196,
+        "topk_acc": true
+      }
+    },
+    {
+      "sample_id": "debug_val_01447",
+      "image_path": "/home/20261024_1/Workspace/qyh/rpds-vg/data/AerialVG/images/1428_9999955_00000_d_0000407.jpg",
+      "instruction": "A white sedan goes straight on the left side of the road, with a black SUV driving at the top right it.",
+      "split": "debug",
+      "status": "ok",
+      "error": null,
+      "prediction": {
+        "sample_id": "debug_val_01447",
+        "instruction": "A white sedan goes straight on the left side of the road, with a black SUV driving at the top right it.",
+        "instruction_used": "A white sedan goes straight on the left side of the road, with a black SUV driving at the top right it.",
+        "instruction_modified": false,
+        "image_size_wh": [
+          1400,
+          788
+        ],
+        "input_size_chw": [
+          3,
+          750,
+          1332
+        ],
+        "boxes_xyxy": [
+          [
+            476.10638427734375,
+            376.45947265625,
+            522.3532104492188,
+            428.6322021484375
+          ],
+          [
+            927.3724975585938,
+            664.1473388671875,
+            976.2149047851562,
+            744.3201293945312
+          ],
+          [
+            1094.8062744140625,
+            360.9535827636719,
+            1126.2647705078125,
+            414.374267578125
+          ],
+          [
+            1292.0771484375,
+            653.6201782226562,
+            1363.310546875,
+            706.6538696289062
+          ],
+          [
+            1300.1341552734375,
+            623.401611328125,
+            1367.376708984375,
+            671.3458862304688
+          ]
+        ],
+        "boxes_cxcywh_norm": [
+          [
+            0.35659271478652954,
+            0.5108449459075928,
+            0.03303341194987297,
+            0.06620903313159943
+          ],
+          [
+            0.6798526644706726,
+            0.8936976194381714,
+            0.03488742187619209,
+            0.10174219310283661
+          ],
+          [
+            0.7932396531105042,
+            0.49195927381515503,
+            0.022470302879810333,
+            0.06779272854328156
+          ],
+          [
+            0.9483527541160583,
+            0.863118052482605,
+            0.05088108777999878,
+            0.0673016756772995
+          ],
+          [
+            0.9526824355125427,
+            0.8215402960777283,
+            0.04803035035729408,
+            0.060843031853437424
+          ]
+        ],
+        "scores": [
+          0.6778185367584229,
+          0.5774634480476379,
+          0.5589038729667664,
+          0.504130482673645,
+          0.5016661882400513
+        ],
+        "query_ids": [
+          0,
+          1,
+          2,
+          7,
+          9
+        ],
+        "latency_ms": 102.883,
+        "peak_gpu_mb": 1923.14
+      },
+      "evaluation": {
+        "top1_iou": 0.9436700940132141,
+        "top1_acc": true,
+        "topk_best_iou": 0.9436700940132141,
+        "topk_acc": true
+      }
+    },
+    {
+      "sample_id": "debug_val_02575",
+      "image_path": "/home/20261024_1/Workspace/qyh/rpds-vg/data/AerialVG/images/800_9999960_00000_d_0000112.jpg",
+      "instruction": "A gray sedan was parked on the side of the road, with a silver gray van at the bottom left.",
+      "split": "debug",
+      "status": "ok",
+      "error": null,
+      "prediction": {
+        "sample_id": "debug_val_02575",
+        "instruction": "A gray sedan was parked on the side of the road, with a silver gray van at the bottom left.",
+        "instruction_used": "A gray sedan was parked on the side of the road, with a silver gray van at the bottom left.",
+        "instruction_modified": false,
+        "image_size_wh": [
+          1400,
+          1050
+        ],
+        "input_size_chw": [
+          3,
+          800,
+          1066
+        ],
+        "boxes_xyxy": [
+          [
+            863.880859375,
+            694.0759887695312,
+            1292.93115234375,
+            879.8646850585938
+          ],
+          [
+            597.4761962890625,
+            732.0574340820312,
+            1014.8206787109375,
+            1041.3125
+          ],
+          [
+            442.6031799316406,
+            943.5679931640625,
+            798.1298217773438,
+            1046.6417236328125
+          ],
+          [
+            774.580078125,
+            581.7142333984375,
+            1074.025390625,
+            717.6690063476562
+          ],
+          [
+            1050.699951171875,
+            554.3203125,
+            1174.56005859375,
+            667.8933715820312
+          ]
+        ],
+        "boxes_cxcywh_norm": [
+          [
+            0.7702900171279907,
+            0.7494955658912659,
+            0.3064645528793335,
+            0.1769416779279709
+          ],
+          [
+            0.5758203268051147,
+            0.8444618582725525,
+            0.2981032133102417,
+            0.2945285737514496
+          ],
+          [
+            0.4431189298629761,
+            0.9477189183235168,
+            0.2539476156234741,
+            0.09816551208496094
+          ],
+          [
+            0.660216212272644,
+            0.6187539100646973,
+            0.2138894498348236,
+            0.1294807642698288
+          ],
+          [
+            0.7947357296943665,
+            0.5820065140724182,
+            0.08847150951623917,
+            0.10816480219364166
+          ]
+        ],
+        "scores": [
+          0.8976272940635681,
+          0.20356610417366028,
+          0.18924519419670105,
+          0.1871986985206604,
+          0.16223040223121643
+        ],
+        "query_ids": [
+          0,
+          8,
+          15,
+          12,
+          3
+        ],
+        "latency_ms": 95.716,
+        "peak_gpu_mb": 1740.27
+      },
+      "evaluation": {
+        "top1_iou": 0.9677256941795349,
+        "top1_acc": true,
+        "topk_best_iou": 0.9677256941795349,
+        "topk_acc": true
+      }
+    },
+    {
+      "sample_id": "debug_val_03394",
+      "image_path": "/home/20261024_1/Workspace/qyh/rpds-vg/data/AerialVG/images/3121_0000290_00801_d_0000852.jpg",
+      "instruction": "A green taxi is driving on the middle of the road, with a red sedan at the bottom right.",
+      "split": "debug",
+      "status": "ok",
+      "error": null,
+      "prediction": {
+        "sample_id": "debug_val_03394",
+        "instruction": "A green taxi is driving on the middle of the road, with a red sedan at the bottom right.",
+        "instruction_used": "A green taxi is driving on the middle of the road, with a red sedan at the bottom right.",
+        "instruction_modified": false,
+        "image_size_wh": [
+          1360,
+          765
+        ],
+        "input_size_chw": [
+          3,
+          750,
+          1333
+        ],
+        "boxes_xyxy": [
+          [
+            645.9251098632812,
+            451.4715576171875,
+            685.8138427734375,
+            515.07373046875
+          ],
+          [
+            759.8681030273438,
+            710.773193359375,
+            815.5767211914062,
+            764.8988037109375
+          ],
+          [
+            730.5724487304688,
+            496.7269287109375,
+            770.356689453125,
+            558.04150390625
+          ],
+          [
+            816.9000854492188,
+            563.5535278320312,
+            866.5773315429688,
+            638.872314453125
+          ],
+          [
+            633.356689453125,
+            597.9688110351562,
+            682.2008666992188,
+            686.7110595703125
+          ]
+        ],
+        "boxes_cxcywh_norm": [
+          [
+            0.48960989713668823,
+            0.6317289471626282,
+            0.029329976066946983,
+            0.08314009755849838
+          ],
+          [
+            0.5792076587677002,
+            0.9644914865493774,
+            0.04096217453479767,
+            0.07075237482786179
+          ],
+          [
+            0.5518121719360352,
+            0.6893911361694336,
+            0.029253175482153893,
+            0.08014975488185883
+          ],
+          [
+            0.6189255118370056,
+            0.7858992218971252,
+            0.03652739152312279,
+            0.09845585376024246
+          ],
+          [
+            0.48366084694862366,
+            0.8396600484848022,
+            0.03591485694050789,
+            0.11600290238857269
+          ]
+        ],
+        "scores": [
+          0.7617700099945068,
+          0.31985312700271606,
+          0.30597615242004395,
+          0.2277056723833084,
+          0.2202245593070984
+        ],
+        "query_ids": [
+          0,
+          1,
+          2,
+          3,
+          11
+        ],
+        "latency_ms": 100.992,
+        "peak_gpu_mb": 1923.13
+      },
+      "evaluation": {
+        "top1_iou": 0.9616936445236206,
+        "top1_acc": true,
+        "topk_best_iou": 0.9616936445236206,
+        "topk_acc": true
+      }
+    },
+    {
+      "sample_id": "debug_val_02038",
+      "image_path": "/home/20261024_1/Workspace/qyh/rpds-vg/data/AerialVG/images/4407_9999966_00000_d_0000053.jpg",
+      "instruction": "A black sedan drove in the straight lane in the middle of the road, with a silver-black SUV below it.",
+      "split": "debug",
+      "status": "ok",
+      "error": null,
+      "prediction": {
+        "sample_id": "debug_val_02038",
+        "instruction": "A black sedan drove in the straight lane in the middle of the road, with a silver-black SUV below it.",
+        "instruction_used": "A black sedan drove in the straight lane in the middle of the road, with a silver-black SUV below it.",
+        "instruction_modified": false,
+        "image_size_wh": [
+          1400,
+          1050
+        ],
+        "input_size_chw": [
+          3,
+          800,
+          1066
+        ],
+        "boxes_xyxy": [
+          [
+            289.31744384765625,
+            158.77755737304688,
+            406.6473388671875,
+            211.45814514160156
+          ],
+          [
+            660.535400390625,
+            152.5669708251953,
+            768.438720703125,
+            198.63601684570312
+          ],
+          [
+            854.0982666015625,
+            251.72869873046875,
+            988.398681640625,
+            320.7674560546875
+          ],
+          [
+            140.66455078125,
+            119.85767364501953,
+            245.16990661621094,
+            180.44236755371094
+          ],
+          [
+            48.72371292114258,
+            111.50051879882812,
+            141.5077362060547,
+            159.77340698242188
+          ]
+        ],
+        "boxes_cxcywh_norm": [
+          [
+            0.24855883419513702,
+            0.1763027161359787,
+            0.08380705118179321,
+            0.05017201229929924
+          ],
+          [
+            0.5103479027748108,
+            0.16723951697349548,
+            0.07707379013299942,
+            0.04387528449296951
+          ],
+          [
+            0.65803462266922,
+            0.2726172208786011,
+            0.09592892974615097,
+            0.06575119495391846
+          ],
+          [
+            0.1377980262041092,
+            0.1430000215768814,
+            0.07464669644832611,
+            0.05769970268011093
+          ],
+          [
+            0.06793980300426483,
+            0.12917806208133698,
+            0.06627430021762848,
+            0.04597417637705803
+          ]
+        ],
+        "scores": [
+          0.6571961641311646,
+          0.6161455512046814,
+          0.542427659034729,
+          0.5412738919258118,
+          0.4969772398471832
+        ],
+        "query_ids": [
+          0,
+          2,
+          8,
+          3,
+          1
+        ],
+        "latency_ms": 112.993,
+        "peak_gpu_mb": 1740.28
+      },
+      "evaluation": {
+        "top1_iou": 0.8659115433692932,
+        "top1_acc": true,
+        "topk_best_iou": 0.8659115433692932,
+        "topk_acc": true
+      }
+    },
+    {
+      "sample_id": "debug_val_03899",
+      "image_path": "/home/20261024_1/Workspace/qyh/rpds-vg/data/AerialVG/images/1065_9999937_00000_d_0000190.jpg",
+      "instruction": "A green tricycle is driving on the side of the road, with a woman in white clothes at the top left.",
+      "split": "debug",
+      "status": "ok",
+      "error": null,
+      "prediction": {
+        "sample_id": "debug_val_03899",
+        "instruction": "A green tricycle is driving on the side of the road, with a woman in white clothes at the top left.",
+        "instruction_used": "A green tricycle is driving on the side of the road, with a woman in white clothes at the top left.",
+        "instruction_modified": false,
+        "image_size_wh": [
+          1916,
+          1078
+        ],
+        "input_size_chw": [
+          3,
+          750,
+          1333
+        ],
+        "boxes_xyxy": [
+          [
+            1113.21484375,
+            755.384521484375,
+            1162.1663818359375,
+            867.3052978515625
+          ],
+          [
+            1179.249267578125,
+            658.9900512695312,
+            1243.1304931640625,
+            785.4635620117188
+          ],
+          [
+            686.7473754882812,
+            782.6461791992188,
+            839.3162231445312,
+            893.22021484375
+          ],
+          [
+            878.0167846679688,
+            602.7957763671875,
+            935.4620361328125,
+            727.7659912109375
+          ],
+          [
+            711.1661376953125,
+            703.3853149414062,
+            889.3867797851562,
+            827.5414428710938
+          ]
+        ],
+        "boxes_cxcywh_norm": [
+          [
+            0.5937842726707458,
+            0.7526390552520752,
+            0.025548797100782394,
+            0.10382254421710968
+          ],
+          [
+            0.6321450471878052,
+            0.6699692010879517,
+            0.033340927213430405,
+            0.11732232570648193
+          ],
+          [
+            0.3982420563697815,
+            0.7773035168647766,
+            0.07962880283594131,
+            0.10257331281900406
+          ],
+          [
+            0.4732460379600525,
+            0.6171436905860901,
+            0.029981868341565132,
+            0.11592785269021988
+          ],
+          [
+            0.4176808297634125,
+            0.7100773453712463,
+            0.09301706403493881,
+            0.11517264693975449
+          ]
+        ],
+        "scores": [
+          0.5756462812423706,
+          0.5620489716529846,
+          0.4797956049442291,
+          0.39763709902763367,
+          0.38869237899780273
+        ],
+        "query_ids": [
+          3,
+          0,
+          2,
+          1,
+          5
+        ],
+        "latency_ms": 103.227,
+        "peak_gpu_mb": 1923.14
+      },
+      "evaluation": {
+        "top1_iou": 0.0,
+        "top1_acc": false,
+        "topk_best_iou": 0.8663193583488464,
+        "topk_acc": true
+      }
+    }
+  ],
+  "summary": {
+    "num_evaluated": 20,
+    "top1_acc": 0.45,
+    "topk_acc": 0.8,
+    "mean_iou": 0.4095159977674484,
+    "latency_ms_mean": 130.73745,
+    "latency_ms_p50": 110.876,
+    "peak_gpu_mb_max": 1923.3
+  },
+  "num_missing_gt": 0
+}
