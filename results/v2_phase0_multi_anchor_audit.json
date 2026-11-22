@@ -1,0 +1,303 @@
+{
+  "test_records": 4723,
+  "multi_anchor_records": 693,
+  "parse_status": {
+    "ok": 689,
+    "no_anchor": 4
+  },
+  "total_parsed_anchors": 1354,
+  "anchors_with_relation": 1283,
+  "relation_attachment_counts": {
+    "post": 1206,
+    "none": 71,
+    "pre": 77
+  },
+  "records_with_more_relations_than_spans": 0,
+  "records_with_shared_cue_text": 4,
+  "examples": [
+    {
+      "caption": "A white sedan is parked next to the flower bed, with a gray van parked at the bottom right it and a gray van parked at the top left it.",
+      "target": "A white sedan",
+      "num_gt_regions": 3,
+      "relation_spans": [
+        "next to",
+        "at the bottom right",
+        "at the top left"
+      ],
+      "anchors": [
+        {
+          "phrase": "a gray van",
+          "relation_to_target": "lower_right",
+          "target_relative_to_anchor": "upper_left",
+          "attachment": "post",
+          "cue": "at the bottom right",
+          "geometry_supported": true
+        },
+        {
+          "phrase": "a gray van",
+          "relation_to_target": "upper_left",
+          "target_relative_to_anchor": "lower_right",
+          "attachment": "post",
+          "cue": "at the top left",
+          "geometry_supported": true
+        }
+      ],
+      "parse_status": "ok"
+    },
+    {
+      "caption": "A silver SUV was driving on the right side of the road, a white van at the top left and a black SUV at the bottom left.",
+      "target": "A silver SUV",
+      "num_gt_regions": 3,
+      "relation_spans": [
+        "on the right",
+        "at the top left",
+        "at the bottom left"
+      ],
+      "anchors": [
+        {
+          "phrase": "a white van",
+          "relation_to_target": "upper_left",
+          "target_relative_to_anchor": "lower_right",
+          "attachment": "post",
+          "cue": "at the top left",
+          "geometry_supported": true
+        },
+        {
+          "phrase": "a black SUV",
+          "relation_to_target": "lower_left",
+          "target_relative_to_anchor": "upper_right",
+          "attachment": "post",
+          "cue": "at the bottom left",
+          "geometry_supported": true
+        }
+      ],
+      "parse_status": "ok"
+    },
+    {
+      "caption": "A grey sedan was driving in the left lane, with a white sedan at the bottom left and a black sedan at the top right.",
+      "target": "A grey sedan",
+      "num_gt_regions": 3,
+      "relation_spans": [
+        "at the bottom left",
+        "at the top right"
+      ],
+      "anchors": [
+        {
+          "phrase": "a white sedan",
+          "relation_to_target": "lower_left",
+          "target_relative_to_anchor": "upper_right",
+          "attachment": "post",
+          "cue": "at the bottom left",
+          "geometry_supported": true
+        },
+        {
+          "phrase": "a black sedan",
+          "relation_to_target": "upper_right",
+          "target_relative_to_anchor": "lower_left",
+          "attachment": "post",
+          "cue": "at the top right",
+          "geometry_supported": true
+        }
+      ],
+      "parse_status": "ok"
+    },
+    {
+      "caption": "A white sedan parked on the parking lot next to the elevated terminal, with a white SUV on the right and a black sedan below it.",
+      "target": "A white sedan",
+      "num_gt_regions": 3,
+      "relation_spans": [
+        "next to",
+        "on the right",
+        "below"
+      ],
+      "anchors": [
+        {
+          "phrase": "a white SUV",
+          "relation_to_target": "right",
+          "target_relative_to_anchor": "left",
+          "attachment": "post",
+          "cue": "on the right",
+          "geometry_supported": true
+        },
+        {
+          "phrase": "a black sedan",
+          "relation_to_target": "below",
+          "target_relative_to_anchor": "above",
+          "attachment": "post",
+          "cue": "below",
+          "geometry_supported": true
+        }
+      ],
+      "parse_status": "ok"
+    },
+    {
+      "caption": "A red sedan was parked in the parking space in front of the building, there is a white van parked at the top left and a white sedan at the bottom right.",
+      "target": "A red sedan",
+      "num_gt_regions": 3,
+      "relation_spans": [
+        "in front of",
+        "at the top left",
+        "at the bottom right"
+      ],
+      "anchors": [
+        {
+          "phrase": "a white van",
+          "relation_to_target": "upper_left",
+          "target_relative_to_anchor": "lower_right",
+          "attachment": "post",
+          "cue": "at the top left",
+          "geometry_supported": true
+        },
+        {
+          "phrase": "a white sedan",
+          "relation_to_target": "lower_right",
+          "target_relative_to_anchor": "upper_left",
+          "attachment": "post",
+          "cue": "at the bottom right",
+          "geometry_supported": true
+        }
+      ],
+      "parse_status": "ok"
+    },
+    {
+      "caption": "A white van was driving in the middle lane, ahead of a sloping road. There was a white SUV parked on the left and a white van driving at the top right.",
+      "target": "A white van",
+      "num_gt_regions": 3,
+      "relation_spans": [
+        "on the left",
+        "at the top right"
+      ],
+      "anchors": [
+        {
+          "phrase": "a white SUV",
+          "relation_to_target": "left",
+          "target_relative_to_anchor": "right",
+          "attachment": "post",
+          "cue": "on the left",
+          "geometry_supported": true
+        },
+        {
+          "phrase": "a white van",
+          "relation_to_target": "upper_right",
+          "target_relative_to_anchor": "lower_left",
+          "attachment": "post",
+          "cue": "at the top right",
+          "geometry_supported": true
+        }
+      ],
+      "parse_status": "ok"
+    },
+    {
+      "caption": "This is a purple truck driving on the road, with a white sedan on the right and a red truck below it.",
+      "target": "a purple truck",
+      "num_gt_regions": 3,
+      "relation_spans": [
+        "on the right",
+        "below"
+      ],
+      "anchors": [
+        {
+          "phrase": "a white sedan",
+          "relation_to_target": "right",
+          "target_relative_to_anchor": "left",
+          "attachment": "post",
+          "cue": "on the right",
+          "geometry_supported": true
+        },
+        {
+          "phrase": "a red truck",
+          "relation_to_target": "below",
+          "target_relative_to_anchor": "above",
+          "attachment": "post",
+          "cue": "below",
+          "geometry_supported": true
+        }
+      ],
+      "parse_status": "ok"
+    },
+    {
+      "caption": "A black sedan is driving in the left-turn lane in the middle of the road, with a red sedan with white roof driving on the left and a black SUV driving at the bottom right it.",
+      "target": "A black sedan",
+      "num_gt_regions": 3,
+      "relation_spans": [
+        "on the left",
+        "at the bottom right"
+      ],
+      "anchors": [
+        {
+          "phrase": "a red sedan",
+          "relation_to_target": "left",
+          "target_relative_to_anchor": "right",
+          "attachment": "post",
+          "cue": "on the left",
+          "geometry_supported": true
+        },
+        {
+          "phrase": "a black SUV",
+          "relation_to_target": "lower_right",
+          "target_relative_to_anchor": "upper_left",
+          "attachment": "post",
+          "cue": "at the bottom right",
+          "geometry_supported": true
+        }
+      ],
+      "parse_status": "ok"
+    },
+    {
+      "caption": "A white sedan is parked on the parking lot, with a white sedan on the right and a red van on the left.",
+      "target": "A white sedan",
+      "num_gt_regions": 3,
+      "relation_spans": [
+        "on the right",
+        "on the left"
+      ],
+      "anchors": [
+        {
+          "phrase": "a white sedan",
+          "relation_to_target": "right",
+          "target_relative_to_anchor": "left",
+          "attachment": "post",
+          "cue": "on the right",
+          "geometry_supported": true
+        },
+        {
+          "phrase": "a red van",
+          "relation_to_target": "left",
+          "target_relative_to_anchor": "right",
+          "attachment": "post",
+          "cue": "on the left",
+          "geometry_supported": true
+        }
+      ],
+      "parse_status": "ok"
+    },
+    {
+      "caption": "A white SUV is parked on the side of the road, there is a white sedan parked below of it and a blue sedan is parked above of it.",
+      "target": "A white SUV",
+      "num_gt_regions": 3,
+      "relation_spans": [
+        "below",
+        "above"
+      ],
+      "anchors": [
+        {
+          "phrase": "a white sedan",
+          "relation_to_target": "below",
+          "target_relative_to_anchor": "above",
+          "attachment": "post",
+          "cue": "below",
+          "geometry_supported": true
+        },
+        {
+          "phrase": "a blue sedan",
+          "relation_to_target": "above",
+          "target_relative_to_anchor": "below",
+          "attachment": "post",
+          "cue": "above",
+          "geometry_supported": true
+        }
+      ],
+      "parse_status": "ok"
+    }
+  ]
+}

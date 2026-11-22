@@ -148,11 +148,17 @@ def main() -> int:
     target_recall = np.array(
         [r.get("target_candidate_recall_iou") or 0.0 for r in rows]
     )
+    def _anchor_recall_value(record):
+        # Prefer the v2 metric that matches every auxiliary GT region.
+        if record.get("anchor_candidate_recall_v2") is not None:
+            return record["anchor_candidate_recall_v2"]
+        return record.get("anchor_candidate_recall_iou")
+
     anchor_recall = np.array(
         [
-            r["anchor_candidate_recall_iou"]
-            for r in rows
-            if r.get("anchor_candidate_recall_iou") is not None
+            value
+            for value in (_anchor_recall_value(record) for record in rows)
+            if value is not None
         ]
     )
     analysis["candidates"] = {

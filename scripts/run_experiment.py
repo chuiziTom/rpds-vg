@@ -28,8 +28,13 @@ from PIL import Image, ImageDraw
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
+from rpds.evaluation.anchor_matching import (  # noqa: E402
+    anchor_candidate_recall,
+    match_anchors,
+)
 from rpds.evaluation.metrics import normalize_xyxy_pixels, topk_metrics  # noqa: E402
 from rpds.grounding.aerialvg_adapter import AerialVGAdapter  # noqa: E402
+from rpds.language.rule_parser import parse_instruction  # noqa: E402
 from rpds.suppression.common import MaskInstance, make_neutral  # noqa: E402
 from rpds.suppression.hard_mask import apply_hard_mask  # noqa: E402
 from rpds.suppression.random_mask import area_matched_random_mask  # noqa: E402
@@ -401,7 +406,9 @@ def main() -> int:
             record["target_ids"],
             np.asarray(meta["regions"][0]["bbox"], dtype=np.float32),
         )
-        anchor_recall = (
+        # v1 compatibility: regions[1] only. New v2 metric matches every
+        # auxiliary GT region with a clear semantic correspondence.
+        anchor_recall_regions1 = (
             _candidate_recall(
                 instance_bboxes,
                 record["anchor_ids"],
@@ -410,13 +417,28 @@ def main() -> int:
             if len(meta["regions"]) > 1
             else None
         )
+        parsed_eval = parse_instruction(record["instruction"])
+        match_result = match_anchors(parsed_eval, meta["regions"])
+        anchor_result_v2 = anchor_candidate_recall(
+            instance_bboxes,
+            record["anchor_ids"],
+            match_result.matches,
+        )
         record.update(
             {
                 "stratum": meta.get("stratum"),
                 "num_regions": meta.get("num_regions"),
                 "target_relative_area": meta.get("target_relative_area"),
                 "target_candidate_recall_iou": target_recall,
-                "anchor_candidate_recall_iou": anchor_recall,
+                "anchor_candidate_recall_iou": anchor_recall_regions1,
+                "anchor_candidate_recall_v2": anchor_result_v2["recall"],
+                "anchor_candidate_hits_v2": anchor_result_v2["hits"],
+                "num_matched_anchors": anchor_result_v2["num_matched_anchors"],
+                "anchor_matches": [
+                    match.to_dict() for match in match_result.matches
+                ],
+                "unmatched_anchor_gt_indices": match_result.unmatched_gt_indices,
+                "unmatched_parsed_anchor_indices": match_result.unmatched_anchor_indices,
                 "metrics": condition_metrics,
             }
         )
@@ -560,6 +582,8 @@ def _write_csv(ok: list[dict], path: Path) -> None:
         "num_anchor_candidates",
         "target_candidate_recall_iou",
         "anchor_candidate_recall_iou",
+        "anchor_candidate_recall_v2",
+        "num_matched_anchors",
         "skipped_suppression",
     ]
     for condition in CONDITIONS:

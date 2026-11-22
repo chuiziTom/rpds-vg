@@ -32,6 +32,13 @@ class Anchor(Entity):
     relation_to_target: str | None = None
     target_relative_to_anchor: str | None = None
     relation_text: str | None = None
+    # "pre" = target <relation> anchor ("target left of anchor");
+    # "post" = anchor <relation> target ("anchor above it").
+    relation_attachment: str | None = None
+    # front/behind cannot be verified from image-plane coordinates without
+    # depth or camera orientation. Such relations are kept in the parse but must
+    # not drive strong suppression.
+    relation_geometry_supported: bool = True
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -47,6 +54,7 @@ class ParsedInstruction:
     parse_status: str = "unparsed"  # ok | no_anchor | ambiguous | unparsed
     parse_confidence: float = 0.0
     parser: str = "rule"
+    parser_version: str = "rule-v2"
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -58,6 +66,7 @@ class ParsedInstruction:
             "parse_status": self.parse_status,
             "parse_confidence": self.parse_confidence,
             "parser": self.parser,
+            "parser_version": self.parser_version,
         }
 
 

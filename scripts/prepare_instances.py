@@ -30,10 +30,17 @@ from rpds.perception.grounding_dino import (  # noqa: E402
     build_prompts,
 )
 from rpds.perception.instance_cache import (  # noqa: E402
+    DETECTOR_VERSION,
+    PARSER_VERSION,
+    QWEN_PARSER_VERSION,
+    ROLE_ASSIGNMENT_VERSION,
+    SAM_VERSION,
+    SIGLIP2_VERSION,
     JsonCache,
     detector_key,
     image_hash,
-    make_key,
+    pipeline_key,
+    role_assignment_key,
 )
 from rpds.perception.sam2 import Sam2Segmenter  # noqa: E402
 from rpds.relation.role_assignment import (  # noqa: E402
@@ -150,6 +157,29 @@ def main() -> int:
             if key in RoleConfig.__dataclass_fields__
         }
     )
+    role_cfg_dict = {
+        key: getattr(role_cfg, key) for key in RoleConfig.__dataclass_fields__
+    }
+    pipeline_config = {
+        "parser_version": PARSER_VERSION,
+        "qwen_parser_version": QWEN_PARSER_VERSION,
+        "detector_version": DETECTOR_VERSION,
+        "detector_model": det_cfg["model_id"],
+        "detector_revision": det_revision,
+        "box_threshold": float(det_cfg["box_threshold"]),
+        "text_threshold": float(det_cfg["text_threshold"]),
+        "nms_iou_threshold": float(det_cfg["nms_iou_threshold"]),
+        "max_instances": int(det_cfg["max_instances_per_image"]),
+        "vocabulary": vocabulary,
+        "sam_version": SAM_VERSION,
+        "sam2_model": "facebook/sam2.1-hiera-base-plus",
+        "sam2_revision": sam_revision,
+        "siglip2_version": SIGLIP2_VERSION,
+        "siglip2_revision": None,
+        "role_assignment_version": ROLE_ASSIGNMENT_VERSION,
+        "role_config": role_cfg_dict,
+    }
+    pipeline_hash = pipeline_key(pipeline_config)
     parse_counts = Counter()
     records = []
     errors = []
@@ -174,8 +204,14 @@ def main() -> int:
                 existing = json.loads(sample_json.read_text())
                 if (
                     existing.get("image_hash") == img_hash
-                    and existing.get("config", {}).get("detector_revision") == det_revision
-                    and existing.get("config", {}).get("sam2_revision") == sam_revision
+                    and existing.get("config", {}).get("pipeline_hash")
+                    == pipeline_hash
+                    and existing.get("config", {}).get("detector_revision")
+                    == det_revision
+                    and existing.get("config", {}).get("sam2_revision")
+                    == sam_revision
+                    and existing.get("config", {}).get("role_assignment_version")
+                    == ROLE_ASSIGNMENT_VERSION
                 ):
                     existing["status"] = "ok"
                     existing.setdefault("error", None)
@@ -247,6 +283,15 @@ def main() -> int:
                 image_width=image.width,
                 image_height=image.height,
             )
+            role_cache_key = role_assignment_key(
+                image=image,
+                instruction=instruction,
+                parser_version=parsed.parser_version,
+                detector_revision=det_revision,
+                siglip2_revision=None,
+                sam_revision=sam_revision,
+                role_config=role_cfg_dict,
+            )
             timings["roles_seconds"] = round(time.perf_counter() - t0, 3)
 
             mask_path = mask_dir / f"{sample_id}.npz"
@@ -268,20 +313,26 @@ def main() -> int:
                     "instances": [item.to_dict() for item in segments],
                     "roles": [role.to_dict() for role in roles],
                     "mask_file": str(mask_path.relative_to(PROJECT_ROOT)),
+                    "role_cache_key": role_cache_key,
                     "timings": timings,
                     "config": {
+                        "pipeline_hash": pipeline_hash,
+                        "pipeline_config": pipeline_config,
+                        "parser_version": parsed.parser_version,
+                        "detector_version": DETECTOR_VERSION,
                         "detector_model": detector.model_id,
                         "detector_revision": det_revision,
                         "box_threshold": detector.box_threshold,
                         "text_threshold": detector.text_threshold,
                         "nms_iou_threshold": detector.nms_iou_threshold,
                         "max_instances": detector.max_instances,
+                        "sam_version": SAM_VERSION,
                         "sam2_model": segmenter.model_id,
                         "sam2_revision": sam_revision,
-                        "role_thresholds": {
-                            key: getattr(role_cfg, key)
-                            for key in RoleConfig.__dataclass_fields__
-                        },
+                        "siglip2_version": SIGLIP2_VERSION,
+                        "siglip2_revision": None,
+                        "role_assignment_version": ROLE_ASSIGNMENT_VERSION,
+                        "role_thresholds": role_cfg_dict,
                     },
                 }
             )

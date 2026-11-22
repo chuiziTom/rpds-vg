@@ -22,7 +22,11 @@ from rpds.language.schema import (
     ParsedInstruction,
     inverse_relation,
 )
-from rpds.perception.instance_cache import JsonCache, parser_key
+from rpds.perception.instance_cache import (
+    QWEN_PARSER_VERSION,
+    JsonCache,
+    parser_key,
+)
 
 RELATION_ALIASES = {
     "left": "left",
@@ -200,6 +204,7 @@ class QwenParser:
                 parser_name="qwen",
                 model_id=self.config.model_id,
                 revision=self.config.revision,
+                parser_version=QWEN_PARSER_VERSION,
             )
             cached = self.cache.get(key)
             if cached is not None:
@@ -214,6 +219,7 @@ class QwenParser:
                 parse_status="unparsed",
                 parse_confidence=0.0,
                 parser="qwen_failed",
+                parser_version=QWEN_PARSER_VERSION,
             )
         else:
             payload["_qwen_seconds"] = round(time.perf_counter() - started, 3)
@@ -279,6 +285,7 @@ def _from_payload(
         target=target,
         anchors=anchors,
         context=context,
+        parser_version=QWEN_PARSER_VERSION,
         relations=[
             {
                 "subject": "target",

@@ -78,12 +78,16 @@ class Instance:
     phrase: str = ""
     phrase_scores: dict[str, float] = field(default_factory=dict)
 
-    def semantic_score(self, entity: Entity) -> float:
+    def semantic_score(self, entity: Entity, strict: bool = False) -> float:
         """Phrase score if available, otherwise category compatibility.
 
         When ``phrase_scores`` is non-empty it is authoritative: a missing
         attribute-specific phrase (e.g. "red car" for a black car) must not fall
         back to a high category-only score.
+
+        ``strict=True`` is used only for nearest-neighbour distance ranking: an
+        explicit attribute conflict then removes the instance from the ranking
+        pool. Role labels still use the default recall-first soft penalty.
         """
         if self.phrase_scores:
             target_phrase = _normalize_phrase(entity.phrase)
@@ -111,6 +115,8 @@ class Instance:
                         and phrase_attrs
                         and not (phrase_attrs & target_attrs)
                     )
+                    if conflict and strict:
+                        continue
                     factor = 0.85 if conflict else (0.9 if target_attrs else 1.0)
                     best = max(best, float(score) * factor)
                 else:
@@ -127,6 +133,8 @@ class Instance:
                         and phrase_attrs
                         and not (phrase_attrs & target_attrs)
                     )
+                    if conflict and strict:
+                        continue
                     factor = 0.85 if conflict else (0.9 if target_attrs else 1.0)
                     best = max(best, float(score) * compatibility * factor)
             return best
@@ -160,6 +168,7 @@ class InstanceRole:
     roles: list[str]
     best_anchor_id: int | None = None
     best_target_id: int | None = None
+    relation_uncertain: bool = False
 
     def to_dict(self) -> dict:
         return {
@@ -172,21 +181,35 @@ class InstanceRole:
             "roles": self.roles,
             "best_anchor_id": self.best_anchor_id,
             "best_target_id": self.best_target_id,
+            "relation_uncertain": self.relation_uncertain,
         }
 
 
-def _spatial_score(
-    actual: set[str],
-    expected: str,
-    box_i: list[float],
-    box_j: list[float],
-    image_width: float,
-    image_height: float,
-) -> float:
-    if expected in {"near", "nearest"}:
-        distance = normalized_distance(box_i, box_j, image_width, image_height)
-        return 1.0 if distance < 0.15 else (0.75 if distance < 0.30 else 0.0)
-    return relation_score(actual, expected)
+def _distance_rank_scores(distances: list[float], expected: str) -> list[float]:
+    """Relative distance scores for near/nearest.
+
+    ``nearest`` ranks the closest distinct candidates (1.0 / 0.75 / 0.5); it
+    never uses a fixed image-space threshold. ``near`` uses distances relative
+    to the closest candidate (<=1.5x -> 1.0, <=2.5x -> 0.75). Both are
+    scale-invariant, so changing all distances by a constant factor does not
+    change the ranking.
+    """
+    if not distances:
+        return []
+    if expected == "nearest":
+        unique = sorted(set(distances))
+        rank_score = {
+            distance: (1.0 if rank == 0 else 0.75 if rank == 1 else 0.5 if rank == 2 else 0.0)
+            for rank, distance in enumerate(unique[:3])
+        }
+        return [rank_score.get(distance, 0.0) for distance in distances]
+    min_distance = max(min(distances), 1e-9)
+    return [
+        1.0
+        if distance <= 1.5 * min_distance
+        else (0.75 if distance <= 2.5 * min_distance else 0.0)
+        for distance in distances
+    ]
 
 
 def assign_roles(
@@ -223,11 +246,24 @@ def assign_roles(
             for inst in instances
         ]
 
-    has_relations = any(a.target_relative_to_anchor for a in parsed.anchors)
+    supported_anchors = [
+        anchor for anchor in parsed.anchors if anchor.relation_geometry_supported
+    ]
+    relation_uncertain = any(
+        not anchor.relation_geometry_supported for anchor in parsed.anchors
+    )
+    has_relations = any(
+        anchor.target_relative_to_anchor for anchor in supported_anchors
+    )
     target_candidates = [
         inst
         for inst in instances
         if inst.semantic_score(parsed.target) > 0
+    ]
+    strict_target_candidates = [
+        inst
+        for inst in instances
+        if inst.semantic_score(parsed.target, strict=True) > 0
     ]
     anchor_semantic = {}
     for anchor_idx, anchor in enumerate(parsed.anchors):
@@ -252,25 +288,47 @@ def assign_roles(
         best_target_spatial = 0.0
         if has_relations:
             for anchor_idx, anchor in enumerate(parsed.anchors):
-                if not anchor.target_relative_to_anchor:
+                if not anchor.relation_geometry_supported:
                     continue
-                for other in instances:
-                    if other.instance_id == inst.instance_id:
-                        continue
-                    if other.semantic_score(anchor) <= 0:
-                        continue
-                    actual = relative_relations(inst.bbox, other.bbox)
-                    score = _spatial_score(
-                        actual,
-                        anchor.target_relative_to_anchor,
-                        inst.bbox,
-                        other.bbox,
-                        image_width,
-                        image_height,
+                expected = anchor.target_relative_to_anchor
+                if not expected:
+                    continue
+                if expected in {"near", "nearest"}:
+                    candidates = []
+                    for other in instances:
+                        if other.instance_id == inst.instance_id:
+                            continue
+                        if other.semantic_score(anchor, strict=True) <= 0:
+                            continue
+                        candidates.append(
+                            (
+                                other,
+                                normalized_distance(
+                                    inst.bbox,
+                                    other.bbox,
+                                    image_width,
+                                    image_height,
+                                ),
+                            )
+                        )
+                    scores = _distance_rank_scores(
+                        [distance for _, distance in candidates], expected
                     )
-                    if score > best_target_spatial:
-                        best_target_spatial = score
-                        best_anchor_id = other.instance_id
+                    for (other, _), score in zip(candidates, scores):
+                        if score > best_target_spatial:
+                            best_target_spatial = score
+                            best_anchor_id = other.instance_id
+                else:
+                    for other in instances:
+                        if other.instance_id == inst.instance_id:
+                            continue
+                        if other.semantic_score(anchor) <= 0:
+                            continue
+                        actual = relative_relations(inst.bbox, other.bbox)
+                        score = relation_score(actual, expected)
+                        if score > best_target_spatial:
+                            best_target_spatial = score
+                            best_anchor_id = other.instance_id
             target_spatial_factor = 0.4 + 0.6 * best_target_spatial
         else:
             target_spatial_factor = 0.8  # no relation available; stay cautious
@@ -279,25 +337,56 @@ def assign_roles(
         best_target_id = None
         best_anchor_spatial = 0.0
         if has_relations:
-            for anchor_idx, score in anchor_semantic.get(inst.instance_id, []):
+            for anchor_idx, _ in anchor_semantic.get(inst.instance_id, []):
                 anchor = parsed.anchors[anchor_idx]
-                if not anchor.relation_to_target:
+                if not anchor.relation_geometry_supported:
                     continue
-                for target in target_candidates:
-                    if target.instance_id == inst.instance_id:
-                        continue
-                    actual = relative_relations(inst.bbox, target.bbox)
-                    spatial = _spatial_score(
-                        actual,
-                        anchor.relation_to_target,
-                        inst.bbox,
-                        target.bbox,
-                        image_width,
-                        image_height,
-                    )
-                    if spatial > best_anchor_spatial:
-                        best_anchor_spatial = spatial
-                        best_target_id = target.instance_id
+                expected = anchor.relation_to_target
+                if not expected:
+                    continue
+                if expected in {"near", "nearest"}:
+                    # Rank all anchor-compatible instances around each target,
+                    # then take this instance's rank score. Ranking only the
+                    # single target candidate would give every anchor 1.0.
+                    for target in strict_target_candidates:
+                        if target.instance_id == inst.instance_id:
+                            continue
+                        candidates = []
+                        for other in instances:
+                            if other.instance_id == target.instance_id:
+                                continue
+                            if other.semantic_score(anchor, strict=True) <= 0:
+                                continue
+                            candidates.append(
+                                (
+                                    other,
+                                    normalized_distance(
+                                        target.bbox,
+                                        other.bbox,
+                                        image_width,
+                                        image_height,
+                                    ),
+                                )
+                            )
+                        scores = _distance_rank_scores(
+                            [distance for _, distance in candidates], expected
+                        )
+                        for (other, _), spatial in zip(candidates, scores):
+                            if (
+                                other.instance_id == inst.instance_id
+                                and spatial > best_anchor_spatial
+                            ):
+                                best_anchor_spatial = spatial
+                                best_target_id = target.instance_id
+                else:
+                    for target in target_candidates:
+                        if target.instance_id == inst.instance_id:
+                            continue
+                        actual = relative_relations(inst.bbox, target.bbox)
+                        spatial = relation_score(actual, expected)
+                        if spatial > best_anchor_spatial:
+                            best_anchor_spatial = spatial
+                            best_target_id = target.instance_id
             anchor_spatial_factor = 0.4 + 0.6 * best_anchor_spatial
         else:
             anchor_spatial_factor = 0.8
@@ -320,7 +409,25 @@ def assign_roles(
             1.0,
             max(0.0, 1.0 - role_conf) + 0.3 * (1.0 - inst.detection_confidence),
         )
-        if role_conf < 0.3:
+        margin = max(0.0, config.uncertain_margin)
+        borderline = (
+            target_score > 0
+            and abs(target_score - config.target_min_score) <= margin
+        ) or (
+            anchor_score > 0
+            and abs(anchor_score - config.anchor_min_score) <= margin
+        )
+        if borderline:
+            uncertainty = max(uncertainty, 0.5)
+        if relation_uncertain:
+            # front/behind cannot be verified from image coordinates; never
+            # turn another instance into a confident distractor on that basis.
+            uncertainty = max(uncertainty, 0.6)
+
+        distractor_cutoff = (
+            min(config.target_min_score, config.anchor_min_score) - margin
+        )
+        if not relation_uncertain and role_conf < distractor_cutoff:
             distractor_score = (1.0 - role_conf) * inst.detection_confidence
         else:
             distractor_score = 0.0
@@ -332,6 +439,10 @@ def assign_roles(
             labels.append("anchor_candidate")
         if context_score >= config.context_min_score:
             labels.append("context")
+        if borderline and "uncertain" not in labels:
+            labels.append("uncertain")
+        if relation_uncertain and "uncertain" not in labels:
+            labels.append("uncertain")
         if (
             distractor_score >= config.distractor_min_score
             and not labels
@@ -351,6 +462,7 @@ def assign_roles(
                 roles=labels,
                 best_anchor_id=best_anchor_id,
                 best_target_id=best_target_id,
+                relation_uncertain=relation_uncertain,
             )
         )
     return roles

@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.3.0] - 2026-11-22
+
+### Features
+- v2 Phase 0 code audit and bug fixes: one-relation-per-anchor assignment, nearest-neighbour ranking, front/behind uncertainty, `uncertain_margin`, all-auxiliary-region anchor matching, and versioned cache invalidation.
+- Added `src/rpds/evaluation/anchor_matching.py`, `scripts/audit_multi_anchor_v2.py`, `scripts/eval_anchor_recall_v2.py`, and 29 new unit tests (94 total).
+- Corrected Anchor Recall on cached v1 detections: 89.09% over 165 matched auxiliary GT anchors (v1 regions[1]-only: 83.70%).
+
+### Design Rationale
+- Relation phrases are extracted as spans and assigned once using local grammar (pre/post modifiers, coordination, proximity), instead of scanning overlapping pre/post text windows.
+- `nearest` ranks semantically compatible candidates by distance and is scale-invariant; strict semantic filtering keeps attribute-conflicting instances out of the ranking pool.
+- `front/behind` stays in the parse for reporting but is marked geometry-unsupported; it cannot produce a high-confidence distractor.
+- Cache keys now include parser, detector, SAM, SigLIP2 and role-assignment versions plus the full role config; old per-sample caches are invalidated.
+
+### Notes & Caveats
+- Phase 0 did not implement SigLIP2 or feature-level gating, and did not rerun AerialVG or any perception model.
+- Candidate counts remain high (22.53 target / 25.25 anchor); attribute-aware disambiguation is the Phase 1 task.
+- The first-round 150-sample evaluation set was used only for Phase 0 diagnostics and vocabulary-gap inspection; it must be excluded from the v2 confirmatory test.
+
 ## [0.2.0] - 2026-11-22
 
 ### Features
