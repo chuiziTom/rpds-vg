@@ -1,0 +1,613 @@
+{
+ "role_x_layer": {
+  "All": {
+   "0": {
+    "mass_target": 0.015481579813022108,
+    "mass_anchor": 0.014943352168802448,
+    "mass_joint": 0.02981555779268092,
+    "mass_nonannotated": 0.96846695125103,
+    "entropy": 8.17417315840721,
+    "effective_tokens": 4749.115937194824
+   },
+   "1": {
+    "mass_target": 0.014225849421636667,
+    "mass_anchor": 0.013391979999760224,
+    "mass_joint": 0.02704898667841917,
+    "mass_nonannotated": 0.9710242085903883,
+    "entropy": 8.472903245687485,
+    "effective_tokens": 6663.206186523437
+   },
+   "2": {
+    "mass_target": 0.0202750712762645,
+    "mass_anchor": 0.020346110593673073,
+    "mass_joint": 0.0395711254622438,
+    "mass_nonannotated": 0.9583557625859975,
+    "entropy": 8.472741441130639,
+    "effective_tokens": 6163.4215008544925
+   },
+   "3": {
+    "mass_target": 0.035887231351880475,
+    "mass_anchor": 0.03419763481724658,
+    "mass_joint": 0.06844605264937854,
+    "mass_nonannotated": 0.9284463556855918,
+    "entropy": 8.28809500515461,
+    "effective_tokens": 5838.191099090576
+   },
+   "4": {
+    "mass_target": 0.09011997017922113,
+    "mass_anchor": 0.06199946115753846,
+    "mass_joint": 0.14859882944263517,
+    "mass_nonannotated": 0.8450675589591264,
+    "entropy": 7.409242040514946,
+    "effective_tokens": 2873.2783972549437
+   },
+   "5": {
+    "mass_target": 0.1530649863506551,
+    "mass_anchor": 0.05842652558386817,
+    "mass_joint": 0.20685632733868262,
+    "mass_nonannotated": 0.7875565779395401,
+    "entropy": 6.5227419716119766,
+    "effective_tokens": 1403.9163820552826
+   }
+  },
+  "Anchor": {
+   "0": {
+    "mass_target": 0.017332630594606338,
+    "mass_anchor": 0.03603237776141603,
+    "mass_joint": 0.052614061786028156,
+    "mass_nonannotated": 0.9437741976550648,
+    "entropy": 7.50580646106175,
+    "effective_tokens": 2684.715815990993
+   },
+   "1": {
+    "mass_target": 0.017501540503617435,
+    "mass_anchor": 0.028341976526010382,
+    "mass_joint": 0.04517934710677114,
+    "mass_nonannotated": 0.9506190104995456,
+    "entropy": 7.904031842776707,
+    "effective_tokens": 3851.3767449297225
+   },
+   "2": {
+    "mass_target": 0.025667139539782512,
+    "mass_anchor": 0.04179065870455296,
+    "mass_joint": 0.06616607451927849,
+    "mass_nonannotated": 0.9298069976483072,
+    "entropy": 8.39523133141654,
+    "effective_tokens": 5336.06783934457
+   },
+   "3": {
+    "mass_target": 0.046207322377350854,
+    "mass_anchor": 0.09270129276979008,
+    "mass_joint": 0.13716557100509819,
+    "mass_nonannotated": 0.8551007501461676,
+    "entropy": 7.353944876875196,
+    "effective_tokens": 3125.1440530940463
+   },
+   "4": {
+    "mass_target": 0.06291946911450785,
+    "mass_anchor": 0.14104252503336673,
+    "mass_joint": 0.20143660741059907,
+    "mass_nonannotated": 0.785674302556685,
+    "entropy": 6.688475932734353,
+    "effective_tokens": 1537.7374304328646
+   },
+   "5": {
+    "mass_target": 0.143052682903951,
+    "mass_anchor": 0.06067745835208955,
+    "mass_joint": 0.20046195667921762,
+    "mass_nonannotated": 0.7928692577619638,
+    "entropy": 6.521413689000266,
+    "effective_tokens": 1416.6700560740062
+   }
+  },
+  "Relation": {
+   "0": {
+    "mass_target": 0.010715232987713534,
+    "mass_anchor": 0.010952619029620629,
+    "mass_joint": 0.02137306667648123,
+    "mass_nonannotated": 0.9771070545060294,
+    "entropy": 8.509402655192783,
+    "effective_tokens": 5667.673764822824
+   },
+   "1": {
+    "mass_target": 0.010684594354087104,
+    "mass_anchor": 0.009839325832415072,
+    "mass_joint": 0.02021757247824488,
+    "mass_nonannotated": 0.9779848169428962,
+    "entropy": 8.315233434268407,
+    "effective_tokens": 6399.817606201172
+   },
+   "2": {
+    "mass_target": 0.012824756597671825,
+    "mass_anchor": 0.012418803326238828,
+    "mass_joint": 0.024722261027283303,
+    "mass_nonannotated": 0.9736113799469811,
+    "entropy": 8.417323799133301,
+    "effective_tokens": 6251.0091606794085
+   },
+   "3": {
+    "mass_target": 0.017043761803610582,
+    "mass_anchor": 0.01829362556111716,
+    "mass_joint": 0.03457115187633982,
+    "mass_nonannotated": 0.9634506112337112,
+    "entropy": 8.535268969535828,
+    "effective_tokens": 5954.06357509068
+   },
+   "4": {
+    "mass_target": 0.07913532573962584,
+    "mass_anchor": 0.05558240823068315,
+    "mass_joint": 0.13204234433360398,
+    "mass_nonannotated": 0.8611658735360418,
+    "entropy": 7.657489882537297,
+    "effective_tokens": 3433.524764306205
+   },
+   "5": {
+    "mass_target": 0.17434076266492152,
+    "mass_anchor": 0.05897194277072361,
+    "mass_joint": 0.2293170372971716,
+    "mass_nonannotated": 0.7640369203899587,
+    "entropy": 6.318056673663003,
+    "effective_tokens": 1274.8254586914607
+   }
+  },
+  "Target": {
+   "0": {
+    "mass_target": 0.04299672843013148,
+    "mass_anchor": 0.021171828432022484,
+    "mass_joint": 0.06316401967770131,
+    "mass_nonannotated": 0.9346615058307203,
+    "entropy": 7.421796834530608,
+    "effective_tokens": 2626.533797908941
+   },
+   "1": {
+    "mass_target": 0.03218495121214975,
+    "mass_anchor": 0.01805507974805018,
+    "mass_joint": 0.04936448990375948,
+    "mass_nonannotated": 0.9481160052390913,
+    "entropy": 7.970090304013978,
+    "effective_tokens": 4460.675442292901
+   },
+   "2": {
+    "mass_target": 0.04453341643076566,
+    "mass_anchor": 0.028303163231744363,
+    "mass_joint": 0.07132915706268797,
+    "mass_nonannotated": 0.9257491383450637,
+    "entropy": 8.360617958202264,
+    "effective_tokens": 5351.751082306699
+   },
+   "3": {
+    "mass_target": 0.1036823071574123,
+    "mass_anchor": 0.05039913467029576,
+    "mass_joint": 0.1512446014976706,
+    "mass_nonannotated": 0.8441919794238602,
+    "entropy": 7.587654679859241,
+    "effective_tokens": 4989.786421665874
+   },
+   "4": {
+    "mass_target": 0.19036590498588604,
+    "mass_anchor": 0.05628858267164675,
+    "mass_joint": 0.2420221534198178,
+    "mass_nonannotated": 0.7528651435775054,
+    "entropy": 6.441461643792804,
+    "effective_tokens": 1291.6728821271752
+   },
+   "5": {
+    "mass_target": 0.1744383780560513,
+    "mass_anchor": 0.0582507186324597,
+    "mass_joint": 0.2286856955461802,
+    "mass_nonannotated": 0.7650182518500044,
+    "entropy": 6.197558818394656,
+    "effective_tokens": 1035.814849779396
+   }
+  }
+ },
+ "role_x_head_layer5": {
+  "All/H0": {
+   "mass_target": 0.11866478491807357,
+   "mass_anchor": 0.03488533829993685,
+   "mass_joint": 0.14918420706235339,
+   "mass_nonannotated": 0.8483349227160215,
+   "entropy": 5.855670999288559,
+   "effective_tokens": 708.2948812866211
+  },
+  "All/H1": {
+   "mass_target": 0.09026189994532614,
+   "mass_anchor": 0.07673378117149696,
+   "mass_joint": 0.16216427628183738,
+   "mass_nonannotated": 0.8284433971345425,
+   "entropy": 7.175339875221252,
+   "effective_tokens": 1581.1440321350099
+  },
+  "All/H2": {
+   "mass_target": 0.3244644205144141,
+   "mass_anchor": 0.08719669369636904,
+   "mass_joint": 0.40465122899942796,
+   "mass_nonannotated": 0.5882387003302574,
+   "entropy": 5.148224903345108,
+   "effective_tokens": 383.93176250457765
+  },
+  "All/H3": {
+   "mass_target": 0.07886884002480656,
+   "mass_anchor": 0.034890289167669834,
+   "mass_joint": 0.11142559701111168,
+   "mass_nonannotated": 0.8852092915773392,
+   "entropy": 7.911732108592987,
+   "effective_tokens": 2942.294852294922
+  },
+  "Anchor/H0": {
+   "mass_target": 0.11151308922249362,
+   "mass_anchor": 0.023956503775342364,
+   "mass_joint": 0.13325976869568487,
+   "mass_nonannotated": 0.8651084801980428,
+   "entropy": 5.58571042742048,
+   "effective_tokens": 376.6151254762922
+  },
+  "Anchor/H1": {
+   "mass_target": 0.09592699459620885,
+   "mass_anchor": 0.05573826874107388,
+   "mass_joint": 0.14875711187188115,
+   "mass_nonannotated": 0.8414208355971745,
+   "entropy": 7.283816264016288,
+   "effective_tokens": 1639.3414554268973
+  },
+  "Anchor/H2": {
+   "mass_target": 0.30457311182765157,
+   "mass_anchor": 0.11700395917135341,
+   "mass_joint": 0.4152789824336235,
+   "mass_nonannotated": 0.5741752690289702,
+   "entropy": 5.15294984136309,
+   "effective_tokens": 267.1648616545541
+  },
+  "Anchor/H3": {
+   "mass_target": 0.06019753596945,
+   "mass_anchor": 0.046011101720588546,
+   "mass_joint": 0.10455196371568101,
+   "mass_nonannotated": 0.8907724462236677,
+   "entropy": 8.063178223201207,
+   "effective_tokens": 3383.558781738281
+  },
+  "Relation/H0": {
+   "mass_target": 0.15514766856595608,
+   "mass_anchor": 0.04187442058286771,
+   "mass_joint": 0.19359416552553219,
+   "mass_nonannotated": 0.8035785420451845,
+   "entropy": 5.368100554602487,
+   "effective_tokens": 351.6048471614293
+  },
+  "Relation/H1": {
+   "mass_target": 0.10366170917637646,
+   "mass_anchor": 0.07045216622429767,
+   "mass_joint": 0.17068930799939802,
+   "mass_nonannotated": 0.8187179491349629,
+   "entropy": 6.984640843527657,
+   "effective_tokens": 1276.697520751953
+  },
+  "Relation/H2": {
+   "mass_target": 0.3658966237381433,
+   "mass_anchor": 0.09075725104169188,
+   "mass_joint": 0.44933615484125244,
+   "mass_nonannotated": 0.5414676755666733,
+   "entropy": 4.8740441022600445,
+   "effective_tokens": 209.84302572522844
+  },
+  "Relation/H3": {
+   "mass_target": 0.07265704917921019,
+   "mass_anchor": 0.032803933234037165,
+   "mass_joint": 0.10364852082250374,
+   "mass_nonannotated": 0.8923835148130145,
+   "entropy": 8.045441194261823,
+   "effective_tokens": 3261.156441127232
+  },
+  "Target/H0": {
+   "mass_target": 0.1028880562389767,
+   "mass_anchor": 0.022716133930936255,
+   "mass_joint": 0.1227889295124993,
+   "mass_nonannotated": 0.8755385765294337,
+   "entropy": 5.393860415473503,
+   "effective_tokens": 284.4769404712736
+  },
+  "Target/H1": {
+   "mass_target": 0.06406355696341863,
+   "mass_anchor": 0.09938940243105467,
+   "mass_joint": 0.16081059083265345,
+   "mass_nonannotated": 0.825522282117389,
+   "entropy": 7.198080129574,
+   "effective_tokens": 1668.5523658712912
+  },
+  "Target/H2": {
+   "mass_target": 0.39990895557087014,
+   "mass_anchor": 0.07442852267704297,
+   "mass_joint": 0.4668685770273894,
+   "mass_nonannotated": 0.5266749541337935,
+   "entropy": 4.678603461369332,
+   "effective_tokens": 162.24527171238717
+  },
+  "Target/H3": {
+   "mass_target": 0.13089294345093977,
+   "mass_anchor": 0.03646881549080491,
+   "mass_joint": 0.16427468481217872,
+   "mass_nonannotated": 0.8323371946194011,
+   "entropy": 7.5196912671617895,
+   "effective_tokens": 2027.9848210626315
+  }
+ },
+ "alignment_layer5": {
+  "Target": {
+   "mass_target": {
+    "mean": 0.1744383780560513,
+    "std": 0.2218588987542062,
+    "n": 772
+   },
+   "mass_anchor": {
+    "mean": 0.0582507186324597,
+    "std": 0.09831034058413696,
+    "n": 772
+   },
+   "mass_nonannotated": {
+    "mean": 0.7650182518500044,
+    "std": 0.23321962633502008,
+    "n": 772
+   }
+  },
+  "Anchor": {
+   "mass_target": {
+    "mean": 0.143052682903951,
+    "std": 0.19333247395851386,
+    "n": 700
+   },
+   "mass_anchor": {
+    "mean": 0.06067745835208955,
+    "std": 0.10168915337342734,
+    "n": 700
+   },
+   "mass_nonannotated": {
+    "mean": 0.7928692577619638,
+    "std": 0.21819823713311934,
+    "n": 700
+   }
+  },
+  "Relation": {
+   "mass_target": {
+    "mean": 0.17434076266492152,
+    "std": 0.2182273869320381,
+    "n": 700
+   },
+   "mass_anchor": {
+    "mean": 0.05897194277072361,
+    "std": 0.09656645013755356,
+    "n": 700
+   },
+   "mass_nonannotated": {
+    "mean": 0.7640369203899587,
+    "std": 0.23316408367379365,
+    "n": 700
+   }
+  },
+  "All": {
+   "mass_target": {
+    "mean": 0.1530649863506551,
+    "std": 0.18399857172643355,
+    "n": 800
+   },
+   "mass_anchor": {
+    "mean": 0.05842652558386817,
+    "std": 0.0812439828744693,
+    "n": 800
+   },
+   "mass_nonannotated": {
+    "mean": 0.7875565779395401,
+    "std": 0.20076572679511795,
+    "n": 800
+   }
+  }
+ },
+ "success_failure_layer5": {
+  "Target": {
+   "success": {
+    "n": 472,
+    "mass_target": 0.23084873361978864,
+    "mass_anchor": 0.058031944181542734,
+    "mass_nonannotated": 0.7083918422192209,
+    "entropy": 6.1224015440981265
+   },
+   "failure": {
+    "n": 300,
+    "mass_target": 0.08568608530243789,
+    "mass_anchor": 0.05859492376856906,
+    "mass_nonannotated": 0.8541104696691036,
+    "entropy": 6.315806263287862
+   }
+  },
+  "Anchor": {
+   "success": {
+    "n": 432,
+    "mass_target": 0.18947472617064368,
+    "mass_anchor": 0.06626339432520784,
+    "mass_nonannotated": 0.7407270835850526,
+    "entropy": 6.462132535047001
+   },
+   "failure": {
+    "n": 268,
+    "mass_target": 0.06822312062331208,
+    "mass_anchor": 0.0516732630521377,
+    "mass_nonannotated": 0.8769193295695221,
+    "entropy": 6.6169713699995585
+   }
+  },
+  "Relation": {
+   "success": {
+    "n": 432,
+    "mass_target": 0.23341567633825536,
+    "mass_anchor": 0.06267655164186146,
+    "mass_nonannotated": 0.7018820968698021,
+    "entropy": 6.238380241173285
+   },
+   "failure": {
+    "n": 268,
+    "mass_target": 0.07911552868402517,
+    "mass_anchor": 0.05300033444112825,
+    "mass_nonannotated": 0.864226785168719,
+    "entropy": 6.446490326034489
+   }
+  },
+  "All": {
+   "success": {
+    "n": 480,
+    "mass_target": 0.2050332050867534,
+    "mass_anchor": 0.058937195435040245,
+    "mass_nonannotated": 0.7348999303144713,
+    "entropy": 6.458674668769041
+   },
+   "failure": {
+    "n": 320,
+    "mass_target": 0.07511265824650763,
+    "mass_anchor": 0.05766052080711006,
+    "mass_nonannotated": 0.8665415493771433,
+    "entropy": 6.618842925876379
+   }
+  }
+ },
+ "relation_consistency": {
+  "overall": {
+   "mean": 0.46580329293681083,
+   "std": 0.06073941935565163,
+   "n": 428
+  },
+  "by_relation": {
+   "above": {
+    "mean": 0.4717538160858331,
+    "n": 108
+   },
+   "below": {
+    "mean": 0.4598478124193523,
+    "n": 92
+   },
+   "left": {
+    "mean": 0.46747267339378595,
+    "n": 96
+   },
+   "right": {
+    "mean": 0.46387137766137265,
+    "n": 132
+   }
+  },
+  "success": {
+   "mean": 0.46403969698388814,
+   "std": 0.06265632294699706,
+   "n": 284
+  },
+  "failure": {
+   "mean": 0.4692814960661862,
+   "std": 0.056608656858808365,
+   "n": 144
+  }
+ },
+ "head_specialisation_layer5": {
+  "mass_target_by_head": {
+   "0": 0.1028880562389767,
+   "1": 0.06406355696341863,
+   "2": 0.39990895557087014,
+   "3": 0.13089294345093977
+  },
+  "max_minus_min": 0.3358453986074515,
+  "ratio_max_over_min": 6.242378265059882
+ },
+ "intervention_mass_layer5": {
+  "A/All": {
+   "mass_target": 0.1530649863506551,
+   "mass_anchor": 0.05842652558386817,
+   "mass_nonannotated": 0.7875565779395401,
+   "entropy": 6.5227419716119766
+  },
+  "A/Anchor": {
+   "mass_target": 0.143052682903951,
+   "mass_anchor": 0.06067745835208955,
+   "mass_nonannotated": 0.7928692577619638,
+   "entropy": 6.521413689000266
+  },
+  "A/Relation": {
+   "mass_target": 0.17434076266492152,
+   "mass_anchor": 0.05897194277072361,
+   "mass_nonannotated": 0.7640369203899587,
+   "entropy": 6.318056673663003
+  },
+  "A/Target": {
+   "mass_target": 0.1744383780560513,
+   "mass_anchor": 0.0582507186324597,
+   "mass_nonannotated": 0.7650182518500044,
+   "entropy": 6.197558818394656
+  },
+  "D/All": {
+   "mass_target": 0.13377878139108362,
+   "mass_anchor": 0.054466886101910174,
+   "mass_nonannotated": 0.8106032953411341,
+   "entropy": 6.1785172271728515
+  },
+  "D/Anchor": {
+   "mass_target": 0.17587194073736998,
+   "mass_anchor": 0.07318136664788635,
+   "mass_nonannotated": 0.7473177248454885,
+   "entropy": 4.259780985319189
+  },
+  "D/Relation": {
+   "mass_target": 0.12067518199288835,
+   "mass_anchor": 0.04619771503920674,
+   "mass_nonannotated": 0.8302038645158921,
+   "entropy": 6.716361283234187
+  },
+  "D/Target": {
+   "mass_target": 0.21774930795827308,
+   "mass_anchor": 0.07138786486374561,
+   "mass_nonannotated": 0.7079264657356498,
+   "entropy": 4.329447683506679
+  },
+  "E/All": {
+   "mass_target": 0.14466012633161882,
+   "mass_anchor": 0.05802829446205124,
+   "mass_nonannotated": 0.7964657670632005,
+   "entropy": 6.203845475912094
+  },
+  "E/Anchor": {
+   "mass_target": 0.15390243744815948,
+   "mass_anchor": 0.07329337526026947,
+   "mass_nonannotated": 0.7703464965586317,
+   "entropy": 5.208306652685361
+  },
+  "E/Relation": {
+   "mass_target": 0.19393828968988397,
+   "mass_anchor": 0.06615828547693939,
+   "mass_nonannotated": 0.7379494752658398,
+   "entropy": 5.103433352586414
+  },
+  "E/Target": {
+   "mass_target": 0.19835761988932613,
+   "mass_anchor": 0.061679093958207094,
+   "mass_nonannotated": 0.7387253912340308,
+   "entropy": 5.122307409353825
+  },
+  "F/All": {
+   "mass_target": 0.14249673567624996,
+   "mass_anchor": 0.05719009309055309,
+   "mass_nonannotated": 0.7994261207804084,
+   "entropy": 6.104561659395695
+  },
+  "F/Anchor": {
+   "mass_target": 0.11625920332834344,
+   "mass_anchor": 0.05582688697782,
+   "mass_nonannotated": 0.8240673856288361,
+   "entropy": 5.27265880403375
+  },
+  "F/Relation": {
+   "mass_target": 0.13968219825032066,
+   "mass_anchor": 0.051930737065216996,
+   "mass_nonannotated": 0.8047978519555181,
+   "entropy": 5.105829952657222
+  },
+  "F/Target": {
+   "mass_target": 0.14640536114643804,
+   "mass_anchor": 0.05144971078293583,
+   "mass_nonannotated": 0.8002075777140897,
+   "entropy": 5.048446943327167
+  }
+ }
+}

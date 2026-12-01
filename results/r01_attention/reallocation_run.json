@@ -1,0 +1,17 @@
+{
+ "split": "test",
+ "conditions": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F"
+ ],
+ "n_samples": 200,
+ "seconds": 222.85403656959534,
+ "peak_gpu_mb": 1911.23291015625,
+ "target_module": "enc_fusion_5",
+ "device": "cuda:0",
+ "msdeformattn_native_op": false
+}

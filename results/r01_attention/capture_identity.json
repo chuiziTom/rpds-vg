@@ -1,0 +1,172 @@
+{
+ "n_samples": 20,
+ "tolerance": 1e-06,
+ "worst": {
+  "logits": 0.0,
+  "boxes": 0.0
+ },
+ "all_inf_masks_equal": true,
+ "passed": true,
+ "per_sample": [
+  {
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "sample_key": "val:1005_9999973_00000_d_0000150.jpg",
+   "hca_calls": 6
+  },
+  {
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "sample_key": "val:1011_9999955_00000_d_0000378.jpg",
+   "hca_calls": 6
+  },
+  {
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "sample_key": "val:1021_9999972_00000_d_0000053.jpg",
+   "hca_calls": 6
+  },
+  {
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "sample_key": "val:1026_9999965_00000_d_0000070.jpg",
+   "hca_calls": 6
+  },
+  {
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "sample_key": "val:1092_9999998_00318_d_0000271.jpg",
+   "hca_calls": 6
+  },
+  {
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "sample_key": "val:1103_9999951_00000_d_0000139.jpg",
+   "hca_calls": 6
+  },
+  {
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "sample_key": "val:111_9999956_00000_d_0000030.jpg",
+   "hca_calls": 6
+  },
+  {
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "sample_key": "val:1147_9999998_00112_d_0000090.jpg",
+   "hca_calls": 6
+  },
+  {
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "sample_key": "val:1148_9999977_00000_d_0000062.jpg",
+   "hca_calls": 6
+  },
+  {
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "sample_key": "val:1160_0000242_04600_d_0000014.jpg",
+   "hca_calls": 6
+  },
+  {
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "sample_key": "val:1174_9999955_00000_d_0000360.jpg",
+   "hca_calls": 6
+  },
+  {
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "sample_key": "val:1177_9999998_00105_d_0000083.jpg",
+   "hca_calls": 6
+  },
+  {
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "sample_key": "val:1190_9999955_00000_d_0000395.jpg",
+   "hca_calls": 6
+  },
+  {
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "sample_key": "val:1192_9999955_00000_d_0000072.jpg",
+   "hca_calls": 6
+  },
+  {
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "sample_key": "val:1201_9999998_00323_d_0000275.jpg",
+   "hca_calls": 6
+  },
+  {
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "sample_key": "val:1205_9999985_00000_d_0000013.jpg",
+   "hca_calls": 6
+  },
+  {
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "sample_key": "val:120_9999937_00000_d_0000136.jpg",
+   "hca_calls": 6
+  },
+  {
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "sample_key": "val:1217_9999955_00000_d_0000321.jpg",
+   "hca_calls": 6
+  },
+  {
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "sample_key": "val:124_9999998_00411_d_0000363.jpg",
+   "hca_calls": 6
+  },
+  {
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "sample_key": "val:1272_9999998_00324_d_0000276.jpg",
+   "hca_calls": 6
+  }
+ ]
+}

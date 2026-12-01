@@ -1,0 +1,26 @@
+{
+ "n": 200,
+ "parse_status_ok_frac": 0.875,
+ "relation_applicable_frac": 0.5,
+ "target_phrase_matches_gt_region0": 181,
+ "target_match_frac": 0.905,
+ "anchor_phrase_matches_a_gt_region": 165,
+ "anchor_match_frac": 0.825,
+ "tokenizer_status": {
+  "ok": 200
+ },
+ "relation_target_frame": {
+  "right": 36,
+  "lower_right": 25,
+  "left": 26,
+  "upper_right": 17,
+  "top_right": 19,
+  "above": 30,
+  "bottom_right": 20,
+  "below": 25,
+  "none": 2
+ },
+ "mean_tok_target": 2.99,
+ "mean_tok_anchor": 3.08,
+ "mean_tok_relation": 2.91
+}

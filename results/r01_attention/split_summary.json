@@ -1,0 +1,87 @@
+{
+ "seed": 20261201,
+ "official_val_images": 2946,
+ "official_test_images": 2970,
+ "official_val_test_image_overlap": 1896,
+ "test_only_images_available": 1015,
+ "small_target_threshold_rel_area": 0.0007953345670627504,
+ "quota": {
+  "directional_single_anchor": 100,
+  "other_relation": 45,
+  "multi_anchor": 30,
+  "attribute_only": 25
+ },
+ "splits": {
+  "val": {
+   "n": 200,
+   "manifest": "results/r01_attention/manifests/val.jsonl",
+   "strata": {
+    "directional_single_anchor": 100,
+    "attribute_only": 25,
+    "multi_anchor": 30,
+    "other_relation": 45
+   },
+   "parse_status": {
+    "ok": 175,
+    "no_anchor": 18,
+    "unparsed": 7
+   },
+   "parsed_relation": {
+    "right": 31,
+    "None": 55,
+    "left": 24,
+    "upper_right": 12,
+    "above": 23,
+    "upper_left": 10,
+    "lower_right": 14,
+    "below": 22,
+    "lower_left": 8,
+    "front": 1
+   },
+   "n_images": 200,
+   "n_unique_captions": 200,
+   "median_target_rel_area": 0.0020186647276859235,
+   "mean_gt_regions": 2.135,
+   "n_overlapping_prior_round": 0
+  },
+  "test": {
+   "n": 200,
+   "manifest": "results/r01_attention/manifests/test.jsonl",
+   "strata": {
+    "other_relation": 56,
+    "directional_single_anchor": 106,
+    "attribute_only": 8,
+    "multi_anchor": 30
+   },
+   "parse_status": {
+    "ok": 192,
+    "no_anchor": 7,
+    "unparsed": 1
+   },
+   "parsed_relation": {
+    "lower_left": 14,
+    "left": 34,
+    "None": 38,
+    "upper_left": 12,
+    "below": 22,
+    "right": 31,
+    "above": 19,
+    "upper_right": 14,
+    "lower_right": 16
+   },
+   "n_images": 200,
+   "n_unique_captions": 200,
+   "median_target_rel_area": 0.00162223051659769,
+   "mean_gt_regions": 2.125,
+   "n_overlapping_prior_round": 0
+  }
+ },
+ "prior_round_exclusion": {
+  "debug_manifest_images": 20,
+  "eval_manifest_images": 150,
+  "union_excluded_from_both_splits": 170,
+  "val_samples_overlapping_prior": 0,
+  "test_samples_overlapping_prior": 0
+ },
+ "val_test_image_overlap_in_manifest": 0
+}

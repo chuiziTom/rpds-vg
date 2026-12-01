@@ -29,3 +29,7 @@ __pycache__/
 
 # Logs
 *.log
+
+# R0.1 large derived artefacts (regenerate with scripts/r01/make_attention_maps.py)
+results/r01_attention/attention_maps.npz
+logs/

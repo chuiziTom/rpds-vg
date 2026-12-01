@@ -1,0 +1,14 @@
+{
+ "split": "test",
+ "n_condition_A": 200,
+ "n_matched_in_prior_dump": 200,
+ "max_abs_top1_box_diff": 0.10952709618377687,
+ "median_abs_top1_box_diff": 1.0519529581067e-06,
+ "frac_with_diff_lt_1e-3": 0.995,
+ "frac_with_diff_lt_1e-2": 0.995,
+ "prior_round_reported": {
+  "top1_full_test": 0.5067,
+  "top5_full_test": 0.8795,
+  "source": "results/summary.json / README v0.2.0"
+ }
+}

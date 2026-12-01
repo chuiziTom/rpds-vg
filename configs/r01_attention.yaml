@@ -1,0 +1,59 @@
+# RPDS-VG R0.1 — Role-aware Relation-preserving Attention Reallocation
+# Training-free attention diagnostic + minimal feasibility experiment.
+# Every value below is frozen before the held-out test split is evaluated.
+
+project: rpds-vg
+round: R0.1
+seed: 20261201
+
+paths:
+  dataset_root: /home/qiuyh/datasets/AerialVG
+  image_dir: /home/qiuyh/datasets/AerialVG/images
+  annotation_val: /home/qiuyh/datasets/AerialVG/annotation/vg_val_odvg.jsonl
+  annotation_test: /home/qiuyh/datasets/AerialVG/annotation/vg_test_odvg.jsonl
+  aerialvg_repo: third_party/AerialVG
+  aerialvg_commit: db33e1dc733911853c5e132394d2e00b024334db
+  checkpoint: data/checkpoints/aerialvg.pth
+  bert_dir: ~/.cache/huggingface/hub/models--google-bert--bert-base-uncased/snapshots
+  results_dir: results/r01_attention
+  reports_dir: reports
+
+runtime:
+  device: cuda:0
+  gpu_memory_fraction: 0.35
+  batch_size: 1
+  num_threads: 8
+  max_text_len: 256
+
+# ---- architecture (verified at runtime by inspect_attention_architecture.py) ----
+attention:
+  # Last HCA / BiMultiHeadAttention module that actually executes at inference.
+  target_module: transformer.encoder.fusion_layers.5.attn
+  diagnostic_layers: [0, 1, 2, 3, 4, 5]
+  expected_num_heads: 4        # nhead // 2, NOT args.nheads (8)
+  expected_embed_dim: 1024     # dim_feedforward // 2
+  expected_num_levels: 4
+
+# ---- frozen R0.1 method configuration ----
+method:
+  gamma: 1.0
+  epsilon: 1.0e-06
+  global_sharpen_power: 1.25
+  sink_quantile: 0.99
+  sink_damping: 0.5
+  protect_quantile: 0.95
+  relation_margin: 0.02
+  relation_temperature: 0.05
+  random_seed: 20261201
+  prior_chunk: 2048
+
+splits:
+  n_val: 200
+  n_test: 200
+  one_instruction_per_image: true
+  test_only_images: true     # exclude any test image also present in the val image pool
+
+diagnostic:
+  layers: [0, 1, 2, 3, 4, 5]
+  heads: [0, 1, 2, 3]
+  entropy_bins: 20

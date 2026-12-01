@@ -1,5 +1,70 @@
 # Changelog
 
+## [0.4.0] - 2026-12-01
+
+### Features
+- **R0.1 role-aware, relation-preserving attention reallocation (R2AR).** Training-free
+  intervention on AerialVG's cross-modal attention (`attn_probs_l`) at the last HCA block
+  (`transformer.encoder.fusion_layers[5].attn`), with six conditions A–F (original, global
+  sharpening, visual sink suppression, role-only, role+relation, random relation prior).
+- New `src/rpds/attention/` package: `capture.py` (source-preserving instrumentation),
+  `token_roles.py` (parser → WordPiece role mapping), `spatial_prior.py` (multi-scale token
+  geometry, relation kernel, role/relation priors), `reallocation.py` (R2AR operators),
+  `metrics.py` (online attention diagnostics), `gt_roles.py` (GT-side reduction).
+- New `src/rpds/model_runner.py` (single-GPU AerialVG inference with a 35 % memory cap),
+  `src/rpds/evaluation/selection.py` (top-k selection + GT guard), `src/rpds/common.py`.
+- New scripts under `scripts/r01/`: architecture audit, manifest builder, reallocation runner,
+  diagnostic runner, analysis, diagnostics reduction, attention-map extraction,
+  visualisation, environment snapshot, baseline-reproduction check, third-party bootstrap.
+- New `configs/r01_attention.yaml` with the frozen R0.1 hyper-parameters.
+- ~90 new unit tests (155 total, all passing) covering instrumentation identity, attention
+  shape/normalisation, padding, multi-scale geometry, left/right/above/below direction
+  (including mirror and transpose checks), role mapping, condition semantics, random-control
+  determinism and GT isolation.
+- New artefacts: attention diagnostics (17 832 rows), intervention attention mass,
+  per-sample / paired / stratified metrics, 7 figures, architecture audit, diagnostic report
+  and feasibility assessment.
+
+### Results
+- Instrumentation is **bit-exact**: capture-only inference reproduces the baseline exactly
+  (`max|Δlogits| = 0`, `max|Δboxes| = 0`, 20 samples).
+- The new pipeline reproduces the previous round's validated baseline on the full-test dump
+  (200/200 samples matched, median `|Δ top-1 box| = 1.05e-6`).
+- Held-out test (200 image-disjoint samples), Top-1 / Top-5 / mIoU:
+  A 53.0 / 89.0 / 0.4723 · B 51.5 / 88.0 / 0.4592 · C 53.0 / 89.0 / 0.4723 ·
+  D 54.0 / 87.5 / 0.4814 · **E 52.0 / 88.5 / 0.4660** · F 52.0 / 89.5 / 0.4630.
+- E vs A: −1.0 pp Top-1 (95 % CI [−3.5, +1.5]), −0.0063 mIoU ([−0.028, +0.016]).
+  E is significantly *worse* than A on val mIoU, worse than the random control F on val
+  (p = 0.016) and worse than the role-only variant D on test.
+- **Decision: NO-GO.** The method is implementable and directionally correct at the attention
+  level (D/E raise target-box attention 17.4 % → 21.8 % / 19.8 %, while the random control
+  lowers it to 14.6 %) but the change does not transfer to the grounding metric.
+
+### Design Rationale
+- The intervention is confined to `attn_probs_l` (text→visual) after the softmax and before
+  the dropout, so `attn_probs_v`, all Q/K/V projections, all weights and the visual feature
+  stream stay bit-identical. This is verified by a unit test and by the identity gate.
+- Only the last HCA block is touched, as mandated by the task book; the diagnostic
+  afterwards showed that this is the layer at which target-role specificity is *weakest*
+  (1.14× over the all-token control versus 2.8× at layer 0) — a finding that is reported but
+  was not used to change the pre-registered configuration.
+- The relation kernel is evaluated exactly in a reduced space of coordinate groups
+  (≤ ~300 distinct x/y values instead of 20 906 tokens), which is why the intervention adds
+  < 1 % latency instead of the ~40 % of a naive N×N kernel.
+- `similarity_update`'s hard-coded `num_heads = 4` is dead code (`bs` is never used); the real
+  head count is `nhead // 2 = 4`, and the two numbers only coincide. Documented and unit-tested.
+
+### Notes & Caveats
+- Splits are stratified (50 % single-anchor directional) and image-disjoint; absolute numbers
+  are not comparable to the paper or to the full-test baseline of v0.2.0.
+- The prior-round manifests (`results/eval_manifest.csv`, `results/debug_manifest.csv`) were
+  recovered from the repository, and their 170 images are excluded from **both** new splits
+  (realised overlap 0).
+- The compiled MSDeformAttn CUDA op is unusable in this environment (built for CUDA 11, no
+  toolkit to rebuild); upstream's exact PyTorch reference implementation is used. Predictions
+  agree with the native-kernel baseline to 1e-6, but absolute latency is not the published one.
+- No training, no weight update, no hyper-parameter search, single GPU only.
+
 ## [0.3.0] - 2026-11-22
 
 ### Features

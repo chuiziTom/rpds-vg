@@ -1,0 +1,645 @@
+[
+ {
+  "sample_key": "test:139_9999998_00406_d_0000358.jpg",
+  "group": "E_fix_A_fail",
+  "filename": "139_9999998_00406_d_0000358.jpg",
+  "caption": "A black sedan is parked on the left side of the road, with a gray van parked above it.",
+  "stratum": "directional_single_anchor",
+  "parsed_relation": "below",
+  "gt_target_box": [
+   0.5551486736760007,
+   0.18307956344346982,
+   0.5986388268488672,
+   0.28264192668198185
+  ],
+  "gt_anchor_box": [
+   0.520574680135117,
+   0.08096747793673154,
+   0.5937781894750135,
+   0.14082442023827532
+  ],
+  "gt_all_boxes": [
+   [
+    0.5551486736760007,
+    0.18307956344346982,
+    0.5986388268488672,
+    0.28264192668198185
+   ],
+   [
+    0.520574680135117,
+    0.08096747793673154,
+    0.5937781894750135,
+    0.14082442023827532
+   ]
+  ],
+  "parsed_target": "A black sedan",
+  "parsed_anchor": "a gray van"
+ },
+ {
+  "sample_key": "test:511_9999937_00000_d_0000174.jpg",
+  "group": "E_fix_A_fail",
+  "filename": "511_9999937_00000_d_0000174.jpg",
+  "caption": "A silver sedan parked in a wasteland.A white sedan below it.",
+  "stratum": "directional_single_anchor",
+  "parsed_relation": "above",
+  "gt_target_box": [
+   0.5526500092400479,
+   0.3297322820271997,
+   0.5756341007574635,
+   0.36075845756138264
+  ],
+  "gt_anchor_box": [
+   0.542467183884231,
+   0.3726518248494861,
+   0.572724722084373,
+   0.4119516471927845
+  ],
+  "gt_all_boxes": [
+   [
+    0.5526500092400479,
+    0.3297322820271997,
+    0.5756341007574635,
+    0.36075845756138264
+   ],
+   [
+    0.542467183884231,
+    0.3726518248494861,
+    0.572724722084373,
+    0.4119516471927845
+   ]
+  ],
+  "parsed_target": "A silver sedan",
+  "parsed_anchor": "A white sedan"
+ },
+ {
+  "sample_key": "test:949_9999938_00000_d_0000024.jpg",
+  "group": "E_fix_A_fail",
+  "filename": "949_9999938_00000_d_0000024.jpg",
+  "caption": "A white-topped red sedan is driving on the road,with a white-topped red sedan below.",
+  "stratum": "directional_single_anchor",
+  "parsed_relation": "above",
+  "gt_target_box": [
+   0.7440864870900883,
+   0.0,
+   0.7743284225739592,
+   0.06436929805164719
+  ],
+  "gt_anchor_box": [
+   0.7555112182728838,
+   0.21839336879014393,
+   0.7837370247244967,
+   0.3031663069485414
+  ],
+  "gt_all_boxes": [
+   [
+    0.7440864870900883,
+    0.0,
+    0.7743284225739592,
+    0.06436929805164719
+   ],
+   [
+    0.7555112182728838,
+    0.21839336879014393,
+    0.7837370247244967,
+    0.3031663069485414
+   ]
+  ],
+  "parsed_target": "A white-topped red sedan",
+  "parsed_anchor": "a white-topped red sedan"
+ },
+ {
+  "sample_key": "test:1245_9999998_00364_d_0000316.jpg",
+  "group": "A_fix_E_fail",
+  "filename": "1245_9999998_00364_d_0000316.jpg",
+  "caption": "A red sedan is driving on the road,with a white police sedan on the right.",
+  "stratum": "directional_single_anchor",
+  "parsed_relation": "left",
+  "gt_target_box": [
+   0.013024345743696514,
+   0.5528250938932318,
+   0.13643536269284903,
+   0.6312149244017062
+  ],
+  "gt_anchor_box": [
+   0.19787604065895073,
+   0.5612996701644182,
+   0.33823621015047617,
+   0.6502827210118758
+  ],
+  "gt_all_boxes": [
+   [
+    0.013024345743696514,
+    0.5528250938932318,
+    0.13643536269284903,
+    0.6312149244017062
+   ],
+   [
+    0.19787604065895073,
+    0.5612996701644182,
+    0.33823621015047617,
+    0.6502827210118758
+   ]
+  ],
+  "parsed_target": "A red sedan",
+  "parsed_anchor": "sedan"
+ },
+ {
+  "sample_key": "test:1487_9999977_00000_d_0000069.jpg",
+  "group": "A_fix_E_fail",
+  "filename": "1487_9999977_00000_d_0000069.jpg",
+  "caption": "A white van is parked under the electric wire on the right side of the road, with a black van above it.",
+  "stratum": "directional_single_anchor",
+  "parsed_relation": "below",
+  "gt_target_box": [
+   0.7067364207775079,
+   0.4037950057769394,
+   0.729905829706829,
+   0.4278169687144822
+  ],
+  "gt_anchor_box": [
+   0.7099585167687669,
+   0.38600169089655095,
+   0.7338932553324025,
+   0.4072720800839005
+  ],
+  "gt_all_boxes": [
+   [
+    0.7067364207775079,
+    0.4037950057769394,
+    0.729905829706829,
+    0.4278169687144822
+   ],
+   [
+    0.7099585167687669,
+    0.38600169089655095,
+    0.7338932553324025,
+    0.4072720800839005
+   ]
+  ],
+  "parsed_target": "A white van",
+  "parsed_anchor": "a black van"
+ },
+ {
+  "sample_key": "test:1655_9999993_00000_d_0000020.jpg",
+  "group": "A_fix_E_fail",
+  "filename": "1655_9999993_00000_d_0000020.jpg",
+  "caption": "A gray van is parked at the entrance of the factory building, with a white truck on the right it.",
+  "stratum": "directional_single_anchor",
+  "parsed_relation": "left",
+  "gt_target_box": [
+   0.46908863649504495,
+   0.0164392940861898,
+   0.4959296983293024,
+   0.04823697823087262
+  ],
+  "gt_anchor_box": [
+   0.5011847586124685,
+   0.0,
+   0.5271057023210778,
+   0.04402905527320492
+  ],
+  "gt_all_boxes": [
+   [
+    0.46908863649504495,
+    0.0164392940861898,
+    0.4959296983293024,
+    0.04823697823087262
+   ],
+   [
+    0.5011847586124685,
+    0.0,
+    0.5271057023210778,
+    0.04402905527320492
+   ]
+  ],
+  "parsed_target": "A gray van",
+  "parsed_anchor": "a white truck"
+ },
+ {
+  "sample_key": "test:3818_9999940_00000_d_0000071.jpg",
+  "group": "A_fix_E_fail",
+  "filename": "3818_9999940_00000_d_0000071.jpg",
+  "caption": "A white bus is driving on the road,there is a white commercial vehicle driving above of it.",
+  "stratum": "directional_single_anchor",
+  "parsed_relation": "below",
+  "gt_target_box": [
+   0.39966352064676414,
+   0.5854938754264947,
+   0.4324360785792367,
+   0.6921036835288399
+  ],
+  "gt_anchor_box": [
+   0.43105132261025897,
+   0.340291316791101,
+   0.4508994914989396,
+   0.3952363717361558
+  ],
+  "gt_all_boxes": [
+   [
+    0.39966352064676414,
+    0.5854938754264947,
+    0.4324360785792367,
+    0.6921036835288399
+   ],
+   [
+    0.43105132261025897,
+    0.340291316791101,
+    0.4508994914989396,
+    0.3952363717361558
+   ]
+  ],
+  "parsed_target": "A white bus",
+  "parsed_anchor": "a white commercial vehicle"
+ },
+ {
+  "sample_key": "test:3942_0000076_00004_d_0000001.jpg",
+  "group": "A_fix_E_fail",
+  "filename": "3942_0000076_00004_d_0000001.jpg",
+  "caption": "A black motorcycle is parked on the right side of the road, and a black motorcycle is parked on the right.",
+  "stratum": "directional_single_anchor",
+  "parsed_relation": "left",
+  "gt_target_box": [
+   0.16857426942458426,
+   0.07777098924026515,
+   0.21902453922187168,
+   0.15652262989944554
+  ],
+  "gt_anchor_box": [
+   0.2173838800414721,
+   0.08214608038799741,
+   0.26578332586326003,
+   0.16089772104717778
+  ],
+  "gt_all_boxes": [
+   [
+    0.16857426942458426,
+    0.07777098924026515,
+    0.21902453922187168,
+    0.15652262989944554
+   ],
+   [
+    0.2173838800414721,
+    0.08214608038799741,
+    0.26578332586326003,
+    0.16089772104717778
+   ]
+  ],
+  "parsed_target": "A black motorcycle",
+  "parsed_anchor": "a black motorcycle"
+ },
+ {
+  "sample_key": "test:1135_9999955_00000_d_0000404.jpg",
+  "group": "both_success",
+  "filename": "1135_9999955_00000_d_0000404.jpg",
+  "caption": "A red sedan is parked in the parking space,with a yellow sedan on the right.",
+  "stratum": "directional_single_anchor",
+  "parsed_relation": "left",
+  "gt_target_box": [
+   0.3886640109798201,
+   0.6870346973197177,
+   0.43608381949391106,
+   0.7305788093984757
+  ],
+  "gt_anchor_box": [
+   0.43768224000562206,
+   0.6804084193946892,
+   0.48563485535695,
+   0.7315254205306226
+  ],
+  "gt_all_boxes": [
+   [
+    0.3886640109798201,
+    0.6870346973197177,
+    0.43608381949391106,
+    0.7305788093984757
+   ],
+   [
+    0.43768224000562206,
+    0.6804084193946892,
+    0.48563485535695,
+    0.7315254205306226
+   ]
+  ],
+  "parsed_target": "A red sedan",
+  "parsed_anchor": "a yellow sedan"
+ },
+ {
+  "sample_key": "test:1164_9999955_00000_d_0000067.jpg",
+  "group": "both_success",
+  "filename": "1164_9999955_00000_d_0000067.jpg",
+  "caption": "A silver van is driving straight in the middle lane of the road, with a white van at the top right and a gray sedan at the top left.",
+  "stratum": "multi_anchor",
+  "parsed_relation": null,
+  "gt_target_box": [
+   0.4107865110091769,
+   0.9360044135604312,
+   0.4306139139696396,
+   1.0
+  ],
+  "gt_anchor_box": [
+   0.5173739859666655,
+   0.8885965072709656,
+   0.5357782571139308,
+   0.9515703246953365
+  ],
+  "gt_all_boxes": [
+   [
+    0.4107865110091769,
+    0.9360044135604312,
+    0.4306139139696396,
+    1.0
+   ],
+   [
+    0.39145715734620334,
+    0.8195786590364352,
+    0.408856463457437,
+    0.8724204928594362
+   ],
+   [
+    0.5173739859666655,
+    0.8885965072709656,
+    0.5357782571139308,
+    0.9515703246953365
+   ]
+  ],
+  "parsed_target": "A silver van",
+  "parsed_anchor": "a white van"
+ },
+ {
+  "sample_key": "test:1322_9999956_00000_d_0000105.jpg",
+  "group": "both_success",
+  "filename": "1322_9999956_00000_d_0000105.jpg",
+  "caption": "A dark blue sedan is driving straight on the road, with a white bussiness vehicle at the bottom right.",
+  "stratum": "other_relation",
+  "parsed_relation": "upper_left",
+  "gt_target_box": [
+   0.4602826576008009,
+   0.8492297172494905,
+   0.479135534977348,
+   0.8895034189210484
+  ],
+  "gt_anchor_box": [
+   0.4750956326823736,
+   0.9301758701141071,
+   0.4986617294030576,
+   0.9951720421187006
+  ],
+  "gt_all_boxes": [
+   [
+    0.4602826576008009,
+    0.8492297172494905,
+    0.479135534977348,
+    0.8895034189210484
+   ],
+   [
+    0.4750956326823736,
+    0.9301758701141071,
+    0.4986617294030576,
+    0.9951720421187006
+   ]
+  ],
+  "parsed_target": "A dark blue sedan",
+  "parsed_anchor": "vehicle"
+ },
+ {
+  "sample_key": "test:1380_9999993_00000_d_0000015.jpg",
+  "group": "both_success",
+  "filename": "1380_9999993_00000_d_0000015.jpg",
+  "caption": "A black SUV is parked under the residential building, with a black sedan parked above it.",
+  "stratum": "directional_single_anchor",
+  "parsed_relation": "below",
+  "gt_target_box": [
+   0.401009647381287,
+   0.44771850907436256,
+   0.4812723836837542,
+   0.49610043794331476
+  ],
+  "gt_anchor_box": [
+   0.40725764481800597,
+   0.3961324789558108,
+   0.475505001434475,
+   0.4329796433262049
+  ],
+  "gt_all_boxes": [
+   [
+    0.401009647381287,
+    0.44771850907436256,
+    0.4812723836837542,
+    0.49610043794331476
+   ],
+   [
+    0.40725764481800597,
+    0.3961324789558108,
+    0.475505001434475,
+    0.4329796433262049
+   ]
+  ],
+  "parsed_target": "A black SUV",
+  "parsed_anchor": "a black sedan"
+ },
+ {
+  "sample_key": "test:1464_9999955_00000_d_0000012.jpg",
+  "group": "both_success",
+  "filename": "1464_9999955_00000_d_0000012.jpg",
+  "caption": "A white SUV is driving in the middle lane. A white-topped red sedan on the left it.",
+  "stratum": "directional_single_anchor",
+  "parsed_relation": "right",
+  "gt_target_box": [
+   0.3937544944881195,
+   0.7688958529227207,
+   0.41643821628990557,
+   0.8510321777412176
+  ],
+  "gt_anchor_box": [
+   0.3626274104695219,
+   0.7715537349283981,
+   0.3841266676761976,
+   0.8471526506539133
+  ],
+  "gt_all_boxes": [
+   [
+    0.3937544944881195,
+    0.7688958529227207,
+    0.41643821628990557,
+    0.8510321777412176
+   ],
+   [
+    0.3626274104695219,
+    0.7715537349283981,
+    0.3841266676761976,
+    0.8471526506539133
+   ]
+  ],
+  "parsed_target": "A white SUV",
+  "parsed_anchor": "A white-topped red sedan"
+ },
+ {
+  "sample_key": "test:104_9999972_00000_d_0000059.jpg",
+  "group": "both_fail",
+  "filename": "104_9999972_00000_d_0000059.jpg",
+  "caption": "A white sedan is parked in the community. with a white sedan at the top right.",
+  "stratum": "other_relation",
+  "parsed_relation": "lower_left",
+  "gt_target_box": [
+   0.4843868937596934,
+   0.9590858058936094,
+   0.5296184251506743,
+   1.0
+  ],
+  "gt_anchor_box": [
+   0.5599777185975062,
+   0.8280652015438837,
+   0.6057376815261438,
+   0.9346206512576811
+  ],
+  "gt_all_boxes": [
+   [
+    0.4843868937596934,
+    0.9590858058936094,
+    0.5296184251506743,
+    1.0
+   ],
+   [
+    0.5599777185975062,
+    0.8280652015438837,
+    0.6057376815261438,
+    0.9346206512576811
+   ]
+  ],
+  "parsed_target": "A white sedan",
+  "parsed_anchor": "a white sedan"
+ },
+ {
+  "sample_key": "test:1064_9999951_00000_d_0000241.jpg",
+  "group": "both_fail",
+  "filename": "1064_9999951_00000_d_0000241.jpg",
+  "caption": "A white sedan is driving on the right side of the road, with a white truck on the right.",
+  "stratum": "directional_single_anchor",
+  "parsed_relation": "left",
+  "gt_target_box": [
+   0.010787273620577815,
+   0.37356801811701146,
+   0.043772338251212045,
+   0.4165434830334046
+  ],
+  "gt_anchor_box": [
+   0.0565758361381225,
+   0.2864065476261411,
+   0.159717197394667,
+   0.4342353126400001
+  ],
+  "gt_all_boxes": [
+   [
+    0.010787273620577815,
+    0.37356801811701146,
+    0.043772338251212045,
+    0.4165434830334046
+   ],
+   [
+    0.0565758361381225,
+    0.2864065476261411,
+    0.159717197394667,
+    0.4342353126400001
+   ]
+  ],
+  "parsed_target": "A white sedan",
+  "parsed_anchor": "a white truck"
+ },
+ {
+  "sample_key": "test:1120_9999998_00321_d_0000274.jpg",
+  "group": "both_fail",
+  "filename": "1120_9999998_00321_d_0000274.jpg",
+  "caption": "A black bridge car is parked in the community, with its rear facing the building and its front facing a colored object.",
+  "stratum": "attribute_only",
+  "parsed_relation": null,
+  "gt_target_box": [
+   0.38668155867274134,
+   0.15740691100719117,
+   0.4019145335831356,
+   0.17174382856991519
+  ],
+  "gt_anchor_box": null,
+  "gt_all_boxes": [
+   [
+    0.38668155867274134,
+    0.15740691100719117,
+    0.4019145335831356,
+    0.17174382856991519
+   ]
+  ],
+  "parsed_target": "car",
+  "parsed_anchor": ""
+ },
+ {
+  "sample_key": "test:1200_9999937_00000_d_0000152.jpg",
+  "group": "both_fail",
+  "filename": "1200_9999937_00000_d_0000152.jpg",
+  "caption": "A man in blue sat on the stone pier of the fence by the lake,with a man in white on the right.",
+  "stratum": "directional_single_anchor",
+  "parsed_relation": "left",
+  "gt_target_box": [
+   0.2675152424880875,
+   0.5430964124110947,
+   0.2963472272741079,
+   0.5844101905561061
+  ],
+  "gt_anchor_box": [
+   0.34462403900883976,
+   0.5291927370738313,
+   0.3669744148119563,
+   0.5780542246876428
+  ],
+  "gt_all_boxes": [
+   [
+    0.2675152424880875,
+    0.5430964124110947,
+    0.2963472272741079,
+    0.5844101905561061
+   ],
+   [
+    0.34462403900883976,
+    0.5291927370738313,
+    0.3669744148119563,
+    0.5780542246876428
+   ]
+  ],
+  "parsed_target": "A man",
+  "parsed_anchor": "a man"
+ },
+ {
+  "sample_key": "test:1453_9999955_00000_d_0000340.jpg",
+  "group": "both_fail",
+  "filename": "1453_9999955_00000_d_0000340.jpg",
+  "caption": "A white SUV is parked in the parking space, with a black SUV at the top right it.",
+  "stratum": "other_relation",
+  "parsed_relation": "lower_left",
+  "gt_target_box": [
+   0.5861502770622715,
+   0.5970375539424531,
+   0.6130501396543974,
+   0.6331071209373087
+  ],
+  "gt_anchor_box": [
+   0.6471229230314519,
+   0.4065702083912767,
+   0.6730750717921472,
+   0.4409276827075575
+  ],
+  "gt_all_boxes": [
+   [
+    0.5861502770622715,
+    0.5970375539424531,
+    0.6130501396543974,
+    0.6331071209373087
+   ],
+   [
+    0.6471229230314519,
+    0.4065702083912767,
+    0.6730750717921472,
+    0.4409276827075575
+   ]
+  ],
+  "parsed_target": "A white SUV",
+  "parsed_anchor": "a black SUV"
+ }
+]
