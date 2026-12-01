@@ -1,0 +1,16 @@
+{
+ "split": "val",
+ "n_samples": 200,
+ "seconds": 38.310261726379395,
+ "peak_gpu_mb": 1911.203125,
+ "device": "cuda:2",
+ "layers": [
+  4,
+  5
+ ],
+ "head": 2,
+ "k": 5,
+ "attention_ok": 199,
+ "msdeformattn_native_op": false,
+ "mean_latency_ms": 182.0630133152008
+}

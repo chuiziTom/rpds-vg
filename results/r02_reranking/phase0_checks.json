@@ -1,0 +1,344 @@
+{
+ "n_samples": 20,
+ "tolerance": 1e-06,
+ "worst": {
+  "logits": 0.0,
+  "boxes": 0.0
+ },
+ "layer_call_counts": {
+  "enc_fusion_0": 1,
+  "enc_fusion_1": 1,
+  "enc_fusion_2": 1,
+  "enc_fusion_3": 1,
+  "enc_fusion_4": 1,
+  "enc_fusion_5": 1
+ },
+ "checks": {
+  "n_hca_modules": 6,
+  "hca_tags": [
+   "enc_fusion_0",
+   "enc_fusion_1",
+   "enc_fusion_2",
+   "enc_fusion_3",
+   "enc_fusion_4",
+   "enc_fusion_5"
+  ],
+  "target_layers": [
+   4,
+   5
+  ],
+  "head_index": 2,
+  "hca_heads": {
+   "enc_fusion_0": 4,
+   "enc_fusion_1": 4,
+   "enc_fusion_2": 4,
+   "enc_fusion_3": 4,
+   "enc_fusion_4": 4,
+   "enc_fusion_5": 4
+  },
+  "head_valid": true
+ },
+ "per_sample": [
+  {
+   "sample_key": "val:3388_9999937_00000_d_0000028.jpg",
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "n_target_tokens": 3,
+   "layers_captured": [
+    4,
+    5
+   ],
+   "all_required_layers_called": true,
+   "n_visual_consistent": true,
+   "status": "ok"
+  },
+  {
+   "sample_key": "val:1501_9999938_00000_d_0000246.jpg",
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "n_target_tokens": 3,
+   "layers_captured": [
+    4,
+    5
+   ],
+   "all_required_layers_called": true,
+   "n_visual_consistent": true,
+   "status": "ok"
+  },
+  {
+   "sample_key": "val:4598_9999981_00000_d_0000002.jpg",
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "n_target_tokens": 1,
+   "layers_captured": [
+    4,
+    5
+   ],
+   "all_required_layers_called": true,
+   "n_visual_consistent": true,
+   "status": "ok"
+  },
+  {
+   "sample_key": "val:2679_0000291_00201_d_0000869.jpg",
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "n_target_tokens": 3,
+   "layers_captured": [
+    4,
+    5
+   ],
+   "all_required_layers_called": true,
+   "n_visual_consistent": true,
+   "status": "ok"
+  },
+  {
+   "sample_key": "val:100_9999977_00000_d_0000101.jpg",
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "n_target_tokens": 2,
+   "layers_captured": [
+    4,
+    5
+   ],
+   "all_required_layers_called": true,
+   "n_visual_consistent": true,
+   "status": "ok"
+  },
+  {
+   "sample_key": "val:626_9999976_00000_d_0000023.jpg",
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "n_target_tokens": 3,
+   "layers_captured": [
+    4,
+    5
+   ],
+   "all_required_layers_called": true,
+   "n_visual_consistent": true,
+   "status": "ok"
+  },
+  {
+   "sample_key": "val:3814_9999982_00000_d_0000240.jpg",
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "n_target_tokens": 3,
+   "layers_captured": [
+    4,
+    5
+   ],
+   "all_required_layers_called": true,
+   "n_visual_consistent": true,
+   "status": "ok"
+  },
+  {
+   "sample_key": "val:4586_9999970_00000_d_0000024.jpg",
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "n_target_tokens": 3,
+   "layers_captured": [
+    4,
+    5
+   ],
+   "all_required_layers_called": true,
+   "n_visual_consistent": true,
+   "status": "ok"
+  },
+  {
+   "sample_key": "val:4155_0000223_01986_d_0000006.jpg",
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "n_target_tokens": 3,
+   "layers_captured": [
+    4,
+    5
+   ],
+   "all_required_layers_called": true,
+   "n_visual_consistent": true,
+   "status": "ok"
+  },
+  {
+   "sample_key": "val:648_9999967_00000_d_0000026.jpg",
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "n_target_tokens": 3,
+   "layers_captured": [
+    4,
+    5
+   ],
+   "all_required_layers_called": true,
+   "n_visual_consistent": true,
+   "status": "ok"
+  },
+  {
+   "sample_key": "val:3320_0000290_01201_d_0000854.jpg",
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "n_target_tokens": 3,
+   "layers_captured": [
+    4,
+    5
+   ],
+   "all_required_layers_called": true,
+   "n_visual_consistent": true,
+   "status": "ok"
+  },
+  {
+   "sample_key": "val:3991_9999973_00000_d_0000031.jpg",
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "n_target_tokens": 3,
+   "layers_captured": [
+    4,
+    5
+   ],
+   "all_required_layers_called": true,
+   "n_visual_consistent": true,
+   "status": "ok"
+  },
+  {
+   "sample_key": "val:3810_0000257_01698_d_0000052.jpg",
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "n_target_tokens": 3,
+   "layers_captured": [
+    4,
+    5
+   ],
+   "all_required_layers_called": true,
+   "n_visual_consistent": true,
+   "status": "ok"
+  },
+  {
+   "sample_key": "val:1645_9999955_00000_d_0000413.jpg",
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "n_target_tokens": 3,
+   "layers_captured": [
+    4,
+    5
+   ],
+   "all_required_layers_called": true,
+   "n_visual_consistent": true,
+   "status": "ok"
+  },
+  {
+   "sample_key": "val:592_9999953_00000_d_0000154.jpg",
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "n_target_tokens": 3,
+   "layers_captured": [
+    4,
+    5
+   ],
+   "all_required_layers_called": true,
+   "n_visual_consistent": true,
+   "status": "ok"
+  },
+  {
+   "sample_key": "val:1267_9999998_00217_d_0000173.jpg",
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "n_target_tokens": 3,
+   "layers_captured": [
+    4,
+    5
+   ],
+   "all_required_layers_called": true,
+   "n_visual_consistent": true,
+   "status": "ok"
+  },
+  {
+   "sample_key": "val:1812_9999965_00000_d_0000054.jpg",
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "n_target_tokens": 3,
+   "layers_captured": [
+    4,
+    5
+   ],
+   "all_required_layers_called": true,
+   "n_visual_consistent": true,
+   "status": "ok"
+  },
+  {
+   "sample_key": "val:138_9999973_00000_d_0000102.jpg",
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "n_target_tokens": 3,
+   "layers_captured": [
+    4,
+    5
+   ],
+   "all_required_layers_called": true,
+   "n_visual_consistent": true,
+   "status": "ok"
+  },
+  {
+   "sample_key": "val:1574_0000293_01001_d_0000927.jpg",
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "n_target_tokens": 3,
+   "layers_captured": [
+    4,
+    5
+   ],
+   "all_required_layers_called": true,
+   "n_visual_consistent": true,
+   "status": "ok"
+  },
+  {
+   "sample_key": "val:2663_0000213_03920_d_0000243.jpg",
+   "max_dlogits_finite": 0.0,
+   "max_dlogits_sigmoid": 0.0,
+   "max_dboxes": 0.0,
+   "same_inf_mask": true,
+   "n_target_tokens": 1,
+   "layers_captured": [
+    4,
+    5
+   ],
+   "all_required_layers_called": true,
+   "n_visual_consistent": true,
+   "status": "ok"
+  }
+ ],
+ "passed": true
+}

@@ -1,0 +1,28 @@
+{
+ "timestamp": "2026-12-01T19:34:13+08:00",
+ "hostname": "s8030",
+ "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+ "python": "3.10.22",
+ "python_executable": "/home/qiuyh/venvs/rpds-r01/bin/python",
+ "torch": "2.7.1+cu128",
+ "torch_cuda": "12.8",
+ "cudnn": 90701,
+ "device_count": 3,
+ "devices": [
+  "NVIDIA GeForce RTX 5090",
+  "NVIDIA GeForce RTX 5090",
+  "NVIDIA GeForce RTX 5090"
+ ],
+ "nvidia_smi": "index, name, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%], driver_version\n0, NVIDIA GeForce RTX 5090, 32607 MiB, 7224 MiB, 24888 MiB, 99 %, 595.99.02\n1, NVIDIA GeForce RTX 5090, 32607 MiB, 15484 MiB, 16628 MiB, 0 %, 595.99.02\n2, NVIDIA GeForce RTX 5090, 32607 MiB, 676 MiB, 31436 MiB, 0 %, 595.99.02",
+ "conda_envs": "/home/qiuyh/.conda/envs:\nigta-r10\n\n/home/qiuyh/miniconda3/envs:\nicr-mer-siglip2\nigta-vln\nigta-vln-verify\nnano-vllm",
+ "cuda_visible_devices": null,
+ "conda_default_env": null,
+ "python_env_kind": "venv (--system-site-packages) over conda env igta-r10",
+ "transformers": "4.48.1",
+ "timm": "0.9.16",
+ "numpy": "1.26.4",
+ "other_gpu_processes": "pid, used_gpu_memory [MiB]\n878323, 642 MiB\n1890652, 3494 MiB\n1892800, 3052 MiB\n878323, 15458 MiB\n878323, 650 MiB",
+ "python_processes": "root        2187  5-00:12:32  0.0  0.0 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal\nqiuyh     878323  3-02:55:49  1.0  0.4 /home/qiuyh/.conda/envs/igta-r10/bin/python -m experiments.igta_r10_1_runtime_repair.scripts.run --split unseen --data /data/qiuyh/igta_data/OpenFly --manifest experiments/igta_r10_1_runtime_repair/task_manifests/manifest.json --assets /home/qiuyh/datasets/OpenFly-assets --upstream experiments/igta_r10_1_runtime_repair/cache/OpenFly-Platform --weights experiments/igta_r10_navigation_utility/cache/agent --r91 experiments/igta_r9_1_reassessment --seen-gates experiments/igta_r10_1_runtime_repair/cache/seen-ticked/gates.json --calibration experiments/igta_r10_1_runtime_repair/cache/seen-calibration.json --simwork experiments/igta_r10_1_runtime_repair/cache/sim/ue-live-probe --device cuda:1 --motion-device cuda:2 --phase pilot --out experiments/igta_r10_1_runtime_repair/cache/unseen-natural\nqiuyh    1890652       06:05 98.4  2.1 /home/qiuyh/miniconda3/envs/icr-mer-siglip2/bin/python scripts/generate_proposals_r01_5.py --config configs/r01_5_non_oracle_proposals.yaml --split val\nqiuyh    1892796       04:04  0.0  0.0 bash -c cd ~/'workplace/ICR-MER' 2>/dev/null; cd ~; C=/home/qiuyh/.cache/icr_mer/r01_5/proposals; ls -d $C/b20_t15_n100; echo \"--- isolating (rename, not delete) ---\"; mv $C/b20_t15_n100 $C/_discard_b20_t15_n100_wrong_threshold; ls $C; echo \"--- regenerate val+test at frozen 0.15/0.15 cap100 ---\"; cd ~/workplace/ICR-MER; for S in val test; do echo \"=== $S ===\"; OMP_NUM_THREADS=2 nice -n 19 ionice -c3 /home/qiuyh/miniconda3/envs/icr-mer-siglip2/bin/python scripts/generate_proposals_r01_5.py --config configs/r01_5_non_oracle_proposals.yaml --split $S 2>&1 | tail -4; done\nqiuyh    1892800       04:04 97.8  2.1 /home/qiuyh/miniconda3/envs/icr-mer-siglip2/bin/python scripts/generate_proposals_r01_5.py --config configs/r01_5_non_oracle_proposals.yaml --split val\nqiuyh    1899350       00:05  131  0.4 /home/qiuyh/venvs/rpds-r01/bin/python scripts/r01/check_environment.py --out results/r02_reranking/environment.json\nlius     1961525  3-23:32:41  0.0  0.0 python3 -m http.server 8000 --bind 0.0.0.0 --directory /home/lius/openfly_web\nqiuyh    4108424  1-04:50:43  0.0  0.0 python3 -u annotation/serve.py",
+ "disk": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/nvme0n1p2  1.8T  437G  1.3T  26% /\n/dev/sda        7.3T  654G  6.3T  10% /data",
+ "msdeformattn": "native CUDA extension NOT importable (built against CUDA 11, libcudart.so.11.0 missing); using the upstream pure-PyTorch reference implementation multi_scale_deformable_attn_pytorch"
+}

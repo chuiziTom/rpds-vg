@@ -33,3 +33,6 @@ __pycache__/
 # R0.1 large derived artefacts (regenerate with scripts/r01/make_attention_maps.py)
 results/r01_attention/attention_maps.npz
 logs/
+
+# R0.2 raw attention evidence (regenerate with scripts/r02/run_r02_inference.py)
+results/r02_reranking/evidence_*.npz

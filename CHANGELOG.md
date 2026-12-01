@@ -1,5 +1,63 @@
 # Changelog
 
+## [0.5.0] - 2026-12-01
+
+### Features
+- **R0.2 attention-guided query re-ranking** — the final Go/No-Go experiment of the
+  training-free attention line. The frozen AerialVG's own Top-5 candidates are re-ordered
+  using the H2 target-token attention of HCA layer 5, with an area-corrected enrichment
+  score `S(b) = log((M_b+eps)/(N_b/N+eps))` and a rank-level fusion `Q = Q_o + lam*Q_a`.
+- New `src/rpds/reranking/`: `evidence.py` (single-forward capture of layers 4 and 5),
+  `enrichment.py` (multi-scale box evidence + area correction + rank primitives),
+  `rank_fusion.py` (methods, controls and the random-attention null), `stats.py`
+  (paired bootstrap, exact McNemar, permutation test).
+- New `scripts/r02/`: manifest builder with full historical-image exclusion, Phase-0 gate,
+  one-pass inference, validation/test analysis with a frozen-config contract, subgroup
+  analysis and figures.
+- New `configs/r02_reranking.yaml` (frozen before the test split was touched) and
+  `reports/R02_reranking_report.md` (12 sections + the "what does a failure prove" section).
+- 36 new unit tests (191 total, all passing): layer/head targeting, multi-scale coordinates,
+  cxcywh/xyxy, mass, area correction, uniform-attention invariance, rank fusion, tie
+  stability, random-control reproducibility and correspondence-only permutation,
+  candidate-set invariance, GT isolation.
+
+### Results
+- Validation (200 new image-disjoint samples): original Top-1 0.520 / mIoU 0.4696 →
+  frozen `fusion_L5_lam1.0` 0.570 / 0.5126 (+5.0 pp / +0.043); the random-attention null
+  (100 permutations) has mean 0.3837 and 95th percentile 0.4302, so the real ordering is at
+  the 100th percentile.
+- Held-out test (300 new image-disjoint samples, evaluated once): original Top-1 0.5133 /
+  mIoU 0.4606 → reranked **0.5367 / 0.4776** (**+2.33 pp / +0.0171**).
+  Paired 95% CI for Top-1 is **[-0.0100, +0.0567]**, exact McNemar **p = 0.21**, mIoU
+  permutation p = 0.226. Top-5 Hit and Best-of-5 IoU are unchanged by construction.
+- **Decision: NO-GO.** Top-1 gain (2.33 pp) is below the pre-registered 3 pp, the CI crosses
+  zero and McNemar is not significant, although mIoU and the null-distribution checks pass.
+
+### Design Rationale
+- R0.2 deliberately does **not** touch the model: the attention is a read-only signal used
+  for selection, because R0.1 showed that reallocating it does not move the metric.
+- Rank-level fusion is used instead of adding the two scores, because the model score and the
+  attention enrichment live on different scales; `lam=0.25` therefore never changes the order,
+  which is a documented mathematical property rather than a bug.
+- The random control fixes the R0.1 defect: it permutes **only** the box ↔ score
+  correspondence, keeping the candidate set, the model scores and the attention values intact.
+- Area correction uses token counts rather than geometric area, because the four FPN levels do
+  not give a uniform token density; under uniform attention the enrichment is exactly 0 for
+  every box size (unit-tested).
+
+### Notes & Caveats
+- All 570 images used by earlier experiments are excluded from both new splits
+  (val↔test overlap 0, one instruction per image).
+- The effect halves from validation (+5.0 pp) to test (+2.33 pp) — the expected optimism of
+  selecting one configuration out of six on validation.
+- On the test split the *unselected* attention-only variant scores slightly higher
+  (0.5433) than the frozen fusion (0.5367), which by itself shows that differences of this
+  size are within noise.
+- The method fixes 15 and breaks 8 samples; it fixes **zero** of the 31 failures whose Top-5
+  contains no correct box, which is both the method's boundary and the strongest evidence
+  against ground-truth leakage.
+- Same MSDeformAttn PyTorch fallback as R0.1, so latency is comparable only between conditions.
+
 ## [0.4.0] - 2026-12-01
 
 ### Features

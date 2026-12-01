@@ -1,0 +1,59 @@
+{
+ "best_fusion": {
+  "method": "fusion_L5_lam1.0",
+  "kind": "fusion",
+  "layer": 5,
+  "head": 2,
+  "lam": 1.0,
+  "perm": null,
+  "n": 200,
+  "top1": 0.57,
+  "mean_iou": 0.5126389499544166,
+  "n_changed": 121
+ },
+ "orig": {
+  "top1": 0.52,
+  "mean_iou": 0.4696344292699359
+ },
+ "gain_top1": 0.04999999999999993,
+ "gain_iou": 0.043004520684480685,
+ "checks": {
+  "top1_gain": true,
+  "iou_gain": true,
+  "beats_null_p95": true
+ },
+ "pass": true,
+ "split": "val",
+ "selected": {
+  "layer": 5,
+  "head": 2,
+  "lam": 1.0
+ },
+ "null_summary": {
+  "config": "fusion_L5_lam1.0",
+  "n_perm": 100,
+  "top1_mean": 0.38370000000000004,
+  "top1_std": 0.02663287442241262,
+  "top1_p95": 0.43024999999999997,
+  "top1_max": 0.455,
+  "top1_min": 0.335,
+  "iou_mean": 0.34700559288628874,
+  "iou_p95": 0.3897634151272941,
+  "real_top1": 0.57,
+  "real_iou": 0.5126389499544166,
+  "real_percentile": 1.0,
+  "real_iou_percentile": 1.0
+ },
+ "n_samples": 200,
+ "attention_coverage": 0.995,
+ "criteria": {
+  "val_min_top1_gain": 0.02,
+  "val_min_iou_gain": 0.005,
+  "test_min_top1_gain": 0.03,
+  "test_min_iou_gain": 0.005,
+  "min_target_token_coverage": 0.7,
+  "mcnemar_alpha": 0.05,
+  "null_alpha": 0.05
+ },
+ "top5_invariant_checked": true
+}

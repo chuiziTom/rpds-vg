@@ -1,0 +1,57 @@
+{
+ "seed": 20261202,
+ "excluded_manifests": {
+  "results/debug_manifest.csv": 20,
+  "results/eval_manifest.csv": 150,
+  "results/sample_manifest.csv": 170,
+  "results/r01_attention/manifests/val.jsonl": 200,
+  "results/r01_attention/manifests/test.jsonl": 200
+ },
+ "excluded_images_union": 570,
+ "full_test_manifest_note": "results/full_test_manifest.csv (4723 queries) defines the official test split used for the previous round's full-split baseline; it is a corpus definition, not a sampled experiment, so it is NOT used as an exclusion list. Excluding it would leave an empty test pool.",
+ "official": {
+  "val_images": 2946,
+  "test_images": 2970,
+  "val_test_image_overlap": 1896
+ },
+ "pools": {
+  "val_queries": 4226,
+  "val_images": 2634,
+  "test_queries": 1245,
+  "test_images": 815
+ },
+ "splits": {
+  "val": {
+   "n": 200,
+   "n_images": 200,
+   "one_instruction_per_image": true,
+   "n_unique_captions": 200,
+   "parser_status": {
+    "no_anchor": 2,
+    "ok": 196,
+    "ambiguous": 1,
+    "unparsed": 1
+   },
+   "n_with_target_tokens": 199,
+   "overlap_with_excluded": 0,
+   "overlap_with_official_val_images": 200,
+   "manifest": "results/r02_reranking/manifests/val.jsonl"
+  },
+  "test": {
+   "n": 300,
+   "n_images": 300,
+   "one_instruction_per_image": true,
+   "n_unique_captions": 300,
+   "parser_status": {
+    "ok": 299,
+    "no_anchor": 1
+   },
+   "n_with_target_tokens": 300,
+   "overlap_with_excluded": 0,
+   "overlap_with_official_val_images": 0,
+   "manifest": "results/r02_reranking/manifests/test.jsonl"
+  }
+ },
+ "val_test_image_overlap": 0,
+ "all_exclusions_clean": true
+}

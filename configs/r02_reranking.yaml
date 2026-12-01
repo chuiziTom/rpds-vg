@@ -1,0 +1,74 @@
+# RPDS-VG R0.2 — Attention-guided Query Re-ranking
+# Final Go/No-Go experiment for the training-free attention line.
+# Every value below is frozen BEFORE the held-out test split is touched.
+
+project: rpds-vg
+round: R0.2
+seed: 20261202
+
+paths:
+  dataset_root: /home/qiuyh/datasets/AerialVG
+  image_dir: /home/qiuyh/datasets/AerialVG/images
+  annotation_val: /home/qiuyh/datasets/AerialVG/annotation/vg_val_odvg.jsonl
+  annotation_test: /home/qiuyh/datasets/AerialVG/annotation/vg_test_odvg.jsonl
+  aerialvg_repo: third_party/AerialVG
+  aerialvg_commit: db33e1dc733911853c5e132394d2e00b024334db
+  checkpoint: data/checkpoints/aerialvg.pth
+  bert_dir: ~/.cache/huggingface/hub/models--google-bert--bert-base-uncased/snapshots
+  results_dir: results/r02_reranking
+  reports_dir: reports
+
+runtime:
+  # GPU 0 carries a co-running job (24% util); GPU 2 is idle with 31.4 GiB free.
+  device: cuda:2
+  gpu_memory_fraction: 0.30
+  batch_size: 1
+  num_threads: 8
+  max_text_len: 256
+
+attention:
+  # Both diagnostic layers are captured in a SINGLE forward pass.
+  layers: [4, 5]
+  head: 2                       # H2, the head R0.1 measured as target-biased
+  expected_num_heads: 4
+
+# ---- every image used by any earlier experiment is excluded ---------------
+exclusion:
+  manifests:
+    - results/debug_manifest.csv
+    - results/eval_manifest.csv
+    - results/sample_manifest.csv
+    - results/r01_attention/manifests/val.jsonl
+    - results/r01_attention/manifests/test.jsonl
+  # full_test_manifest.csv is the *definition* of the official test split
+  # (all 4723 test queries), not a sampled experiment set; excluding it would
+  # leave an empty test pool.  This decision is recorded in split_summary.json.
+
+splits:
+  n_val: 200
+  n_test: 300
+  one_instruction_per_image: true
+  natural_distribution: true    # no stratification by relation type in R0.2
+
+method:
+  k: 5                          # the candidate set is the model's own Top-5
+  epsilon: 1.0e-06
+  lambdas: [0.25, 0.5, 1.0]     # pre-registered, chosen on validation only
+  null_permutations: 100        # Random-Attention null distribution
+  layer_candidates: [4, 5]
+  head: 2
+
+stats:
+  bootstrap: 4000
+  permutation: 10000
+  iou_threshold: 0.5
+
+# ---- pre-registered acceptance thresholds (task book section 8) -----------
+criteria:
+  val_min_top1_gain: 0.02
+  val_min_iou_gain: 0.005
+  test_min_top1_gain: 0.03
+  test_min_iou_gain: 0.005
+  min_target_token_coverage: 0.70
+  mcnemar_alpha: 0.05
+  null_alpha: 0.05

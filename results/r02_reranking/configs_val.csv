@@ -1,0 +1,13 @@
+method,kind,layer,head,lam,perm,n,top1,mean_iou,n_changed
+original,original,,2,0.0,,200,0.52,0.4696344292699359,0
+area_only,area_only,,2,0.0,,200,0.17,0.1654000187467318,189
+attention_only_L4,attention_only,4,2,0.0,,200,0.465,0.4175447564199567,196
+raw_mass_L4,raw_mass,4,2,0.0,,200,0.43,0.39690683704218827,196
+fusion_L4_lam0.25,fusion,4,2,0.25,,200,0.52,0.4696344292699359,0
+fusion_L4_lam0.5,fusion,4,2,0.5,,200,0.545,0.4903711943072267,78
+fusion_L4_lam1.0,fusion,4,2,1.0,,200,0.565,0.5075363634270615,143
+attention_only_L5,attention_only,5,2,0.0,,200,0.57,0.5138909213989973,185
+raw_mass_L5,raw_mass,5,2,0.0,,200,0.495,0.4522915275988635,191
+fusion_L5_lam0.25,fusion,5,2,0.25,,200,0.52,0.4696344292699359,0
+fusion_L5_lam0.5,fusion,5,2,0.5,,200,0.545,0.4901864338456653,62
+fusion_L5_lam1.0,fusion,5,2,1.0,,200,0.57,0.5126389499544166,121

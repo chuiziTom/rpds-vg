@@ -4,6 +4,50 @@ Relation-Preserving Instance-level Distractor Suppression for UAV Visual Groundi
 
 面向无人机视觉定位的关系保持型实例级干扰抑制。本仓库是第一阶段 **training-free 最小可行性实验（MVE）**，所有基础模型（AerialVG、Grounding DINO、SAM 2.1、Qwen）保持冻结。
 
+## R0.2 第三轮（最终验证）：注意力引导的 Query 重排序（2026-12-01，NO-GO）
+
+R0.1 证明"改注意力不改善定位"，但失败分析显示**正确的框往往已经在 Top-5 里**。R0.2 因此不再
+改模型内部，而是把 AerialVG 自己的跨模态注意力当作**只读信号**，对模型已产出的 Top-5 候选框
+重新排序：
+
+- 一次前向同时取 Top-5 候选与 HCA layer 4 / layer 5 的 `attn_probs_l`；
+- 只用 **Head H2 + Target Token** 的平均注意力 `a_p`；
+- 面积校正富集度 `S(b) = log((M_b+ε)/(N_b/N+ε))`（用 Token 数占比，不用几何面积）；
+- 排名融合 `Q = Q_o + λ·Q_a`，λ ∈ {0.25, 0.5, 1.0}，层 ∈ {4, 5}，**只在 Validation 上选一个**；
+- 随机对照：**只打乱 5 个候选框与 5 个注意力分数的对应关系**（100 组），而不像 R0.1 那样打乱
+  注意力分布本身。
+
+数据：全新图像级不相交 val 200 + test 300，排除历史实验用过的 **570 张**图像，val∩test = 0。
+
+| 指标 | Original | Reranked（冻结配置） | 变化 |
+|---|---:|---:|---:|
+| Top-1 Acc@0.5（test 300） | 0.5133 | **0.5367** | **+2.33 pp** |
+| Mean Top-1 IoU | 0.4606 | **0.4776** | **+0.0171** |
+| Top-5 Hit / Best-of-5 IoU | 0.8967 / 0.7952 | 完全不变 | 0（由构造保证） |
+
+- Validation：0.520 → 0.570（+5.0 pp），远超随机 Null（均值 0.3837 / p95 0.4302，位于第 100 百分位），
+  因此冻结 `fusion_L5_lam1.0` 后才允许跑 test。
+- Test 配对统计：Top-1 **+2.33 pp，95% CI [−1.00, +5.67] pp，McNemar p = 0.21**；mIoU +0.0171（p = 0.226）。
+- 子集：小目标 +3.3 pp；可恢复失败（115 条）修复 15 条（13%）；**Top-5 内无正确框的 31 条失败修复 0 条**。
+- **判断：NO-GO。** Top-1 提升 2.33 pp < 预注册的 3 pp，CI 跨 0，McNemar 不显著 —— 尽管 mIoU 与
+  随机对照两项达标。这是 R0.1 之后第一次出现方向一致的正向信号，但强度不足以支撑继续投入。
+- 结论：**RPDS-VG 的 training-free attention 路线在 R0.2 结束。** 注意力里确有"目标在哪"的弱证据
+  （layer 5 的目标偏向只有 1.14×），它能救回 13% 的可恢复失败，但不足以形成稳定显著的收益。
+- 详见 [`reports/R02_reranking_report.md`](reports/R02_reranking_report.md)；结果在 `results/r02_reranking/`。
+
+复现：
+
+```bash
+python scripts/r02/make_r02_manifest.py
+python scripts/r02/verify_r02_phase0.py                    # 位精确闸门
+python scripts/r02/run_r02_inference.py --split val
+python scripts/r02/analyze_r02.py --split val --phase select
+python scripts/r02/run_r02_inference.py --split test        # 仅当 validation 通过
+python scripts/r02/analyze_r02.py --split test --phase final
+python scripts/r02/analyze_r02_subgroups.py --split test
+python -m pytest tests/ -q
+```
+
 ## R0.1 第二轮：角色感知注意力重分配（2026-12-01，NO-GO）
 
 第一轮（图像级 RPDS 软抑制）为 **NO-GO**。第二轮把研究位置从像素空间移到模型内部的
@@ -82,16 +126,19 @@ rpds-vg/
 ├── configs/              # experiment / detector / parser / suppression
 ├── third_party/AerialVG  # symlink -> 官方仓库（commit 已记录）
 ├── src/rpds/             # data / perception / language / relation / suppression / grounding / evaluation
-│                       # + attention/ (R0.1: capture, token_roles, spatial_prior, reallocation, metrics)
+│                       # + attention/ (R0.1) + reranking/ (R0.2)
 ├── scripts/              # 第一轮阶段脚本
 ├── scripts/r01/          # R0.1 注意力诊断与重分配脚本
-├── configs/r01_attention.yaml  # R0.1 冻结配置
+├── scripts/r02/          # R0.2 注意力引导重排序脚本
+├── configs/r01_attention.yaml  # R0.1 冷冻配置
+├── configs/r02_reranking.yaml  # R0.2 冷冻配置
 ├── tests/                # bbox / parser / geometry / mask / GT isolation
 ├── data/                 # AerialVG 数据（不提交）
 ├── checkpoints/          # symlink -> aerialvg.pth（不提交）
 ├── cache/                # 检测/分割/解析缓存（不提交）
 ├── results/              # 第一轮实验输出（已提交的为历史记录）
 ├── results/r01_attention/  # R0.1 注意力诊断 / 结果 / 可视化
+├── results/r02_reranking/  # R0.2 重排序结果 / 冻结配置 / Null 分布
 └── reports/              # 环境、实现、实验与可行性报告
 ```
 

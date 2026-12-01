@@ -1,0 +1,25 @@
+{
+ "phase": "frozen_after_validation",
+ "method": "fusion_L5_lam1.0",
+ "kind": "fusion_rank",
+ "layer": 5,
+ "head": 2,
+ "lam": 1.0,
+ "k": 5,
+ "epsilon": 1e-06,
+ "score_transform": "rank",
+ "fusion": "Q = Q_o + lam * Q_a ; Q = 1 - r/(K-1)",
+ "tie_break": "original model order",
+ "layer_evidence": "target-token mean of attn_probs_l on the given layer",
+ "null_permutations": 100,
+ "seed": 20261202,
+ "config_path": "configs/r02_reranking.yaml",
+ "config_sha256": "c8b890d933d7740d4207223420b18556556125ea556e1e3d8d76c55dd128cc2a",
+ "validation": {
+  "top1": 0.57,
+  "mIoU": 0.5126389499544166,
+  "orig_top1": 0.52,
+  "orig_mIoU": 0.4696344292699359,
+  "n": 200
+ }
+}

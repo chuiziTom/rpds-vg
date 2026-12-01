@@ -1,0 +1,107 @@
+{
+ "split": "test",
+ "n": 300,
+ "method": "fusion_L5_lam1.0",
+ "attention_coverage": 1.0,
+ "original": {
+  "top1": 0.5133333333333333,
+  "mean_iou": 0.46055603290519986,
+  "top5_hit": 0.8966666666666666,
+  "best5_iou": 0.7951517835259437
+ },
+ "reranked": {
+  "top1": 0.5366666666666666,
+  "mean_iou": 0.47762700508659084,
+  "top5_hit": 0.8966666666666666,
+  "best5_iou": 0.7951517835259437
+ },
+ "gain": {
+  "top1": 0.023333333333333317,
+  "mean_iou": 0.017070972181390975
+ },
+ "top1_bootstrap": {
+  "n": 300,
+  "n_boot": 4000,
+  "mean_diff": 0.023333333333333334,
+  "ci_lo": -0.01,
+  "ci_hi": 0.056666666666666664,
+  "p_boot_le0": 0.0855
+ },
+ "iou_bootstrap": {
+  "n": 300,
+  "n_boot": 4000,
+  "mean_diff": 0.017070972181390972,
+  "ci_lo": -0.009615952888814111,
+  "ci_hi": 0.043679436339686316,
+  "p_boot_le0": 0.105
+ },
+ "mcnemar": {
+  "n_fixed": 15,
+  "n_broke": 8,
+  "n_discordant": 23,
+  "p_value": 0.21003961563110352
+ },
+ "iou_permutation": {
+  "p_value": 0.2256,
+  "n_perm": 10000,
+  "observed_mean_diff": 0.017070972181390972
+ },
+ "transition": {
+  "fixed": 15,
+  "broke": 8,
+  "both_correct": 146,
+  "both_wrong": 131,
+  "recoverable_failures": 115,
+  "unrecoverable_failures": 31,
+  "n_original_failures": 146
+ },
+ "null": {
+  "n_perm": 100,
+  "top1_mean": 0.38163333333333327,
+  "top1_std": 0.023876976357989722,
+  "top1_p95": 0.42333333333333334,
+  "top1_max": 0.44333333333333336,
+  "iou_mean": 0.34492543621101157,
+  "iou_p95": 0.3818129198872993,
+  "real_percentile": 1.0,
+  "real_iou_percentile": 1.0,
+  "p_value_vs_null": 0.0
+ },
+ "go_checks": {
+  "top1_gain_ge_3pp": false,
+  "top1_ci_lower_gt_0": false,
+  "mcnemar_p_lt_05": false,
+  "iou_gain_ge_0.005": true,
+  "iou_not_negative": true,
+  "beats_null_p95": true,
+  "null_p_lt_05": true,
+  "coverage_ge_70pct": true,
+  "top5_invariant": true
+ },
+ "go": false,
+ "frozen_config": {
+  "phase": "frozen_after_validation",
+  "method": "fusion_L5_lam1.0",
+  "kind": "fusion_rank",
+  "layer": 5,
+  "head": 2,
+  "lam": 1.0,
+  "k": 5,
+  "epsilon": 1e-06,
+  "score_transform": "rank",
+  "fusion": "Q = Q_o + lam * Q_a ; Q = 1 - r/(K-1)",
+  "tie_break": "original model order",
+  "layer_evidence": "target-token mean of attn_probs_l on the given layer",
+  "null_permutations": 100,
+  "seed": 20261202,
+  "config_path": "configs/r02_reranking.yaml",
+  "config_sha256": "c8b890d933d7740d4207223420b18556556125ea556e1e3d8d76c55dd128cc2a",
+  "validation": {
+   "top1": 0.57,
+   "mIoU": 0.5126389499544166,
+   "orig_top1": 0.52,
+   "orig_mIoU": 0.4696344292699359,
+   "n": 200
+  }
+ }
+}
